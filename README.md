@@ -29,25 +29,21 @@ ollama pull embeddinggemma
 ollama pull gemma3:4b
 python3 -m venv .venv && source .venv/bin/activate
 pip install numpy scikit-learn
+export OPENROUTER_API_KEY=your-key
 python3 pipeline/build_map.py
 python3 page/build_page.py data/map.json data/twin.json
 ```
 
-Open `index.html` in a browser. The judging step takes 10 to 15 minutes on an 8 GB Apple M1; answers are cached, so an interrupted run carries on.
+Open `index.html` in a browser. The embeddings run locally; the judging goes to [OpenRouter](https://openrouter.ai), with Nemotron 3.5 Super VL by default, the set-up the test below favours. Answers are cached, so an interrupted run carries on.
 
-To judge with a larger model, which the test below favours, keep the embeddings local and send the judging to [OpenRouter](https://openrouter.ai):
-
-```
-export OPENROUTER_API_KEY=your-key
-python3 pipeline/build_map.py --judge openrouter --model nvidia/nemotron-3.5-super-vl:free
-```
+To judge locally instead, with nothing leaving your computer, run `python3 pipeline/build_map.py --judge ollama`. It uses Gemma 3, takes 10 to 15 minutes on an 8 GB Apple M1 and finds about half the gaps.
 
 The free plan allows about 50 requests a day and a full run needs about 140, so it stops when the limit is reached; run the same command the next day and it continues. `python3 pipeline/list_free_models.py` lists the free models that can return the judge's format.
 
 ## Use your own model
 
 - **Another local model:** change `EMBED_MODEL` and `JUDGE_MODEL` at the top of `pipeline/build_map.py` to any model Ollama serves.
-- **A hosted model:** `--judge openrouter --model <id>` sends the judging to any OpenRouter model that supports structured outputs. For another provider, replace `chat()`. Check your provider's terms before sending customer data.
+- **A hosted model:** `--model <id>` sends the judging to any OpenRouter model that supports structured outputs. For another provider, replace `chat()`. Check your provider's terms before sending customer data.
 - **The prompt:** `--prompt strict-2` (default) or `--prompt strict-4`, which adds three rules and tested worse.
 
 ## Use your own data

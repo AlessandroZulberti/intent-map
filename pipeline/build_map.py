@@ -1,13 +1,15 @@
 """Build the Intent map data file locally with Ollama.
 
-Two models, both free and local:
-  embeddinggemma  places every need and step by meaning, and shortlists the five steps nearest each need
-  gemma3:4b       reads each need with its shortlist and judges which step answers it, if any
+Two models:
+  embeddinggemma  (local) places every need and step by meaning, and shortlists the five steps nearest each need
+  judge           reads each need with its shortlist and judges which step answers it, if any:
+                  Nemotron 3.5 Super VL through OpenRouter by default, or gemma3:4b locally with --judge ollama
 
 Usage:
   python3 pipeline/build_map.py              # full run, writes data/map.json (judge answers cached in pipeline/judge_cache.json)
   python3 pipeline/build_map.py --dry-run    # random vectors and a fake judge, to test without Ollama
-  python3 pipeline/build_map.py --judge openrouter --model <id>   # judge with a larger hosted model (OPENROUTER_API_KEY)
+  python3 pipeline/build_map.py --model <id>   # judge with another OpenRouter model (OPENROUTER_API_KEY)
+  python3 pipeline/build_map.py --judge ollama  # judge locally with gemma3:4b; weaker, finds about half the gaps
 Then: python3 page/build_page.py data/map.json data/twin.json   # bakes the data into index.html
 
 Setup: Ollama running, `ollama pull embeddinggemma`, `ollama pull gemma3:4b`, `pip install numpy scikit-learn`.
@@ -52,9 +54,9 @@ def arg(name, default=None):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv[:-1] else default
 
 
-JUDGE_VIA = arg("--judge", "ollama")          # ollama | openrouter
+JUDGE_VIA = arg("--judge", "openrouter")      # openrouter (default) | ollama
 if JUDGE_VIA == "openrouter":
-    JUDGE_MODEL = arg("--model") or sys.exit("With --judge openrouter, give a model id: --model vendor/model:free")
+    JUDGE_MODEL = arg("--model", "nvidia/nemotron-3.5-super-vl:free")
 OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
 
 
