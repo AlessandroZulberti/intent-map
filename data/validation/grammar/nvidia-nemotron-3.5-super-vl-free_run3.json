@@ -1,0 +1,895 @@
+{
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "run": "3",
+ "version": "grammar-1",
+ "needs": [
+  {
+   "t": "I'm moving into my first flat with an induction hob. Which pans do I actually need to start with, and which can wait?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The shopper is stuck at the entry to purchase because the service does not show which induction pans to buy first.",
+   "applies": "yes",
+   "conditions": [
+    "Threshold"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Is this frying pan's coating PTFE-free? I've read worrying things about non-stick and I don't know what to believe.",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "No condition applies; the journey step simply omits the specific PTFE-free fact the shopper needs.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Will the casserole fit in a standard oven with the lid on? I need the height including the knob.",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The step omits one specific measurement; no service condition explains the gap.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Is a tri-ply stainless pan really better than aluminium for someone who cooks every night?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The gap is a missing daily-use material comparison; no service condition applies.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "How heavy is the cast-iron casserole when it's full? I have weak wrists.",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shopper needs a missing product fact; no service condition explains the stall.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Do the handles get hot after twenty minutes on the hob?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shopper is stuck at the purchase threshold because the specific handle-heat reassurance is hidden until they try to cross.",
+   "applies": "yes",
+   "conditions": [
+    "Indirect access",
+    "Threshold"
+   ],
+   "pair": "Indirect access + Threshold",
+   "too_many": false
+  },
+  {
+   "t": "Is the hand-hammered copper range worth three times the price of the stainless one, or is it just for show?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The shopper can see the features and prices but cannot tell whether the copper premium is functional or just cosmetic.",
+   "applies": "yes",
+   "conditions": [
+    "Ambiguity"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I want my first espresso machine. I drink two flat whites a day and I've never steamed milk.",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The shopper can continue browsing but cannot tell which machine fits a beginner steaming milk daily.",
+   "applies": "yes",
+   "conditions": [
+    "Ambiguity"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Which grinder works with this machine for both espresso and filter?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The shopper can check compatibility but cannot tell if the grinder handles both espresso and filter, so the purchase decision stays unclear.",
+   "applies": "yes",
+   "conditions": [
+    "Ambiguity"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "We live in a hard water area. Will the machine scale up quickly, and does it have a filter?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "No journey step exists to confirm hard-water scaling or filter inclusion.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "How loud is the grinder at six in the morning in a small flat?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shopper needs a product detail the brand does not provide; no service condition explains the gap.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "How much electricity does the machine use if I leave it on standby?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The missing standby power specification is just an information gap, not a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I'm blind. Can I use this coffee machine without reading the display?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The gap is missing accessibility information; no service process condition explains why the shopper is stuck.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I have arthritis. I need a kettle I can fill, lift and pour without much grip.",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The service depends on external reviews, experts, and regulators to answer whether the kettle suits arthritis.",
+   "applies": "yes",
+   "conditions": [
+    "Dependency"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Do I need a water filter jug as well, or does the machine's own filter do the job?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "No step compares the machine's filter with a separate jug, leaving the shopper without needed information.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Is the toaster wide enough for sourdough slices?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The service never states the toaster slot width, so the shopper's question goes unanswered.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Which food processor is easy to clean for someone who hates washing up?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "No service condition applies; the shopper simply lacks pre-purchase information about which model is easy to clean.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Is the blender jug BPA-free?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "No service condition applies; the journey step simply omits an explicit BPA-free confirmation.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "My mum has early dementia. Is there a kettle or toaster that switches itself off?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "No service condition applies; the shopper is stuck because one piece of safety information is missing from the journey.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I need a toaster that is easy to see and use with low vision: big buttons, high contrast.",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The brand does not publish button size or contrast specs; this is missing information, not a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Which descaler is safe for this espresso machine? I don't want to void the warranty.",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "No journey step provides the missing descaler and warranty fact, so no condition explains the stall.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Do I need a special cleaner for copper, or will lemon and salt do?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The brand omits whether lemon and salt is safe for copper; this is missing information, not a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Are the replacement filters still sold for last year's kettle?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "No service condition applies; the gap is a missing availability confirmation, not a structural service problem.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Is there a subscription for descaler and filters so I never run out?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shopper cannot set up recurring delivery because that step does not exist in the journey.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I need a wedding present from their list, under a hundred pounds, that will still be in their kitchen in ten years.",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The gift step depends on information outside the brand that the shopper cannot see.",
+   "applies": "yes",
+   "conditions": [
+    "Dependency"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "What are people buying as kitchen presents this Christmas?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The journey lacks a Christmas-gift step, so shoppers cannot move from general popularity to knowing what others are buying as presents.",
+   "applies": "yes",
+   "conditions": [
+    "Route"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I love the green enamel colour. What else comes in it?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The service has no route from a product page to other items in the same colour, breaking the browsing path.",
+   "applies": "yes",
+   "conditions": [
+    "Route"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Anything in the sale under thirty pounds that makes a decent present?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The journey path is missing a step for sale gifts under £30, leaving shoppers without a route.",
+   "applies": "yes",
+   "conditions": [
+    "Route"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Is there a cheaper pan that does the same job? I don't need the copper finish.",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The service path is missing a step to find cheaper alternative pans, breaking the route.",
+   "applies": "yes",
+   "conditions": [
+    "Route"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can I return a gift if they already have one, without them seeing the price?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The service has no step or information for returning a duplicate gift without revealing the price, so the shopper is stuck.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can I talk to someone who knows the products? I don't know what I need.",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "Contact looks available, but reaching a product expert is a hidden gate before purchase.",
+   "applies": "yes",
+   "conditions": [
+    "Indirect access",
+    "Threshold"
+   ],
+   "pair": "Indirect access + Threshold",
+   "too_many": false
+  },
+  {
+   "t": "How long will it last? I want to buy one good set rather than replace cheap pans every two years.",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shopper lacks a stated durability figure; this is missing information, not a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Where is the cookware made and under what conditions?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The visible product details depend on hidden manufacturing or supply-chain information that isn't surfaced to shoppers.",
+   "applies": "yes",
+   "conditions": [
+    "Dependency"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can these be repaired if they break, or do they go in the bin?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The shopper can continue but cannot tell what happens if an item cannot be fixed, so the outcome stays unclear.",
+   "applies": "yes",
+   "conditions": [
+    "Ambiguity"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Are the reviews from people who used it for months, or just from unboxing it?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shopper can proceed but cannot tell whether reviews reflect long-term use or unboxing, leaving the situation ambiguous.",
+   "applies": "yes",
+   "conditions": [
+    "Ambiguity"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can I see the pan in a shop before I buy? The weight matters to me.",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The shopper lacks information about in-store viewing; no listed condition explains the stall.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can I see what the engraving on the chopping board will look like before I pay?",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "Missing engraving preview is an information gap, not a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I want to send it straight to the couple with a gift note and no price inside.",
+   "stage": "during",
+   "verdict": "partly",
+   "reason": "The address step omits gift options, but no listed condition explains the shopper being stuck.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The checkout timed out while I was looking for my card. Do I have to start again?",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "The checkout breaks at timeout and offers no way to resume, leaving the shopper unsure how to restart.",
+   "applies": "yes",
+   "conditions": [
+    "Interruption"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Why is the delivery charge only shown at the last step?",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "No step explains why the delivery charge appears only at the end, so the shopper lacks that key information.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can I pay for the espresso machine in instalments without a credit check?",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "The shopper is stuck because instalment terms are missing; no service condition explains the gap.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I'm ordering for our café. Can I get a VAT invoice with the business name?",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "No step exists to request a VAT invoice; this is a missing capability, not a listed service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The address form won't accept my flat number.",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "The shopper cannot get past the address step because the form rejects their flat number and provides no way forward.",
+   "applies": "yes",
+   "conditions": [
+    "Threshold"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The error message says something is wrong but not which field.",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "The shopper cannot cross the purchase threshold because the error does not reveal which field must be fixed.",
+   "applies": "yes",
+   "conditions": [
+    "Threshold"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I use voice control and the pay button doesn't respond to its name.",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "The shopper needs one undocumented label—the voice button name—so this is only missing information, not a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can I collect from a shop instead of having a heavy box left on the doorstep?",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "The shopper needs a fact the service does not provide; no condition explains the stuck point.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I want the casserole sent to my sister and the rest to me.",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "The address step accepts only one recipient; the missing split step is not a listed condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Is my card saved securely or do I enter it every time?",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "The shopper can proceed but cannot tell whether their card is stored or must be re-entered.",
+   "applies": "yes",
+   "conditions": [
+    "Ambiguity"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The parcel says delivered but nothing arrived.",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The delivery process breaks when a parcel is marked delivered but never arrives, and the service offers no way to report it missing.",
+   "applies": "yes",
+   "conditions": [
+    "Interruption"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The non-stick coating is wearing off after three months. Am I using the wrong utensils?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The gap is a single missing fact about safe utensils; no service condition explains why the shopper is stuck.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "My espresso tastes sour. Is it the beans, the grind or the machine?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shopper can keep using the machine but cannot tell whether the sour taste comes from the beans, grind, or machine.",
+   "applies": "yes",
+   "conditions": [
+    "Ambiguity"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The machine shows an error light I can't find in the manual.",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shopper can continue but cannot tell what the error light means because the manual and journey omit it.",
+   "applies": "yes",
+   "conditions": [
+    "Ambiguity"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "It's not what I expected from the photos. How do I send it back and how long does the refund take?",
+   "stage": "post",
+   "verdict": "partly",
+   "reason": "The shopper cannot cross into returning because the step omits how to send it back and how long the refund takes.",
+   "applies": "yes",
+   "conditions": [
+    "Threshold"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I lost the receipt. Is the guarantee still valid?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The service lacks a step to check guarantee validity without a receipt.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The kettle lid hinge has snapped. Is that covered?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The repair quote looks open, but warranty coverage is a hidden gate at the crossing.",
+   "applies": "yes",
+   "conditions": [
+    "Indirect access",
+    "Threshold"
+   ],
+   "pair": "Indirect access + Threshold",
+   "too_many": false
+  },
+  {
+   "t": "I want the same machine for my brother. I can't remember which model it was.",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shopper cannot cross into reordering because proof of their past model is hidden at the entry gate.",
+   "applies": "yes",
+   "conditions": [
+    "Indirect access",
+    "Threshold"
+   ],
+   "pair": "Indirect access + Threshold",
+   "too_many": false
+  },
+  {
+   "t": "How do I dispose of an old toaster safely? Can it go in the bin?",
+   "stage": "post",
+   "verdict": "partly",
+   "reason": "The visible service depends on hidden external bin-disposal rules the shopper must find elsewhere.",
+   "applies": "yes",
+   "conditions": [
+    "Dependency"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I'm selling my copper set second-hand. How do I prove it's genuine?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shopper needs proof of authenticity but no journey step provides it.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The manual PDF doesn't work with my screen reader.",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "No journey step provides an accessible manual or screen-reader-compatible alternative for the PDF.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The return label needs a printer and I don't have one.",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "No service condition applies; the brand simply omits how to get a return label without a printer.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Is the 14-day return period from when I ordered or when it arrived?",
+   "stage": "post",
+   "verdict": "partly",
+   "reason": "The shopper can proceed but cannot tell whether the 14-day return clock starts at ordering or delivery.",
+   "applies": "yes",
+   "conditions": [
+    "Ambiguity"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I want to register the mixer so I hear about recalls, without signing up to marketing.",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The journey lacks a step to register for recalls without marketing, so no grammar condition applies.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "How often should I season the cast-iron pan, and with what oil?",
+   "stage": "post",
+   "verdict": "partly",
+   "reason": "The maintenance step lacks seasoning frequency and oil details; this is missing information, not a diagnosable service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can I use metal utensils on the stainless pans, or will they scratch?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The gap is a single missing fact about product use, not a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Which cleaner gets burnt-on grease off the bottom of a stainless pan?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The service path is missing a step to find the right cleaner for burnt-on grease on stainless steel.",
+   "applies": "yes",
+   "conditions": [
+    "Route"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The product photos have no descriptions, so my screen reader just says 'image'. What does the kettle look like?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The gap is only missing image descriptions; no listed service condition explains why the shopper is stuck.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Is the Larkhob shop step-free, and is there somewhere to sit while I wait?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The journey has no step covering physical shop access or seating, so the shopper's pre-purchase question goes unanswered.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The delivery driver only rings once and I can't get to the door quickly. Can they wait or leave it with a neighbour?",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "The brand never states whether drivers can wait or leave parcels with neighbours.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I'm deaf. Can I contact customer service by chat or text instead of phone?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "No service condition applies; the shopper simply lacks a stated chat or text contact option.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can I get the care instructions in large print or as audio?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shopper needs accessible care instructions, but no step offers them, so no service condition applies.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The copper set is a numbered limited edition, but it ships in batches. Is a second batch more than the number you announced?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shopper is stuck because edition size and batch numbers are simply not published anywhere.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can I order a pan made to a size that fits my old range cooker?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The shopper can order standard pans, but custom sizing requires hidden help or approval not shown up front.",
+   "applies": "yes",
+   "conditions": [
+    "Indirect access"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "How long is the wait for a made-to-order espresso machine, and can I see and touch the finish in a shop first?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "No named condition fits; the shop simply does not offer in-person finish trials.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can I book a private appointment to see the Atelier pieces before ordering?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "No service condition applies; the journey lacks a private viewing booking step.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The brass espresso machine is hand-finished. Will every one look slightly different?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "No condition fits; the shopper lacks information about whether hand-finished finishes vary.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I want to commission a set as a wedding gift. Can it arrive gift-wrapped with a handwritten card?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The shopper cannot arrange gift wrapping and a card because that journey step is missing; no service condition explains the stall.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I'm paying a deposit for a commission. What happens if I change my mind?",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "No service condition applies; the shopper lacks deposit and cancellation terms at checkout.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can I approve the engraving and the finish before the piece is made?",
+   "stage": "during",
+   "verdict": "partly",
+   "reason": "The shopper cannot preview the finish before ordering; this is missing information, not a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Does a limited-edition piece come with a certificate, and how do I register it in my name?",
+   "stage": "post",
+   "verdict": "partly",
+   "reason": "No service condition applies; the shopper is stuck because the certificate registration step does not exist.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "My numbered pan arrived with a scratch. Will you make me another from the same edition?",
+   "stage": "post",
+   "verdict": "partly",
+   "reason": "The shopper can proceed with warranty but cannot tell whether a same-edition replacement is possible or what the outcome means.",
+   "applies": "yes",
+   "conditions": [
+    "Ambiguity"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Is it worth insuring the Atelier set, and do you give a valuation?",
+   "stage": "post",
+   "verdict": "partly",
+   "reason": "The visible service depends on an external insurance valuation step that doesn't exist for new Atelier sets.",
+   "applies": "yes",
+   "conditions": [
+    "Dependency"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Who services a hand-built espresso machine, and will parts still exist in twenty years?",
+   "stage": "post",
+   "verdict": "partly",
+   "reason": "The shopper can continue using the machine but cannot tell whether parts will remain available long-term.",
+   "applies": "yes",
+   "conditions": [
+    "Ambiguity"
+   ],
+   "pair": "",
+   "too_many": false
+  }
+ ]
+}
