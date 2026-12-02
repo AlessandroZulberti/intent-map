@@ -71,7 +71,7 @@ def chat(prompt, schema, name):
     key = os.environ.get("OPENROUTER_API_KEY") or sys.exit("Set OPENROUTER_API_KEY first.")
     body = {"model": JUDGE_MODEL, "temperature": 0, "messages": [{"role": "user", "content": prompt}],
             "response_format": {"type": "json_schema", "json_schema": {"name": name, "strict": True, "schema": schema}},
-            "provider": {"require_parameters": True}}
+            "provider": {"require_parameters": True, "sort": "throughput"}}   # fastest provider first; slow ones stall
     for wait in (0, 20, 60):
         time.sleep(wait)
         req = urllib.request.Request(OPENROUTER, data=json.dumps(body).encode(),

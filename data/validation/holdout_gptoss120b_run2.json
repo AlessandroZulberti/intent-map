@@ -1,0 +1,538 @@
+{
+ "model": "embeddinggemma + openai/gpt-oss-120b (openrouter)",
+ "judge_version": "strict-2",
+ "steps": [
+  {
+   "t": "Work out what I actually need"
+  },
+  {
+   "t": "Search for it"
+  },
+  {
+   "t": "Browse a category"
+  },
+  {
+   "t": "See what is new and popular"
+  },
+  {
+   "t": "Compare options"
+  },
+  {
+   "t": "Check size and weight"
+  },
+  {
+   "t": "Check materials and safety"
+  },
+  {
+   "t": "Check what it can do"
+  },
+  {
+   "t": "Read reviews"
+  },
+  {
+   "t": "Check price and offers"
+  },
+  {
+   "t": "Check it fits what I own"
+  },
+  {
+   "t": "Find a gift"
+  },
+  {
+   "t": "Ask before buying"
+  },
+  {
+   "t": "Check delivery before committing"
+  },
+  {
+   "t": "Choose a variant"
+  },
+  {
+   "t": "Get told when it's back"
+  },
+  {
+   "t": "Add engraving"
+  },
+  {
+   "t": "Review the basket"
+  },
+  {
+   "t": "Enter the address"
+  },
+  {
+   "t": "Choose delivery speed"
+  },
+  {
+   "t": "Use a discount code"
+  },
+  {
+   "t": "Check out as a guest"
+  },
+  {
+   "t": "Pay"
+  },
+  {
+   "t": "Get confirmation"
+  },
+  {
+   "t": "Change or cancel an order"
+  },
+  {
+   "t": "Track the delivery"
+  },
+  {
+   "t": "Unbox and set up"
+  },
+  {
+   "t": "Learn to use it"
+  },
+  {
+   "t": "Learn from guides and articles"
+  },
+  {
+   "t": "Clean and care"
+  },
+  {
+   "t": "Service and maintain"
+  },
+  {
+   "t": "Get help"
+  },
+  {
+   "t": "Return for a refund"
+  },
+  {
+   "t": "Exchange it"
+  },
+  {
+   "t": "Repair under warranty"
+  },
+  {
+   "t": "Find out what went wrong"
+  },
+  {
+   "t": "Get safety advice"
+  },
+  {
+   "t": "Fix damage myself"
+  },
+  {
+   "t": "Send it to the brand for repair"
+  },
+  {
+   "t": "Restore or value something old"
+  },
+  {
+   "t": "Buy spares"
+  },
+  {
+   "t": "Reorder"
+  },
+  {
+   "t": "Recycle it"
+  }
+ ],
+ "needs": [
+  {
+   "t": "I want one good pan that does eggs in the morning and a stir-fry at night.",
+   "verdict": "answers",
+   "step": 0,
+   "by": "model",
+   "reason": "Step 5 tells the customer what product category meets both cooking tasks.",
+   "evidence": "Step 5 helps the shopper identify the appropriate pan category for both tasks.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "Do the handles get hot after twenty minutes on the hob?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "No step provides the specific temperature behavior of the handles during use.",
+   "evidence": "Step 1 only lists material composition and safety limits, which does not explicitly state handle temperature after 20 minutes; other steps are unrelated.",
+   "flag": "",
+   "missing": "Ask about handle heat"
+  },
+  {
+   "t": "Is the hand-hammered copper range worth three times the price of the stainless one, or is it just for show?",
+   "verdict": "partly",
+   "step": 4,
+   "by": "model",
+   "reason": "The step supplies specs and price but leaves the subjective worth assessment unanswered.",
+   "evidence": "Step 1 explicitly provides feature differences and price information, which are needed to evaluate value, though it does not give a final judgement.",
+   "flag": "",
+   "missing": "Ask for value advice"
+  },
+  {
+   "t": "I'm blind. Can I use this coffee machine without reading the display?",
+   "verdict": "answers",
+   "step": 12,
+   "by": "model",
+   "reason": "Step 5 lets you ask the shop directly about accessibility, giving a clear answer on blind‑friendly operation.",
+   "evidence": "what_that_step_gives",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "I have arthritis. I need a kettle I can fill, lift and pour without much grip.",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "No step explicitly provides information on grip‑friendly design.",
+   "evidence": "Steps cover functionality, maintenance, cleaning, compatibility, and repair, but none address ergonomic handle or ease of use for limited grip.",
+   "flag": "",
+   "missing": "Check ergonomic suitability"
+  },
+  {
+   "t": "What's the real difference between the two espresso machines apart from the steam wand?",
+   "verdict": "answers",
+   "step": 4,
+   "by": "model",
+   "reason": "Step 1 provides a detailed feature comparison, covering differences beyond the steam wand.",
+   "evidence": "Step 1 explicitly compares options on features and price, directly answering the request for differences other than the steam wand.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "Will the blender crush ice for smoothies, or only soft fruit?",
+   "verdict": "answers",
+   "step": 7,
+   "by": "model",
+   "reason": "Step 1 tells exactly which tasks the blender is designed for, including ice crushing versus soft fruit.",
+   "evidence": "Step 1 explicitly covers what foods and jobs the blender can handle, directly addressing ice‑crushing capability.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "Is the toaster wide enough for sourdough slices?",
+   "verdict": "answers",
+   "step": 5,
+   "by": "model",
+   "reason": "The size step gives precise width data, directly answering the slice‑fit question.",
+   "evidence": "Step 4 ('Check size and weight') explicitly provides size and dimension information, which covers the needed width measurement.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "Which food processor is easy to clean for someone who hates washing up?",
+   "verdict": "partly",
+   "step": 29,
+   "by": "model",
+   "reason": "It tells how to clean each unit, but does not indicate which one is easiest overall.",
+   "evidence": "The Clean and care step normally explains cleaning methods but does not compare ease of cleaning across different models.",
+   "flag": "",
+   "missing": "Compare cleaning ease"
+  },
+  {
+   "t": "Will the stand mixer fit under my wall cupboards? I have 45 centimetres of clearance.",
+   "verdict": "answers",
+   "step": 5,
+   "by": "model",
+   "reason": "Step 2 explicitly provides size info needed to judge clearance",
+   "evidence": "Step 2 gives the mixer’s dimensions, allowing direct comparison to the 45 cm space",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "I need a toaster that is easy to see and use with low vision: big buttons, high contrast.",
+   "verdict": "answers",
+   "step": 4,
+   "by": "model",
+   "reason": "comparison directly lists visibility and usability features needed for low vision.",
+   "evidence": "a side‑by‑side comparison of models showing button size, display contrast, and other accessibility features",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "Are the replacement filters still sold for last year's kettle?",
+   "verdict": "partly",
+   "step": 40,
+   "by": "model",
+   "reason": "The step offers spare parts purchase but does not confirm availability for last year's kettle.",
+   "evidence": "Step 1 says “Buy spare parts, replacement cushions, filters or accessories for it,” which covers purchasing spares but does not mention model‑year availability.",
+   "flag": "",
+   "missing": "Check filter availability"
+  },
+  {
+   "t": "I need a wedding present from their list, under a hundred pounds, that will still be in their kitchen in ten years.",
+   "verdict": "partly",
+   "step": 11,
+   "by": "model",
+   "reason": "Step 1 suggests affordable gifts but does not address ten‑year durability.",
+   "evidence": "",
+   "flag": "",
+   "missing": "Check long‑term durability"
+  },
+  {
+   "t": "My dad has just retired and wants to learn to cook. Where do I even start?",
+   "verdict": "answers",
+   "step": 28,
+   "by": "model",
+   "reason": "Step 1 directly supplies beginner cooking resources needed to start.",
+   "evidence": "Step 1: Learn from guides and articles – offers guides, articles and recipes from first steps to more advanced use.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "What's new this season? Nothing in mind, just looking.",
+   "verdict": "answers",
+   "step": 3,
+   "by": "model",
+   "reason": "Step 1 explicitly provides the information the customer is looking for.",
+   "evidence": "Step 1 is described as showing new arrivals, best sellers and what others are buying, directly answering the question of what's new this season.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "Is there a bundle that works out cheaper than the machine and grinder separately?",
+   "verdict": "answers",
+   "step": 9,
+   "by": "model",
+   "reason": "Step 1 includes bundle offers and prices, directly answering the question.",
+   "evidence": "Check price and offers step provides bundle pricing and discounts, allowing direct price comparison.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "Will it arrive before Saturday if I order today?",
+   "verdict": "answers",
+   "step": 13,
+   "by": "model",
+   "reason": "Step 1 includes checking delivery speed and estimated arrival date.",
+   "evidence": "Step 1 checks delivery cost and estimated arrival date, which tells if it can arrive before Saturday.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "Can I return a gift if they already have one, without them seeing the price?",
+   "verdict": "partly",
+   "step": 32,
+   "by": "model",
+   "reason": "Step 1 covers return process but not discreet handling or price concealment.",
+   "evidence": "Step 1 explains how to return for a refund but does not address discreet gift returns or price concealment.",
+   "flag": "",
+   "missing": "Ask about gift return policy"
+  },
+  {
+   "t": "Can I talk to someone who knows the products? I don't know what I need.",
+   "verdict": "answers",
+   "step": 12,
+   "by": "model",
+   "reason": "Step 3 directly provides contact with knowledgeable staff for product advice.",
+   "evidence": "Step 3 explicitly states you can ask the shop a question before buying and get an answer.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "The green colour is out of stock in this size. Will it come back?",
+   "verdict": "answers",
+   "step": 15,
+   "by": "model",
+   "reason": "Step 1 directly addresses the restock question.",
+   "evidence": "Step 1 is described as answering 'Will it come back in stock?' and providing notification or discontinuation details.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "I want to send it straight to the couple with a gift note and no price inside.",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "No step provides a gift note option or hides the price on the invoice.",
+   "evidence": "",
+   "flag": "",
+   "missing": "Add gift note and hide price"
+  },
+  {
+   "t": "My discount code says it's invalid but the email says it runs until Sunday.",
+   "verdict": "answers",
+   "step": 20,
+   "by": "model",
+   "reason": "Step 1 explicitly explains why a code may not work and how to apply it, covering the invalid‑code issue.",
+   "evidence": "step_1",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "Can I pay for the espresso machine in instalments without a credit check?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "The journey steps do not include financing or credit‑check information.",
+   "evidence": "None of the listed steps address payment methods, instalment plans, or credit checks.",
+   "flag": "",
+   "missing": "Ask about financing options"
+  },
+  {
+   "t": "Can I change the pan size after I've placed the order?",
+   "verdict": "answers",
+   "step": 24,
+   "by": "model",
+   "reason": "The step explicitly covers changing an order after placement, which includes size changes.",
+   "evidence": "Step 1: Change or cancel an order – Change or cancel an order after placing it, and know my right to cancel within 14 days.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "The error message says something is wrong but not which field.",
+   "verdict": "partly",
+   "step": 31,
+   "by": "model",
+   "reason": "The step lets you seek help but does not itself provide the field identification.",
+   "evidence": "Step 2 is about getting help when something is wrong, which lets you ask for clarification about the error.",
+   "flag": "",
+   "missing": "Ask which field is wrong"
+  },
+  {
+   "t": "How do I set up the grinder? The instructions are only pictures.",
+   "verdict": "answers",
+   "step": 26,
+   "by": "model",
+   "reason": "Step 2 directly provides the detailed first‑time set‑up instructions the customer needs.",
+   "evidence": "Step 2 is titled “Unbox and set up” and states it answers: “How do I set it up the first time?”",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "My cast-iron pan has gone rusty after the dishwasher. Can I save it?",
+   "verdict": "answers",
+   "step": 30,
+   "by": "model",
+   "reason": "The step directly tells how to restore a rusted cast‑iron pan.",
+   "evidence": "Step 1 explicitly covers descaling, re‑proofing and conditioning, which restores rusted cast‑iron.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "My espresso tastes sour. Is it the beans, the grind or the machine?",
+   "verdict": "answers",
+   "step": 35,
+   "by": "model",
+   "reason": "Step 1 provides a systematic way to pinpoint the source of the sour espresso.",
+   "evidence": "what_that_step_gives",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "The enamel on the casserole has chipped. Is it still safe to cook in?",
+   "verdict": "answers",
+   "step": 36,
+   "by": "model",
+   "reason": "Step 4 explicitly provides safety advice for damaged items.",
+   "evidence": "Step 4 ('Get safety advice') is described as answering 'Is it still safe to use after damage?' which directly matches the customer's question.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "My grandmother left me her copper pans. Can they be re-tinned, and what would it cost?",
+   "verdict": "answers",
+   "step": 38,
+   "by": "model",
+   "reason": "The repair service step explicitly offers a quote and timeline for fixing the item, covering re‑tinning and cost.",
+   "evidence": "Step 1 – Send it to the brand for repair: \"Send it to the brand's repair service, get a quote and a timescale, and get it back fixed.\"",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "Time to reorder the water filters. Same ones as last time.",
+   "verdict": "answers",
+   "step": 41,
+   "by": "model",
+   "reason": "Step 1 directly lets the customer reorder the same filters.",
+   "evidence": "Step 1 'Reorder' explicitly states you can buy the same thing again quickly.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "I lost the receipt. Is the guarantee still valid?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "No step explicitly explains guarantee validity without a receipt",
+   "evidence": "",
+   "flag": "",
+   "missing": "Check guarantee without receipt"
+  },
+  {
+   "t": "How do I dispose of an old toaster safely? Can it go in the bin?",
+   "verdict": "answers",
+   "step": 42,
+   "by": "model",
+   "reason": "Step 1 directly answers the disposal question.",
+   "evidence": "Step 1 (Recycle it) explicitly addresses disposal and recycling methods, telling if the item can be placed in the bin or needs special handling.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "I'm selling my copper set second-hand. How do I prove it's genuine?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "No step includes obtaining or confirming authenticity.",
+   "evidence": "Steps cover repair, maintenance, pricing, material safety, and restoration/value, but none explicitly provide a method to obtain authenticity proof such as a certificate or brand verification.",
+   "flag": "",
+   "missing": "Request authenticity verification"
+  },
+  {
+   "t": "The return label needs a printer and I don't have one.",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "None of the listed steps explain an alternative to printing the return label",
+   "evidence": "",
+   "flag": "",
+   "missing": "Request a mailed return label"
+  },
+  {
+   "t": "My son wants to learn proper latte art. Is there a beginner's guide?",
+   "verdict": "answers",
+   "step": 28,
+   "by": "model",
+   "reason": "Step 1 provides guides and articles that include beginner latte‑art instructions.",
+   "evidence": "Step 1 explicitly offers guides and articles covering beginner techniques like latte art.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "How often should I season the cast-iron pan, and with what oil?",
+   "verdict": "answers",
+   "step": 30,
+   "by": "model",
+   "reason": "Step 1 explicitly covers seasoning details, typically providing frequency and oil type.",
+   "evidence": "Step 1 description states it answers 'How do I descale, season or service it?', which normally includes frequency and oil choice.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "The food processor has started smelling of burning. Is it safe to use?",
+   "verdict": "answers",
+   "step": 36,
+   "by": "model",
+   "reason": "Step 1 directly addresses safety and recommended actions.",
+   "evidence": "Step 1 explicitly answers the safety question and provides next‑step guidance.",
+   "flag": "",
+   "missing": ""
+  },
+  {
+   "t": "The product photos have no descriptions, so my screen reader just says 'image'. What does the kettle look like?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "No step includes an accessible description of the product’s look.",
+   "evidence": "Steps 1‑5 cover compatibility, searching, browsing, variant selection, and functionality, none of which provide visual descriptions or alt‑text for images.",
+   "flag": "",
+   "missing": "Ask for a description"
+  },
+  {
+   "t": "The delivery driver only rings once and I can't get to the door quickly. Can they wait or leave it with a neighbour?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "No step mentions driver waiting or neighbour delivery options.",
+   "evidence": "Steps cover delivery cost, tracking, speed, address entry, and repairs, but none address driver waiting time or alternative drop‑off options.",
+   "flag": "",
+   "missing": "Ask about waiting or neighbour drop-off"
+  }
+ ],
+ "run": "2"
+}
