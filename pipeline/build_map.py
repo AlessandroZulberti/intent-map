@@ -15,6 +15,7 @@ Then: python3 page/build_page.py data/map.json data/twin.json   # bakes the data
 
 Setup: Ollama running, `ollama pull embeddinggemma`, `ollama pull gemma3:4b`, `pip install numpy scikit-learn`.
 """
+import signal
 import json
 import re
 import os
@@ -75,6 +76,10 @@ def chat(prompt, schema, name):
         time.sleep(wait)
         req = urllib.request.Request(OPENROUTER, data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json", "Authorization": "Bearer " + key})
+        def give_up(signum, frame):
+            raise TimeoutError("no answer within 180 seconds")
+        signal.signal(signal.SIGALRM, give_up)
+        signal.alarm(180)   # OpenRouter keeps slow connections open, so the socket timeout alone never fires
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
                 msg = json.load(r)["choices"][0]["message"]
@@ -87,7 +92,12 @@ def chat(prompt, schema, name):
                 print("  rate limited (429), waiting... %s" % msg)
                 continue
             raise RuntimeError("OpenRouter %s: %s" % (e.code, msg))
-    raise RuntimeError("OpenRouter: still rate limited. The free plan allows about 50 requests a day.")
+        except (TimeoutError, urllib.error.URLError) as e:
+            print("  no answer (%s), trying again..." % e)
+            continue
+        finally:
+            signal.alarm(0)
+    raise RuntimeError("OpenRouter: still rate limited or not answering. The free plan allows about 50 requests a day.")
 
 
 def embed(texts, label):
