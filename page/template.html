@@ -254,6 +254,7 @@ html.fs.dashboard .dpanel .dash{height:100%}
 .dside{display:none}
 html.fs .dpanel.hasside:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
 html.fs .dpanel.hasside>:first-child{min-width:0}
+html.fs .dpanel.hasside .fwgrid{grid-template-columns:minmax(0,1fr)}   /* the framework list has moved to the side panel */
 html.fs .dside{display:flex;flex-direction:column;gap:18px;position:sticky;top:0;max-height:100vh;overflow:auto;border-left:1px solid var(--rule);background:var(--deep);padding:20px 16px;box-sizing:border-box;min-height:100vh}
 .dside h2{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
 .dside .tools{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0}
