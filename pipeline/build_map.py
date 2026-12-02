@@ -9,6 +9,7 @@ Usage:
   python3 pipeline/build_map.py              # full run, writes data/map.json (judge answers cached in pipeline/judge_cache.json)
   python3 pipeline/build_map.py --dry-run    # random vectors and a fake judge, to test without Ollama
   python3 pipeline/build_map.py --model <id>   # judge with another OpenRouter model (OPENROUTER_API_KEY)
+  python3 pipeline/build_map.py --only-holdout --run 2 --out holdout_nemotron_run2.json   # repeat the test, judged afresh
   python3 pipeline/build_map.py --judge ollama  # judge locally with gemma3:4b; weaker, finds about half the gaps
 Then: python3 page/build_page.py data/map.json data/twin.json   # bakes the data into index.html
 
@@ -147,6 +148,8 @@ def evidence_ok(evidence, step):
     return sum(w in text for w in words) / len(words) >= 0.6
 
 
+RUN = arg("--run")                      # repeat label, e.g. --run 2: same model judged afresh, cached separately
+HOLDOUT_OUT = arg("--out", "holdout_run.json")   # where --only-holdout writes, relative to pipeline/
 PROMPT = arg("--prompt", "strict-2")      # strict-2 (default: tested best, 26 Nov 2026) | strict-4 (extra rules; tested worse)
 if PROMPT not in ("strict-2", "strict-4"):
     sys.exit("--prompt must be strict-2 or strict-4")
@@ -295,7 +298,7 @@ def main():
                              "needs_to_know": "", "step_gives": ""})
             continue
         opts = [STEPS[j] for j in shortlist[i]]
-        key = JUDGE_VERSION + "|" + JUDGE_MODEL + "||" + text + "||" + "|".join(s[1] for s in opts)
+        key = JUDGE_VERSION + "|" + JUDGE_MODEL + ("|run" + RUN if RUN else "") + "||" + text + "||" + "|".join(s[1] for s in opts)
         if dry:
             v = {"verdict": ["answers", "partly", "none"][i % 3], "step": 0 if i % 3 == 2 else 1,
                  "reason": "Fake judge.", "missing_step": "" if i % 3 == 0 else "Check it works for me"}
@@ -332,10 +335,11 @@ def main():
             res["needs"].append({"t": need_texts[i], "verdict": v["verdict"], "step": step, "by": "model",
                                  "reason": v.get("reason", ""), "evidence": v.get("evidence", ""),
                                  "flag": v.get("flag", ""), "missing": v.get("missing_step", "")})
-        path = os.path.join(HERE, "holdout_run.json")
+        res["run"] = RUN or "1"
+        path = os.path.join(HERE, HOLDOUT_OUT)
         json.dump(res, open(path, "w"), ensure_ascii=False, indent=1)
-        sys.exit("Held-out needs judged: %d. Wrote %s\nNext: python3 pipeline/eval_judge.py pipeline/holdout_run.json"
-                 % (len(res["needs"]), path))
+        sys.exit("Held-out needs judged: %d. Wrote %s\nNext: python3 pipeline/eval_judge.py pipeline/%s"
+                 % (len(res["needs"]), path, HOLDOUT_OUT))
 
     # Second pass: for needs a step only partly answers, check whether other shortlisted steps fill the gap
     frag = {}
