@@ -230,6 +230,20 @@ details.acc.mini>summary::before{border-color:var(--pre)}
 @media(max-width:900px){.dash{height:auto}.dhead{grid-template-columns:minmax(0,1fr)}.dash .figs{grid-template-columns:repeat(3,minmax(0,1fr))}.dash .stage{grid-template-columns:minmax(0,1fr)}.dash .fig{height:75vw;min-height:340px}.dash .key{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.dash .figs{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+/* Dashboard: sections as tabs in a left-hand rail, one screen at a time */
+.dshell{display:grid;grid-template-columns:200px minmax(0,1fr);height:var(--vph,100vh)}
+.drail{display:flex;flex-direction:column;gap:12px;border-right:1px solid var(--rule);background:var(--deep);padding:16px 0}
+.drail [role=tablist]{display:flex;flex-direction:column}
+.drail [role=tab]{text-align:left;border:0;border-left:4px solid transparent;border-radius:0;background:none;color:var(--soft);font:inherit;font-size:15px;padding:10px 16px;min-height:44px;cursor:pointer}
+.drail [role=tab][aria-selected=true]{color:var(--ink);border-left-color:var(--pre);background:var(--bg);font-weight:600}
+.drail [role=tab]:hover{color:var(--ink)}
+.drail [role=tab]:focus-visible,.drail .fsbtn:focus-visible{outline:3px solid var(--pre);outline-offset:-3px}
+.drail .fsbtn{margin:auto 16px 0;min-height:44px;font:inherit;font-size:14px}
+.dbody{overflow:auto;min-height:0}
+.dpanel:focus-visible{outline:3px solid var(--pre);outline-offset:-3px}
+.dashboard .dpanel .dash{height:100%}
+.dashboard .dpanel .band{padding-block:20px}
+@media(max-width:900px){.dshell{grid-template-columns:minmax(0,1fr);height:auto}.drail{flex-direction:row;border-right:0;border-bottom:1px solid var(--rule);padding:0;overflow-x:auto}.drail [role=tablist]{flex-direction:row;overflow-x:auto;min-width:100%}.drail [role=tab]{flex:none;border-left:0;border-bottom:4px solid transparent;white-space:nowrap}.drail [role=tab][aria-selected=true]{border-bottom-color:var(--pre)}.drail .fsbtn{display:none}.dbody{overflow:visible}}
 </style>
 </head>
 <body>
@@ -440,7 +454,28 @@ details.acc.mini>summary::before{border-color:var(--pre)}
 const D=__DATA__;
 if(D.dashboard){document.documentElement.classList.add('dashboard');
  document.getElementById('tab-how')?.remove();
- document.querySelectorAll('#panel-how, .dtitle .lede, .dtitle .brand, details.howto').forEach(e=>{e.hidden=true;e.setAttribute('aria-hidden','true');});}
+ document.querySelectorAll('#panel-how, .dtitle .lede, .dtitle .brand, details.howto').forEach(e=>{e.hidden=true;e.setAttribute('aria-hidden','true');});
+ // One section per tab in a left-hand rail, so the dashboard fits one screen instead of a long scroll
+ const main=document.querySelector('main'),inner=document.querySelector('.tabsband');
+ const parts=[['map','The map',document.querySelector('section.dash')],
+  ['frameworks','Frameworks',(D.frameworks||[]).length?document.getElementById('fwApplied'):null],
+  ['actions','What to do',document.querySelector('section.actband')],
+  ['missing','Missing steps',document.querySelector('section.msband')],
+  ['findings','Why it happens',document.getElementById('panel-findings')],
+  ['needs','Every need',document.getElementById('panel-needs')]].filter(x=>x[2]);
+ inner.querySelector('[role=tablist]').remove();
+ const shell=document.createElement('div'),nav=document.createElement('nav'),list=document.createElement('div'),body=document.createElement('div');
+ shell.className='dshell';nav.className='drail';nav.setAttribute('aria-label','Dashboard');body.className='dbody';
+ list.setAttribute('role','tablist');list.setAttribute('aria-orientation','vertical');list.setAttribute('aria-label','Dashboard sections');
+ parts.forEach(([id,label,el],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='tab-'+id;b.setAttribute('aria-controls','dp-'+id);b.setAttribute('aria-selected',String(!i));b.tabIndex=i?-1:0;b.textContent=label;list.append(b);
+  const p=document.createElement('div');p.className='dpanel';p.id='dp-'+id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);p.tabIndex=0;p.hidden=!!i;
+  ['role','aria-labelledby','tabindex'].forEach(a=>el.removeAttribute(a));if(el.classList.contains('tabpanel'))el.hidden=false;p.append(el);body.append(p)});
+ nav.append(list);
+ if(document.fullscreenEnabled){const fs=document.createElement('button');fs.type='button';fs.className='fsbtn';fs.textContent='Full screen';fs.setAttribute('aria-pressed','false');
+  let vph='';fs.addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()});
+  document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement,r=document.documentElement.style;fs.setAttribute('aria-pressed',String(on));
+   if(on){vph=r.getPropertyValue('--vph');r.removeProperty('--vph')}else if(vph)r.setProperty('--vph',vph)});nav.append(fs)}
+ shell.append(nav,body);main.prepend(shell);inner.hidden=true;}   // kept hidden: later code still fills the method sections inside it
 const sc=a=>a.map(v=>v*.9);
 const C={pre:'#8fd3ff',during:'#c7b5ff',post:'#e9d8b4',pink:'#ff5c8a',ink:'#ffffff',soft:'#b9cbe0',bg:'#071b30'};
 const SL={pre:'Pre-purchase',during:'During',post:'Post-purchase'};
@@ -806,7 +841,7 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  const show=(i,focus,push)=>{tabs.forEach((x,k)=>{const on=k===i;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;panels[k].hidden=!on});
   if(focus)tabs[i].focus();if(push){try{history.replaceState(null,'','#'+tabs[i].id.slice(4))}catch(e){}}};
  tabs.forEach((x,i)=>{x.addEventListener('click',()=>show(i,false,true));
-  x.addEventListener('keydown',e=>{const n=tabs.length;let j=null;if(e.key==='ArrowRight')j=(i+1)%n;else if(e.key==='ArrowLeft')j=(i-1+n)%n;else if(e.key==='Home')j=0;else if(e.key==='End')j=n-1;if(j!==null){e.preventDefault();show(j,true,true)}})});
+  x.addEventListener('keydown',e=>{const n=tabs.length;let j=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%n;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i-1+n)%n;else if(e.key==='Home')j=0;else if(e.key==='End')j=n-1;if(j!==null){e.preventDefault();show(j,true,true)}})});
  const route=h=>{if(!h)return false;const id=h.replace('#','');const ti=tabs.findIndex(x=>x.id==='tab-'+id);if(ti>=0){show(ti,false,false);return true}
   const el=document.getElementById(id);if(!el)return false;const pi=panels.findIndex(p=>p.contains(el));if(pi>=0)show(pi,false,false);setTimeout(()=>goTo(el),0);return true};
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&route(a.getAttribute('href'))){e.preventDefault();const id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(el){el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}}});
