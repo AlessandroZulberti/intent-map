@@ -100,7 +100,7 @@ verdicts = {}
 for c in SINGLES:
     used = max(usage[m][c] for m in models)
     st = [stab[m][c] for m in models if stab[m][c] is not None]
-    partner, n_sw = (swap_need[c].most_common(1)[0] if swap_need[c] else ("", 0))
+    partner, n_sw = (sorted(swap_need[c].items(), key=lambda kv: (-kv[1], SINGLES.index(kv[0])))[0] if swap_need[c] else ("", 0))   # ties broken by list order, so reruns match
     standin = named[c] and n_sw / named[c] > 1 / 3
     if used < 5:
         v = "too rare to judge"
