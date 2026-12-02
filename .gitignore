@@ -5,3 +5,5 @@ pipeline/judge_cache.json
 
 # Private frameworks and private builds: never committed
 private/
+pipeline/grammar_cache.json
+data/validation/grammar/dry_*
