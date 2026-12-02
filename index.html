@@ -244,6 +244,10 @@ details.acc.mini>summary::before{border-color:var(--pre)}
 html.framed .dshell{height:auto;min-height:calc(var(--vph,100vh) - 80px)}
 html.framed .dbody{overflow:visible}
 html.framed.dashboard .dpanel .dash{height:clamp(560px,calc(var(--vph,100vh) - 80px),1100px)}
+/* Full screen: the frame cannot scroll, so the tab body scrolls inside one screen */
+html.fs .dshell{height:100vh;min-height:0}
+html.fs .dbody{overflow:auto}
+html.fs.dashboard .dpanel .dash{height:100%}
 .dpanel:focus-visible{outline:3px solid var(--pre);outline-offset:-3px}
 .dashboard .dpanel .dash{height:100%}
 .dashboard .dpanel .band{padding-block:20px}
@@ -478,7 +482,7 @@ if(D.dashboard){document.documentElement.classList.add('dashboard');
  nav.append(list);
  if(document.fullscreenEnabled){const fs=document.createElement('button');fs.type='button';fs.className='fsbtn';fs.textContent='Full screen';fs.setAttribute('aria-pressed','false');
   let vph='';fs.addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()});
-  document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement,r=document.documentElement.style;fs.setAttribute('aria-pressed',String(on));
+  document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement,r=document.documentElement.style;fs.setAttribute('aria-pressed',String(on));document.documentElement.classList.toggle('fs',on);
    if(on){vph=r.getPropertyValue('--vph');r.removeProperty('--vph')}else if(vph)r.setProperty('--vph',vph)});nav.append(fs)}
  shell.append(nav,body);main.prepend(shell);inner.hidden=true;}   // kept hidden: later code still fills the method sections inside it
 const sc=a=>a.map(v=>v*.9);
