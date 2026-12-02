@@ -95,7 +95,7 @@ def main():
             t = d.get("reviewText", "")
             if not (250 <= len(t) <= 1500) or "http" in t:
                 continue
-            if not re.search(STRONG, t, re.I) or len(set(m.lower() for m in re.findall(WEAK, t, re.I))) < 1:
+            if not re.search(STRONG, t, re.I) or not re.search(WEAK, t, re.I):
                 continue
             group = next((g for g, p in GROUPS if re.search(p, t, re.I)), "O")
             rows.append({"id": "%s|%s|%s" % (d.get("reviewerID", ""), d.get("asin", ""), d.get("unixReviewTime", "")),
