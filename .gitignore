@@ -7,3 +7,5 @@ pipeline/judge_cache.json
 private/
 pipeline/grammar_cache.json
 data/validation/grammar/dry_*
+pipeline/reviews/
+data/validation/grammar_reviews/*_run*.json

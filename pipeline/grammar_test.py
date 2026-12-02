@@ -9,6 +9,7 @@ Usage:
   python3 pipeline/grammar_test.py --model openai/gpt-oss-120b --run 1
   python3 pipeline/grammar_test.py --model openai/gpt-oss-120b --run 2
   python3 pipeline/grammar_test.py --dry-run --model test --run 1          # no API calls, random answers
+  python3 pipeline/grammar_test.py --set reviews --model openai/gpt-oss-120b --run 1   # real reviews (run fetch_reviews.py first)
 Then: python3 pipeline/grammar_compare.py
 
 Writes data/validation/grammar/<model>_run<N>.json. Answers are cached in pipeline/grammar_cache.json,
@@ -29,10 +30,11 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VERSION = "grammar-1"
+SET = sys.argv[sys.argv.index("--set") + 1] if "--set" in sys.argv[:-1] else "larkhob"   # larkhob | reviews
+VERSION = "grammar-1" if SET == "larkhob" else "grammar-1-reviews"
 OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
 CACHE = os.path.join(HERE, "grammar_cache.json")
-OUTDIR = os.path.join(ROOT, "data", "validation", "grammar")
+OUTDIR = os.path.join(ROOT, "data", "validation", "grammar" if SET == "larkhob" else "grammar_reviews")
 SRC = {"B": "with the brand (help pages, specs, policies)", "M": "partly with the brand, partly outside",
        "X": "outside the brand (reviews, experts, regulators)"}
 STAGE = {"pre": "before purchase", "during": "during purchase", "post": "after purchase"}
@@ -78,7 +80,26 @@ def grammar_text():
 GRAMMAR = grammar_text()
 
 
+def prompt_review(n):
+    return (
+        "You read service experiences with Blueprint Grammar, a diagnostic language that names what kind of "
+        "problem a service has. Below is a real customer review of a kitchen or home product bought online "
+        "(brand names masked).\n\n"
+        "Conditions:\n%s\n\n"
+        "Rules: %s Read the service around the product: buying, delivery, returns, refunds, warranty, repair, "
+        "support, and the hand-offs between seller and manufacturer. A fault in the product itself is not a service "
+        "condition. If two conditions clearly work together and match a listed pair, name that pair and also list "
+        "both conditions. If the review describes no service condition, applies is \"no\" and conditions is empty. "
+        "If the obstacle looks deliberate, applies is \"adversarial\" and conditions is empty.\n\n"
+        "The review (%d of 5 stars): \"%s\"\n\n"
+        "Fill the fields in order. reason: one plain sentence under 30 words saying what the service condition is. "
+        "Then applies, conditions (at most three, fewest first) and pair (or an empty string)."
+        % (GRAMMAR, G["rule"], n.get("stars", 0), n["t"]))
+
+
 def prompt(n, steps):
+    if SET == "reviews":
+        return prompt_review(n)
     s = steps[n["step"]] if n["verdict"] == "partly" else None
     evidence = [
         "Shopper need (%s): \"%s\"" % (STAGE.get(n["stage"], n["stage"]), n["t"]),
@@ -167,11 +188,16 @@ def main():
         sys.exit("Set OPENROUTER_API_KEY first: export OPENROUTER_API_KEY=your-key")
     m = json.load(open(os.path.join(ROOT, "data", "map.json"), encoding="utf-8"))
     needs = [n for n in m["needs"] if n.get("open")]
+    if SET == "reviews":
+        path = os.path.join(HERE, "reviews", "review_set.json")
+        if not os.path.exists(path):
+            sys.exit("No review set yet. Run: python3 pipeline/fetch_reviews.py")
+        needs = json.load(open(path, encoding="utf-8"))
     cache = {} if DRY or not os.path.exists(CACHE) else json.load(open(CACHE, encoding="utf-8"))
     lock = threading.Lock()
     key = lambda n: "%s|%s|run%s||%s" % (VERSION, MODEL, RUN, n["t"])
     todo = [n for n in needs if DRY or key(n) not in cache or cache[key(n)].get("error")]
-    print("Reading %d open needs with %s, run %s (%d already cached)..." % (len(needs), MODEL, RUN, len(needs) - len(todo)))
+    print(("Reading %d " + ("reviews" if SET == "reviews" else "open needs") + " with %s, run %s (%d already cached)...") % (len(needs), MODEL, RUN, len(needs) - len(todo)))
     results, done = {}, [0]
 
     def work(q):
@@ -206,7 +232,8 @@ def main():
         v = results.get(n["t"]) or cache.get(key(n)) or {"error": "missing"}
         if "error" in v:
             failed += 1
-        rows.append(dict({"t": n["t"], "stage": n["stage"], "verdict": n["verdict"]}, **v))
+        base = {"t": n["t"], "id": n["id"], "group": n["group"]} if SET == "reviews" else {"t": n["t"], "stage": n["stage"], "verdict": n["verdict"]}
+        rows.append(dict(base, **v))
     os.makedirs(OUTDIR, exist_ok=True)
     name = re.sub(r"[^a-z0-9.]+", "-", MODEL.lower()).strip("-") + "_run%s.json" % RUN
     path = os.path.join(OUTDIR, "dry_" + name if DRY else name)

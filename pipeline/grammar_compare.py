@@ -1,6 +1,6 @@
 """Compare Blueprint Grammar readings across runs and judges, and test which conditions hold apart.
 
-Usage: python3 pipeline/grammar_compare.py [--dry]      (--dry reads the dry_ files instead)
+Usage: python3 pipeline/grammar_compare.py [--set reviews] [--dry]      (--dry reads the dry_ files instead)
 Reads data/validation/grammar/<model>_run<N>.json; writes data/validation/grammar/summary.md.
 
 Criteria, set on 2 December 2026 before any run. A condition is read as DISTINCT when all four hold:
@@ -23,7 +23,8 @@ from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DIR = os.path.join(ROOT, "data", "validation", "grammar")
+SET = sys.argv[sys.argv.index("--set") + 1] if "--set" in sys.argv[:-1] else "larkhob"
+DIR = os.path.join(ROOT, "data", "validation", "grammar" if SET == "larkhob" else "grammar_reviews")
 DRY = "--dry" in sys.argv
 G = json.load(open(os.path.join(HERE, "grammar.json"), encoding="utf-8"))
 SINGLES = [c["n"] for c in G["singles"]]
@@ -84,7 +85,7 @@ for t in common:
 
 pct = lambda v: "n/a" if v is None else "%d%%" % round(100 * v)
 lines = ["# Blueprint Grammar coding test", "",
-         "Judges: %s. Three runs each, %d open Larkhob needs read by every judge. Majority = named in 2 of 3 runs." % (
+         ("Judges: %s. Three runs each, %d " + ("real service reviews" if SET == "reviews" else "open Larkhob needs") + " read by every judge. Majority = named in 2 of 3 runs.") % (
              ", ".join(models), len(common)), "",
          "## How often the grammar applied (majority of runs)", "",
          "| Judge | applies | does not apply | deliberate obstacle | same conditions in all 3 runs |", "|---|---|---|---|---|"]

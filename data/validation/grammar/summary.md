@@ -23,7 +23,7 @@ Judges: deepseek/deepseek-v4.1-flash, nvidia/nemotron-3.5-super-vl:free, openai/
 | Repeated effort | 0 / 0 / 0 | n/a / n/a / n/a | n/a |  | too rare to judge |
 | Return | 0 / 0 / 0 | 0% / n/a / n/a | n/a |  | too rare to judge |
 | Directed effort (provisional) | 0 / 0 / 0 | n/a / n/a / n/a | n/a |  | too rare to judge |
-| Ambiguity (provisional) | 9 / 7 / 9 | 16% / 22% / 100% | 5% | Dependency (4 of 19 needs) | unstable, not shared |
+| Ambiguity (provisional) | 9 / 7 / 9 | 16% / 22% / 100% | 5% | Exchange (4 of 19 needs) | unstable, not shared |
 | Shelter (provisional) | 0 / 0 / 0 | n/a / n/a / n/a | n/a |  | too rare to judge |
 
 Stable: when a judge names the condition in any run, the share of needs where it names it in all three.
