@@ -240,7 +240,10 @@ details.acc.mini>summary::before{border-color:var(--pre)}
 .drail [role=tab]:focus-visible,.drail .fsbtn:focus-visible{outline:3px solid var(--pre);outline-offset:-3px}
 .drail .fsbtn{margin:auto 16px 0;min-height:44px;font:inherit;font-size:14px}
 .dbody{overflow:auto;min-height:0}
-html.framed .dshell{height:calc(var(--vph,100vh) - 80px)}   /* the WordPress page adds 80px to the viewport it reports */
+/* Embedded in the site: each tab is as tall as its content and the site page scrolls, so no blank space under short tabs */
+html.framed .dshell{height:auto;min-height:calc(var(--vph,100vh) - 80px)}
+html.framed .dbody{overflow:visible}
+html.framed.dashboard .dpanel .dash{height:clamp(560px,calc(var(--vph,100vh) - 80px),1100px)}
 .dpanel:focus-visible{outline:3px solid var(--pre);outline-offset:-3px}
 .dashboard .dpanel .dash{height:100%}
 .dashboard .dpanel .band{padding-block:20px}
@@ -469,6 +472,7 @@ if(D.dashboard){document.documentElement.classList.add('dashboard');
  shell.className='dshell';nav.className='drail';nav.setAttribute('aria-label','Dashboard');body.className='dbody';
  list.setAttribute('role','tablist');list.setAttribute('aria-orientation','vertical');list.setAttribute('aria-label','Dashboard sections');
  parts.forEach(([id,label,el],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='tab-'+id;b.setAttribute('aria-controls','dp-'+id);b.setAttribute('aria-selected',String(!i));b.tabIndex=i?-1:0;b.textContent=label;list.append(b);
+  b.addEventListener('click',()=>{if(document.documentElement.classList.contains('framed'))try{parent.postMessage({intentMapScroll:0},'*')}catch(e){}});
   const p=document.createElement('div');p.className='dpanel';p.id='dp-'+id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);p.tabIndex=0;p.hidden=!!i;
   ['role','aria-labelledby','tabindex'].forEach(a=>el.removeAttribute(a));if(el.classList.contains('tabpanel'))el.hidden=false;p.append(el);body.append(p)});
  nav.append(list);
@@ -849,7 +853,7 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  window.addEventListener('hashchange',()=>route(location.hash));route(location.hash);}
 {const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
  if(framed){window.addEventListener('message',e=>{if(e.source!==parent||!e.data)return;const v=e.data.intentMapViewport;if(typeof v==='number'&&v>200&&v<5000)document.documentElement.style.setProperty('--vph',Math.round(v)+'px')});const h=document.querySelector('h1');if(h){h.setAttribute('role','heading');h.setAttribute('aria-level','2')}document.documentElement.classList.add('framed');
-  const send=()=>{try{parent.postMessage({intentMapHeight:document.documentElement.scrollHeight},'*')}catch(e){}};
+  const send=()=>{try{parent.postMessage({intentMapHeight:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}};   // body, not the document: the document is never shorter than the frame, so the frame could only grow
   const ro2=new ResizeObserver(send);ro2.observe(document.body);send();}}
 sel=pts[gaps[0][1]];detail();renderRows();size();
 }
