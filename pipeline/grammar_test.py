@@ -163,6 +163,8 @@ def read_one(n, steps):
 
 
 def main():
+    if not DRY and not os.environ.get("OPENROUTER_API_KEY"):
+        sys.exit("Set OPENROUTER_API_KEY first: export OPENROUTER_API_KEY=your-key")
     m = json.load(open(os.path.join(ROOT, "data", "map.json"), encoding="utf-8"))
     needs = [n for n in m["needs"] if n.get("open")]
     cache = {} if DRY or not os.path.exists(CACHE) else json.load(open(CACHE, encoding="utf-8"))
