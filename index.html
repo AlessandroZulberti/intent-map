@@ -238,7 +238,7 @@ details.acc.mini>summary::before{border-color:var(--pre)}
 .drail [role=tab][aria-selected=true]{color:var(--ink);border-left-color:var(--pre);background:var(--bg);font-weight:600}
 .drail [role=tab]:hover{color:var(--ink)}
 .drail [role=tab]:focus-visible,.drail .fsbtn:focus-visible{outline:3px solid var(--pre);outline-offset:-3px}
-.drail .fsbtn{margin:auto 16px 0;min-height:44px;font:inherit;font-size:14px}
+.drail .fsbtn{margin:0 16px 4px;min-height:40px;font:inherit;font-size:14px}
 .dbody{overflow:auto;min-height:0}
 /* Embedded in the site: each tab is as tall as its content and the site page scrolls, so no blank space under short tabs */
 html.framed .dshell{height:auto;min-height:calc(var(--vph,100vh) - 80px)}
@@ -247,10 +247,26 @@ html.framed.dashboard .dpanel .dash{height:clamp(560px,calc(var(--vph,100vh) - 8
 /* Full screen: the frame cannot scroll, so the tab body scrolls inside one screen */
 html.fs .dshell{height:100vh;min-height:0}
 html.fs .dbody{overflow:auto}
+html.fs .dpanel{min-height:100%}
+html.fs #dp-map{height:100%}
 html.fs.dashboard .dpanel .dash{height:100%}
+/* Full screen: a right-hand panel per tab with its filters and a list of its sections */
+.dside{display:none}
+html.fs .dpanel.hasside:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+html.fs .dpanel.hasside>:first-child{min-width:0}
+html.fs .dside{display:flex;flex-direction:column;gap:18px;position:sticky;top:0;max-height:100vh;overflow:auto;border-left:1px solid var(--rule);background:var(--deep);padding:20px 16px;box-sizing:border-box;min-height:100vh}
+.dside h2{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+.dside .tools{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0}
+.dside .tools select,.dside .tools input,.dside .tools button{width:100%}
+.dside .fwlist{display:flex;flex-direction:column;gap:8px}
+.dside .dindex{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.dside .dindex button{width:100%;text-align:left;border:0;border-left:3px solid transparent;border-radius:0;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.35;padding:8px 10px;min-height:44px;cursor:pointer}
+.dside .dindex button:hover{background:var(--bg);border-left-color:var(--pre)}
+.dside .dindex button:focus-visible{outline:3px solid var(--pre);outline-offset:-3px}
 .dpanel:focus-visible{outline:3px solid var(--pre);outline-offset:-3px}
 .dashboard .dpanel .dash{height:100%}
 .dashboard .dpanel .band{padding-block:20px}
+.dashboard .dpanel>.tabpanel,.dashboard .dpanel.hasside>.tabpanel{padding:20px max(5vw,16px)}
 @media(max-width:900px){.dshell{grid-template-columns:minmax(0,1fr);height:auto}.drail{flex-direction:row;border-right:0;border-bottom:1px solid var(--rule);padding:0;overflow-x:auto}.drail [role=tablist]{flex-direction:row;overflow-x:auto;min-width:100%}.drail [role=tab]{flex:none;border-left:0;border-bottom:4px solid transparent;white-space:nowrap}.drail [role=tab][aria-selected=true]{border-bottom-color:var(--pre)}.drail .fsbtn{display:none}.dbody{overflow:visible}}
 </style>
 </head>
@@ -482,8 +498,23 @@ if(D.dashboard){document.documentElement.classList.add('dashboard');
  nav.append(list);
  if(document.fullscreenEnabled){const fs=document.createElement('button');fs.type='button';fs.className='fsbtn';fs.textContent='Full screen';fs.setAttribute('aria-pressed','false');
   let vph='';fs.addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()});
-  document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement,r=document.documentElement.style;fs.setAttribute('aria-pressed',String(on));document.documentElement.classList.toggle('fs',on);
-   if(on){vph=r.getPropertyValue('--vph');r.removeProperty('--vph')}else if(vph)r.setProperty('--vph',vph)});nav.append(fs)}
+  const moved=[];
+  const sides=on=>{if(!on){moved.forEach(([el,mark])=>{mark.replaceWith(el)});moved.length=0;body.querySelectorAll('.dside').forEach(x=>{x.parentElement.classList.remove('hasside');x.remove()});return}
+   const shown=(el,p)=>{const h=el.closest('[hidden]');return !h||h===p||!p.contains(h)};
+   body.querySelectorAll('.dpanel').forEach(p=>{if(p.id==='dp-map')return;
+    const ctrls=[...p.querySelectorAll('.tools, #fwList, #fwBar:not([hidden]), #qcount')].filter(el=>!el.closest('details:not([open])')&&shown(el,p));
+    const heads=[...p.querySelectorAll('h2, details > summary > h3')].filter(h=>shown(h,p)&&h.textContent.trim());
+    if(!ctrls.length&&heads.length<2)return;
+    const side=document.createElement('aside');side.className='dside';side.setAttribute('aria-label','Filters and sections');
+    if(ctrls.length){const g=document.createElement('div'),h=document.createElement('h2');h.textContent='Filter';g.append(h);
+     ctrls.forEach(el=>{const mark=document.createComment('dside');el.before(mark);moved.push([el,mark]);g.append(el)});side.append(g)}
+    if(heads.length>=2){const g=document.createElement('nav'),h=document.createElement('h2'),ul=document.createElement('ul');h.textContent='On this tab';g.setAttribute('aria-label','On this tab');ul.className='dindex';
+     heads.forEach(hd=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.textContent=hd.textContent.trim();
+      bt.addEventListener('click',()=>{const d=hd.closest('details');if(d)d.open=true;hd.scrollIntoView({behavior:'smooth',block:'start'});const t=d?d.querySelector('summary'):hd;t.setAttribute('tabindex','-1');t.focus({preventScroll:true})});li.append(bt);ul.append(li)});
+     g.append(h,ul);side.append(g)}
+    p.classList.add('hasside');p.append(side)})};
+  document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement,r=document.documentElement.style;fs.setAttribute('aria-pressed',String(on));fs.textContent=on?'Exit full screen':'Full screen';document.documentElement.classList.toggle('fs',on);sides(on);
+   if(on){vph=r.getPropertyValue('--vph');r.removeProperty('--vph')}else if(vph)r.setProperty('--vph',vph)});nav.prepend(fs)}
  shell.append(nav,body);main.prepend(shell);inner.hidden=true;}   // kept hidden: later code still fills the method sections inside it
 const sc=a=>a.map(v=>v*.9);
 const C={pre:'#8fd3ff',during:'#c7b5ff',post:'#e9d8b4',pink:'#ff5c8a',ink:'#ffffff',soft:'#b9cbe0',bg:'#071b30'};
