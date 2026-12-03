@@ -281,6 +281,7 @@ html.embed .fwgrid{grid-template-columns:minmax(0,1fr);gap:16px}
 html.embed .fwlist{flex-direction:row;flex-wrap:wrap;gap:8px}
 html.embed .fwlist .fwcard{width:auto;min-height:0;padding:6px 12px}
 html.embed .fwlist .fwcard span{display:none}
+html.embed.dashboard .dhead{display:none}   /* premium is a working tool: no public headline or figures */
 /* Sections of the open tab, listed under the tabs in the rail */
 .dsubs{border-top:1px solid var(--rule);padding:12px 0 0}
 .dsubs[hidden]{display:none}
@@ -1032,6 +1033,8 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  const view=three=>{v2.setAttribute('aria-pressed',String(!three));v3.setAttribute('aria-pressed',String(three));box.hidden=three;stage.hidden=!three;if(three)requestAnimationFrame(size)};
  v2.addEventListener('click',()=>view(false));v3.addEventListener('click',()=>view(true));
 }
+// Inside the lab shell: hand the action list to the shell's worklist
+if(EMBED){const sendAct=()=>{try{parent.postMessage({rooms:'actions',rows:ACT.map(x=>({lv:x.lv,t:x.n.t,ow:x.ow,ac:x.ac,why:x.why,ms:x.n.missing||'',st:x.n.stage}))},'*')}catch(e){}};sendAct();window.addEventListener('message',e=>{if((e.data||{}).roomsHello)sendAct()})}
 sel=pts[gaps[0][1]];detail();renderRows();size();
 }
 </script>
