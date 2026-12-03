@@ -40,6 +40,9 @@ legend{font-weight:600;padding:0;margin-bottom:.3rem}
 .conds .pl{display:block;font-size:.92rem}
 .conds .eg{display:block;font-size:.85rem;color:#555;font-style:italic}
 .conds input:disabled+span{opacity:.45}
+.sub{grid-column:1/-1;margin:-.1rem 0 .4rem 2.1rem;padding:.4rem .6rem;border-left:3px solid #0b4f8a;background:#f3f6fb}
+.sub legend{font-size:.9rem;margin-bottom:.15rem}
+.sub .opts label{font-size:.92rem;min-height:32px}
 .note{font-size:.85rem;color:#a1271b;min-height:1.2em;margin:.2rem 0 0}
 .defs details{border-bottom:1px solid #ddd;padding:.35rem 0}
 .defs summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
@@ -55,7 +58,7 @@ legend{font-weight:600;padding:0;margin-bottom:.3rem}
     <h1>Blueprint Grammar coding sheet</h1>
     <p>You will read 30 real customer reviews of kitchen and home products bought online. Brand names are masked. For each, read the <b>service</b> around the product (buying, delivery, returns, refunds, warranty, repair, support, hand-offs between seller and manufacturer) with the conditions listed on the right.</p>
     <p><b>The first question for every review:</b> is there a problem with the <b>service around</b> the product, not just the product breaking? If it only says the product broke or was poor, choose &ldquo;Does not apply&rdquo;.</p>
-    <p><b>Rules.</b> <span id="rule"></span> A fault in the product itself is not a service condition. If the review describes no service condition, choose &ldquo;Does not apply&rdquo;. If the obstacle looks deliberate, choose &ldquo;Deliberate obstacle&rdquo;. If two conditions clearly work together and match a listed pair, tick both and choose the pair.</p>
+    <p><b>Rules.</b> <span id="rule"></span> A fault in the product itself is not a service condition. If the review describes no service condition, choose &ldquo;No, only the product&rdquo;. If the obstacle looks deliberate, choose &ldquo;Yes, but it looks deliberate&rdquo;. If two conditions clearly work together and match a listed pair, tick both and choose the pair. Three conditions ask a short follow-up when ticked; answer it if the review makes it clear.</p>
     <p>Work on your own and do not look up how anyone else coded these. There is no right answer to match. Your progress is saved in this browser; when you finish, download your answers and send the file back.</p>
   </div>
   <div class="who"><label for="coder">Your name or initials</label><input type="text" id="coder" autocomplete="off"></div>
@@ -103,7 +106,9 @@ legend{font-weight:600;padding:0;margin-bottom:.3rem}
         return '<label><input type="radio" name="' + n + 'a" value="' + o[0] + '"> ' + o[1] + '</label>'; }).join('') + '</div></fieldset>' +
       '<fieldset class="cf"><legend>What kind of service problem? Tick at most three, fewest that explain it</legend><div class="conds">' +
       D.singles.map(function (c, k) {
-        return '<label><input type="checkbox" name="' + n + 'c" value="' + esc(c.n) + '"><span><b>' + esc(c.n) + (c.provisional ? ' <span class="prov">(provisional)</span>' : '') + '</b><span class="pl">' + esc(c.plain || c.d) + '</span>' + (c.eg ? '<span class="eg">e.g. ' + esc(c.eg) + '</span>' : '') + '</span></label>'; }).join('') +
+        return '<label><input type="checkbox" name="' + n + 'c" value="' + esc(c.n) + '"><span><b>' + esc(c.n) + (c.provisional ? ' <span class="prov">(provisional)</span>' : '') + '</b><span class="pl">' + esc(c.plain || c.d) + '</span>' + (c.eg ? '<span class="eg">e.g. ' + esc(c.eg) + '</span>' : '') + '</span></label>' +
+          (c.subs ? '<fieldset class="sub" data-for="' + esc(c.n) + '" hidden><legend>' + esc(c.subq) + ' <span class="prov">(optional)</span></legend><div class="opts">' +
+            c.subs.map(function (o) { return '<label><input type="radio" name="' + n + 's' + k + '" value="' + esc(o) + '"> ' + esc(o) + '</label>'; }).join('') + '</div></fieldset>' : ''); }).join('') +
       '</div><p class="note" aria-live="polite"></p></fieldset>' +
       '<p><label for="' + n + 'p"><b>Pair</b> (optional)</label><br><select id="' + n + 'p"><option value="">No pair</option>' +
       D.pairs.map(function (p) { return '<option value="' + esc(p.n) + '">' + esc(p.n) + (p.plain ? ': ' + esc(p.plain) : '') + '</option>'; }).join('') + '</select></p>' +
@@ -114,7 +119,10 @@ legend{font-weight:600;padding:0;margin-bottom:.3rem}
     var n = 'r' + i, el = document.getElementById(n);
     var a = el.querySelector('input[name="' + n + 'a"]:checked');
     var conds = [].map.call(el.querySelectorAll('input[name="' + n + 'c"]:checked'), function (x) { return x.value; });
-    return { applies: a ? a.value : '', conditions: a && a.value === 'yes' ? conds : [], pair: a && a.value === 'yes' ? document.getElementById(n + 'p').value : '',
+    var subs = {};
+    el.querySelectorAll('.sub').forEach(function (f) { var c = f.getAttribute('data-for'), r = f.querySelector('input:checked');
+      if (r && conds.indexOf(c) >= 0 && a && a.value === 'yes') subs[c] = r.value; });
+    return { applies: a ? a.value : '', conditions: a && a.value === 'yes' ? conds : [], subs: subs, pair: a && a.value === 'yes' ? document.getElementById(n + 'p').value : '',
       reason: document.getElementById(n + 'w').value.trim() };
   }
   function complete(x) { return x.applies && (x.applies !== 'yes' || x.conditions.length >= 1); }
@@ -128,12 +136,17 @@ legend{font-weight:600;padding:0;margin-bottom:.3rem}
       var rb = el.querySelector('input[name="' + n + 'a"][value="' + a.applies + '"]'); if (rb) rb.checked = true;
       el.querySelectorAll('input[name="' + n + 'c"]').forEach(function (c) { c.checked = (a.conditions || []).indexOf(c.value) >= 0; });
       document.getElementById(n + 'p').value = a.pair || '';
+      Object.keys(a.subs || {}).forEach(function (c) { el.querySelectorAll('.sub').forEach(function (f) {
+        if (f.getAttribute('data-for') === c) { var r = f.querySelector('input[value="' + a.subs[c].replace(/"/g, '\\"') + '"]'); if (r) r.checked = true; } }); });
       document.getElementById(n + 'w').value = a.reason || '';
     }
     function sync() {
       var applies = (el.querySelector('input[name="' + n + 'a"]:checked') || {}).value;
       el.querySelectorAll('input[name="' + n + 'c"]').forEach(function (c) { c.disabled = applies !== 'yes'; });
       document.getElementById(n + 'p').disabled = applies !== 'yes';
+      el.querySelectorAll('.sub').forEach(function (f) { var c = f.getAttribute('data-for');
+        var box = [].filter.call(el.querySelectorAll('input[name="' + n + 'c"]'), function (x) { return x.value === c; })[0];
+        f.hidden = !(applies === 'yes' && box && box.checked); });
     }
     el.addEventListener('change', function (e) {
       if (e.target.name === n + 'c') {

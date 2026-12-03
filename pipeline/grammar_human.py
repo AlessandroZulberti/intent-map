@@ -29,7 +29,7 @@ SAMPLE = json.load(open(os.path.join(DIR, "human_sample_ids.json")))["ids"]
 
 def norm(x):
     a = x.get("applies") or ""
-    return {"applies": a, "conds": frozenset(x.get("conditions", [])) if a == "yes" else frozenset()}
+    return {"applies": a, "conds": frozenset(x.get("conditions", [])) if a == "yes" else frozenset(), "subs": x.get("subs") or {}}
 
 
 coders = {}
@@ -52,7 +52,7 @@ for m, rs in runs.items():
             continue
         a = Counter(g["applies"] for g in got).most_common(1)[0][0]
         conds = frozenset(c for c in SINGLES if sum(c in g["conds"] for g in got) >= 2) if a == "yes" else frozenset()
-        maj[i] = {"applies": a, "conds": conds}
+        maj[i] = {"applies": a, "conds": conds, "subs": {}}
     coders["Model: " + m.split("/")[-1]] = maj
 
 if not any(k.startswith("Human") for k in coders):
@@ -80,8 +80,13 @@ def compare(x, y):
         hit = [i for i in ids if c in x[i]["conds"] or c in y[i]["conds"]]
         if hit:
             per[c] = (sum(c in x[i]["conds"] and c in y[i]["conds"] for i in hit), len(hit))
+    subs = {}
+    for c in ("Threshold", "Dependency", "Exchange"):
+        k = [i for i in ids if c in x[i]["subs"] and c in y[i]["subs"]]
+        if k:
+            subs[c] = (sum(x[i]["subs"][c] == y[i]["subs"][c] for i in k), len(k))
     return {"n": len(ids), "same": sum(p == q for p, q in zip(a, b)), "kappa": kappa(a, b),
-            "both": len(both), "overlap": (sum(jac) / len(jac)) if jac else None, "per": per}
+            "both": len(both), "overlap": (sum(jac) / len(jac)) if jac else None, "per": per, "subs": subs}
 
 
 pct = lambda v: "n/a" if v is None else "%d%%" % round(100 * v)
@@ -110,7 +115,13 @@ if hh:
             cells.append("%d of %d" % v if v else "")
         if any(cells):
             lines.append("| %s | %s |" % (c, " | ".join(cells)))
-    lines += ["", "Of the reviews where either coder named the condition, how many both named.", ""]
+    lines += ["", "Of the reviews where either coder named the condition, how many both named.", "",
+              "## Follow-up answers, human against human", "",
+              "Threshold (what blocks it), Dependency (waiting for what), Exchange (what failed to pass). Scored apart from the conditions: of the reviews where both coders ticked the condition and both answered the follow-up, how many gave the same answer.", ""]
+    for p in hh:
+        sb = results[p]["subs"]
+        lines.append("- %s vs %s: %s" % (p[0], p[1], "; ".join("%s %d of %d" % (c, v[0], v[1]) for c, v in sb.items()) or "no follow-ups answered by both"))
+    lines.append("")
 else:
     lines += ["Only one human coder so far: human against human needs a second coder.", ""]
 out = os.path.join(DIR, "summary_human.md")
