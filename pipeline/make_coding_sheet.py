@@ -44,8 +44,10 @@ PLAIN = {
                         "Only after six emails and a formal complaint did they agree."),
     "Ambiguity": ("They can carry on, but can't tell what is actually going on.",
                   "The status says 'processed' and nobody can tell me what that means."),
-    "Shelter": ("They needed a pause or reassurance before they could carry on.",
-                "I just wanted to know my money was safe before trying again."),
+    "Shelter": ("After a setback, the service had to give a pause or reassurance before they could start again. Disappointment alone is not Shelter.",
+                "After the failed delivery I wouldn't reorder until someone confirmed the refund had gone through."),
+    "Edge": ("The service stops before their need does, and they have to find the rest themselves.",
+             "They don't do repairs. If you can find a repair person, the part costs about $90."),
     "Indirect access + Threshold": ("The door looks open, but there is a hidden gate at the step itself.", ""),
     "Route + Interruption": ("A long path that breaks, and it is hard to get back on it.", ""),
     "Dependency + Exchange": ("Hidden work elsewhere, and a handover that drops things.", ""),
@@ -70,7 +72,7 @@ def main():
     rows = sample()
     for c in g["singles"] + g["pairs"]:
         c["plain"], c["eg"] = PLAIN.get(c["n"], ("", ""))
-    data = {"version": "grammar-1-reviews", "rule": g["rule"], "singles": g["singles"], "pairs": g["pairs"],
+    data = {"version": "grammar-2-reviews", "rule": g["rule"], "singles": g["singles"], "pairs": g["pairs"],
             "reviews": [{"id": r["id"], "t": r["t"], "stars": r["stars"]} for r in rows]}
     html = open(os.path.join(HERE, "coding_sheet_template.html"), encoding="utf-8").read()
     html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
