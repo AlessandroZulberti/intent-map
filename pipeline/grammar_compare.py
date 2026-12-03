@@ -24,7 +24,8 @@ from collections import Counter, defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SET = sys.argv[sys.argv.index("--set") + 1] if "--set" in sys.argv[:-1] else "larkhob"
-DIR = os.path.join(ROOT, "data", "validation", "grammar" if SET == "larkhob" else "grammar_reviews")
+GV = sys.argv[sys.argv.index("--gv") + 1] if "--gv" in sys.argv[:-1] else "1"   # --gv 2 for the version with Edge
+DIR = os.path.join(ROOT, "data", "validation", ("grammar" if SET == "larkhob" else "grammar_reviews") + ("" if GV == "1" else "_v" + GV))
 DRY = "--dry" in sys.argv
 G = json.load(open(os.path.join(HERE, "grammar.json"), encoding="utf-8"))
 SINGLES = [c["n"] for c in G["singles"]]

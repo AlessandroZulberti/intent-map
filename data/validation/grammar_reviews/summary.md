@@ -25,6 +25,7 @@ Judges: deepseek/deepseek-v4.1-flash, nvidia/nemotron-3.5-super-vl:free, openai/
 | Directed effort (provisional) | 1 / 2 / 0 | 0% / 17% / n/a | 0% | Indirect access (1 of 2 needs) | too rare to judge |
 | Ambiguity (provisional) | 2 / 1 / 0 | 50% / 50% / n/a | 0% | Indirect access (1 of 3 needs) | too rare to judge |
 | Shelter (provisional) | 0 / 0 / 0 | n/a / n/a / n/a | n/a |  | too rare to judge |
+| Edge (provisional) | 0 / 0 / 0 | n/a / n/a / n/a | n/a |  | too rare to judge |
 
 Stable: when a judge names the condition in any run, the share of needs where it names it in all three.
 Shared: of the needs where any judge names it, the share where every judge does.

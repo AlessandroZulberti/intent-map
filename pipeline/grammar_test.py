@@ -31,10 +31,11 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SET = sys.argv[sys.argv.index("--set") + 1] if "--set" in sys.argv[:-1] else "larkhob"   # larkhob | reviews
-VERSION = "grammar-1" if SET == "larkhob" else "grammar-1-reviews"
+GV = "2"   # grammar version: 1 = as published 2 December 2026; 2 = with Edge (3 December). Results go to separate folders.
+VERSION = ("grammar-%s" if SET == "larkhob" else "grammar-%s-reviews") % GV
 OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
 CACHE = os.path.join(HERE, "grammar_cache.json")
-OUTDIR = os.path.join(ROOT, "data", "validation", "grammar" if SET == "larkhob" else "grammar_reviews")
+OUTDIR = os.path.join(ROOT, "data", "validation", ("grammar" if SET == "larkhob" else "grammar_reviews") + ("" if GV == "1" else "_v" + GV))
 SRC = {"B": "with the brand (help pages, specs, policies)", "M": "partly with the brand, partly outside",
        "X": "outside the brand (reviews, experts, regulators)"}
 STAGE = {"pre": "before purchase", "during": "during purchase", "post": "after purchase"}
