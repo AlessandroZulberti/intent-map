@@ -270,6 +270,17 @@ html.embed .drail{display:none}
 html.embed .dshell{grid-template-columns:minmax(0,1fr);height:100vh}
 html.embed .dbody{overflow:auto}
 html.embed .dpanel .dash{height:100vh}
+/* Content follows the shell: same padding, left-aligned, same heading sizes */
+html.embed .dpanel .band,html.embed .dpanel>.tabpanel,html.embed .dpanel.hasside>.tabpanel{padding:20px 24px 40px}
+html.embed .dpanel .wrap{max-width:none;margin:0}
+html.embed .dpanel .psec{padding:20px 0}
+html.embed .dpanel h2{font-size:24px;line-height:1.2}
+html.embed .dpanel .lede{font-size:15px;max-width:72ch}
+html.embed .dash{padding:20px 24px}
+html.embed .fwgrid{grid-template-columns:minmax(0,1fr);gap:16px}
+html.embed .fwlist{flex-direction:row;flex-wrap:wrap;gap:8px}
+html.embed .fwlist .fwcard{width:auto;min-height:0;padding:6px 12px}
+html.embed .fwlist .fwcard span{display:none}
 /* Sections of the open tab, listed under the tabs in the rail */
 .dsubs{border-top:1px solid var(--rule);padding:12px 0 0}
 .dsubs[hidden]{display:none}
