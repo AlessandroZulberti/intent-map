@@ -265,6 +265,11 @@ html.fs .dside{display:flex;flex-direction:column;gap:18px;position:sticky;top:0
 .dside .dindex button:hover{background:var(--bg);border-left-color:var(--pre)}
 .dside .dindex button:focus-visible{outline:3px solid var(--pre);outline-offset:-3px}
 .dpanel:focus-visible{outline:3px solid var(--pre);outline-offset:-3px}
+/* Inside the lab shell: the shell owns the rail, this page is only the content */
+html.embed .drail{display:none}
+html.embed .dshell{grid-template-columns:minmax(0,1fr);height:100vh}
+html.embed .dbody{overflow:auto}
+html.embed .dpanel .dash{height:100vh}
 /* Sections of the open tab, listed under the tabs in the rail */
 .dsubs{border-top:1px solid var(--rule);padding:12px 0 0}
 .dsubs[hidden]{display:none}
@@ -542,6 +547,7 @@ button.bpstep.dim{opacity:.35}
 <script>
 {
 const D=__DATA__;
+const EMBED=!!(window.ROOMS_EMBED||/[?&]embed=1/.test(location.search));if(EMBED)document.documentElement.classList.add('embed');
 if(D.dashboard){document.documentElement.classList.add('dashboard');
  document.getElementById('tab-how')?.remove();
  document.querySelectorAll('#panel-how, .dtitle .lede, .dtitle .brand, details.howto').forEach(e=>{e.hidden=true;e.setAttribute('aria-hidden','true');});}
@@ -572,7 +578,16 @@ if(D.dashboard){document.documentElement.classList.add('dashboard');
   subs.hidden=false;subs.innerHTML='<h2>On this tab</h2><ul></ul>';const ul=subs.querySelector('ul');
   heads.forEach(hd=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.textContent=hd.textContent.trim();
    bt.addEventListener('click',()=>{const d=hd.closest('details');if(d)d.open=true;hd.scrollIntoView({behavior:'smooth',block:'start'});const t=d?d.querySelector('summary'):hd;t.setAttribute('tabindex','-1');t.focus({preventScroll:true})});li.append(bt);ul.append(li)})};
- new MutationObserver(()=>setTimeout(subsFor,0)).observe(list,{attributes:true,subtree:true,attributeFilter:['aria-selected']});
+ let lastHeads=[];
+ const tell=()=>{if(!EMBED)return;const sel=list.querySelector('[aria-selected=true]');const p=sel&&document.getElementById(sel.getAttribute('aria-controls'));
+  lastHeads=p?[...p.querySelectorAll('h2, details > summary > h3')].filter(h=>!h.closest('[hidden]')&&h.textContent.trim()&&!h.closest('.dside')):[];
+  try{parent.postMessage({rooms:'state',tabs:[...list.querySelectorAll('[role=tab]')].map(b=>[b.id.slice(4),b.textContent]),tab:sel?sel.id.slice(4):'',sections:lastHeads.map(h=>h.textContent.trim())},'*')}catch(e){}};
+ if(EMBED)window.addEventListener('message',e=>{const d=e.data||{};
+  if(d.roomsTab){const b=document.getElementById('tab-'+d.roomsTab);if(b){b.click();const pn=document.getElementById(b.getAttribute('aria-controls'));if(pn)pn.scrollTop=0;body.scrollTop=0}}
+  if(typeof d.roomsJump==='number'){const hd=lastHeads[d.roomsJump];if(hd){const dt=hd.closest('details');if(dt)dt.open=true;hd.scrollIntoView({block:'start'});const tg=dt?dt.querySelector('summary'):hd;tg.setAttribute('tabindex','-1');tg.focus({preventScroll:true})}}
+  if(d.roomsHello)tell()});
+ new MutationObserver(()=>setTimeout(()=>{subsFor();tell()},0)).observe(list,{attributes:true,subtree:true,attributeFilter:['aria-selected']});
+ window.addEventListener('load',()=>setTimeout(tell,50));
  window.addEventListener('load',subsFor);setTimeout(subsFor,0);
  if(document.fullscreenEnabled){const fs=document.createElement('button');fs.type='button';fs.className='fsbtn';fs.textContent='Full screen';fs.setAttribute('aria-pressed','false');
   let vph='';fs.addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()});
@@ -965,7 +980,7 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&route(a.getAttribute('href'))){e.preventDefault();const id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(el){el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}}});
  window.addEventListener('hashchange',()=>route(location.hash));route(location.hash);}
 {const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
- if(framed){window.addEventListener('message',e=>{if(e.source!==parent||!e.data)return;const v=e.data.intentMapViewport;if(typeof v==='number'&&v>200&&v<5000)document.documentElement.style.setProperty('--vph',Math.round(v)+'px')});const h=document.querySelector('h1');if(h){h.setAttribute('role','heading');h.setAttribute('aria-level','2')}document.documentElement.classList.add('framed');
+ if(framed&&!EMBED){window.addEventListener('message',e=>{if(e.source!==parent||!e.data)return;const v=e.data.intentMapViewport;if(typeof v==='number'&&v>200&&v<5000)document.documentElement.style.setProperty('--vph',Math.round(v)+'px')});const h=document.querySelector('h1');if(h){h.setAttribute('role','heading');h.setAttribute('aria-level','2')}document.documentElement.classList.add('framed');
   const send=()=>{try{parent.postMessage({intentMapHeight:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}};   // body, not the document: the document is never shorter than the frame, so the frame could only grow
   const ro2=new ResizeObserver(send);ro2.observe(document.body);send();}}
 // 2D blueprint: the default view. Three stage columns, one card per step, one mark per need.
