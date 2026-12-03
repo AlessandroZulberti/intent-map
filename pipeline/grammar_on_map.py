@@ -13,7 +13,10 @@ import collections, glob, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 runs = collections.defaultdict(list)
-for f in sorted(glob.glob(os.path.join(ROOT, "data", "validation", "grammar", "*_run[123].json"))):
+GDIR = os.path.join(ROOT, "data", "validation", "grammar_v2")
+if not glob.glob(os.path.join(GDIR, "*_run[123].json")):
+    GDIR = os.path.join(ROOT, "data", "validation", "grammar")
+for f in sorted(glob.glob(os.path.join(GDIR, "*_run[123].json"))):
     if os.path.basename(f).startswith("dry"):
         continue
     m = json.load(open(f, encoding="utf-8"))
@@ -46,5 +49,5 @@ for t in texts:
 path = os.path.join(ROOT, "data", "grammar_on_map.json")
 json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
 agreed = sum(1 for v in out.values() if v["agreed"])
-print("Wrote %s: %d open needs, %d with a condition two or more judges agree on, judges: %s"
-      % (os.path.relpath(path, ROOT), len(out), agreed, ", ".join(sorted(runs))))
+print("From %s. Wrote %s: %d open needs, %d with a condition two or more judges agree on, judges: %s"
+      % (os.path.relpath(GDIR, ROOT), os.path.relpath(path, ROOT), len(out), agreed, ", ".join(sorted(runs))))

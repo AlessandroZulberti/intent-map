@@ -17,11 +17,14 @@ import glob
 import itertools
 import json
 import os
+import sys
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DIR = os.path.join(ROOT, "data", "validation", "grammar_reviews")
+GV = sys.argv[sys.argv.index("--gv") + 1] if "--gv" in sys.argv[:-1] else "1"   # --gv 2: score against the runs with the revised sheet
+RUNDIR = DIR + "_v2" if GV == "2" and os.path.isdir(DIR + "_v2") else DIR
 G = json.load(open(os.path.join(HERE, "grammar.json"), encoding="utf-8"))
 SINGLES = [c["n"] for c in G["singles"]]
 SAMPLE = json.load(open(os.path.join(DIR, "human_sample_ids.json")))["ids"]
@@ -37,7 +40,7 @@ for p in sorted(glob.glob(os.path.join(DIR, "human", "human_*.json"))):
     d = json.load(open(p, encoding="utf-8"))
     coders["Human: " + d.get("coder", os.path.basename(p))] = {r["id"]: norm(r) for r in d["readings"] if r.get("applies")}
 runs = {}
-for p in glob.glob(os.path.join(DIR, "*_run*.json")):
+for p in glob.glob(os.path.join(RUNDIR, "*_run*.json")):
     if os.path.basename(p).startswith("dry_"):
         continue
     d = json.load(open(p, encoding="utf-8"))
@@ -124,7 +127,7 @@ if hh:
     lines.append("")
 else:
     lines += ["Only one human coder so far: human against human needs a second coder.", ""]
-out = os.path.join(DIR, "summary_human.md")
+out = os.path.join(RUNDIR, "summary_human.md")
 open(out, "w", encoding="utf-8").write("\n".join(lines))
 print("\n".join(lines))
 print("Wrote", os.path.relpath(out, ROOT))

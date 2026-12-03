@@ -38,6 +38,17 @@ if "calib" not in d:
 BUILT_IN = {"acc", "cat", "shop", "ai", "tier", "dg", "src"}
 reserved = set().union(*(n.keys() for n in d["needs"]))
 texts = {n["t"]: n for n in d["needs"]}
+# The judge numbered the steps it was shown, so its reasons say "Step 1"; on the page that clashes with the map's step numbers
+def unnumber(s, verdict):
+    def rep(m):
+        w = "the closest step" if verdict == "none" else "this step"
+        before = s[:m.start()].rstrip()
+        return w[0].upper() + w[1:] if not before or before[-1] in ".:;!?" else w
+    return re.sub(r"\b[Ss]tep[\s\u202f\u00a0]*\d+\b", rep, s)
+for n in d["needs"]:
+    for k in ("reason", "evidence", "step_gives"):
+        if n.get(k):
+            n[k] = unnumber(n[k], n.get("verdict"))
 # Blueprint Grammar readings of the open needs (pipeline/grammar_on_map.py), if present
 gp = os.path.join(root, "data", "grammar_on_map.json")
 if os.path.exists(gp):

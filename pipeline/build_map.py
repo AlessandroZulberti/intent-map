@@ -197,7 +197,7 @@ def judge(need, options):
         + (STRICT4_RULES if PROMPT == "strict-4" else "\n") + (
         "%s\n"
         "Now the real case.\nNeed: \"%s\"\nSteps:\n%s\n\n"
-        "Fill every field in order. customer_needs_to_know: the specific thing they must find out or do. "
+        "Fill every field in order. In reason and evidence, name a step by its title, never by its number. customer_needs_to_know: the specific thing they must find out or do. "
         "what_that_step_gives: what the best step would actually tell or let them do. reason: one plain sentence "
         "under 25 words. missing_step: if the verdict is not \"answers\", the step the journey is missing in 2 to 6 "
         "words, written as a customer action; otherwise an empty string."

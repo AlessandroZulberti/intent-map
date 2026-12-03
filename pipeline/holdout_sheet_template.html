@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intent map: label the held-out needs</title>
+<style>
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#15111a;max-width:860px;margin:0 auto;padding:24px 20px 80px}
+h1{font-weight:400;font-size:28px;margin:0 0 8px}p{max-width:68ch}.small{font-size:14px;color:#57505d}
+fieldset{border:1px solid #d6d1df;border-radius:4px;padding:14px 16px;margin:0 0 14px}
+legend{font-weight:600;padding:0 6px}.stage{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#57505d}
+.need{font-size:18px;margin:4px 0 10px}label{display:inline-flex;gap:6px;align-items:center;margin:0 16px 8px 0;min-height:32px;cursor:pointer}
+select,textarea,input{font:inherit;font-size:15px}select{max-width:100%;min-height:36px}textarea{width:100%;min-height:44px}
+.done{border-left:4px solid #0047ab}.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #d6d1df;padding:12px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;padding:8px 14px;border:1px solid #15111a;border-radius:4px;background:#fff;cursor:pointer;min-height:40px}
+:focus-visible{outline:3px solid #0047ab;outline-offset:2px}
+</style></head><body>
+<h1>Label the held-out needs</h1>
+<p>For each customer need, decide whether one of Larkhob's journey steps answers it. Judge it as a shopper would: a step answers a need only if a normal version of that step gives them what they asked for.</p>
+<p class="small"><b>Answers it</b>: a step gives them what they need. <b>Partly</b>: a step gives some of it, but an important part is left open. <b>No step answers it</b>: nothing in the journey gives it. Pick the step for Answers and Partly. Your answers save in this browser as you go.</p>
+<p><label>Your name or initials <input id="coder" size="12"></label></p>
+<form id="f"></form>
+<div class="bar"><button type="button" id="dl">Download my labels</button><span class="small" id="count"></span></div>
+<script id="data" type="application/json">/*DATA*/null</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),K='im-holdout-labels';
+let A={};try{A=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SN={pre:'Pre-purchase',during:'During purchase',post:'Post-purchase'};
+const opts=['pre','during','post'].map(s=>'<optgroup label="'+SN[s]+'">'+D.steps.filter(x=>x.stage===s).map(x=>'<option title="'+esc(x.d)+'">'+esc(x.t)+'</option>').join('')+'</optgroup>').join('');
+document.getElementById('f').innerHTML=D.needs.map((n,i)=>{const a=A[n.t]||{};return '<fieldset data-i="'+i+'"'+(a.v?' class="done"':'')+'><legend>Need '+(i+1)+' of '+D.needs.length+'</legend><div class="stage">'+(SN[n.stage]||'')+'</div><p class="need">'+esc(n.t)+'</p>'+
+ ['answers','partly','none'].map(v=>'<label><input type="radio" name="v'+i+'" value="'+v+'"'+(a.v===v?' checked':'')+'> '+({answers:'Answers it',partly:'Partly',none:'No step answers it'})[v]+'</label>').join('')+
+ '<div><label>Which step <select name="s'+i+'"><option value="">Choose a step</option>'+opts+'</select></label></div><label style="display:block">Note (optional)<textarea name="n'+i+'">'+esc(a.n||'')+'</textarea></label></fieldset>'}).join('');
+D.needs.forEach((n,i)=>{const a=A[n.t]||{};if(a.s)document.querySelector('[name="s'+i+'"]').value=a.s});
+try{document.getElementById('coder').value=localStorage.getItem(K+'-coder')||''}catch(e){}
+const count=()=>{const n=D.needs.filter(x=>A[x.t]&&A[x.t].v&&(A[x.t].v==='none'||A[x.t].s)).length;document.getElementById('count').textContent=n+' of '+D.needs.length+' labelled'};
+document.getElementById('f').addEventListener('input',e=>{const fs=e.target.closest('fieldset'),i=+fs.dataset.i,t=D.needs[i].t;const v=(fs.querySelector('input:checked')||{}).value||'';
+ A[t]={v,s:fs.querySelector('select').value,n:fs.querySelector('textarea').value};fs.classList.toggle('done',!!v);try{localStorage.setItem(K,JSON.stringify(A))}catch(x){}count()});
+document.getElementById('coder').addEventListener('input',e=>{try{localStorage.setItem(K+'-coder',e.target.value)}catch(x){}});
+document.getElementById('dl').onclick=()=>{const c=document.getElementById('coder').value.trim()||'coder';
+ const out={coder:c,saved:new Date().toISOString(),labels:D.needs.map(n=>{const a=A[n.t]||{};return {need:n.t,verdict:a.v||'',step:a.v&&a.v!=='none'?a.s||'':'',note:a.n||''}})};
+ const b=new Blob([JSON.stringify(out,null,1)],{type:'application/json'}),u=document.createElement('a');u.href=URL.createObjectURL(b);u.download='human_'+c.toLowerCase().replace(/[^a-z0-9]+/g,'_')+'.json';u.click()};
+count();
+</script></body></html>
