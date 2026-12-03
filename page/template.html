@@ -828,7 +828,7 @@ function setArr(v){if(v===arr)return;arr=v;bB.setAttribute('aria-pressed',String
  if(reduce){arrT=v;fit();draw();return}const t0=performance.now(),from=arrT;
  const step=t=>{const k=Math.min(1,(t-t0)/700),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;arrT=from+(v-from)*e;fit();draw();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 bB.addEventListener('click',()=>setArr(1));bM.addEventListener('click',()=>setArr(0));
-let last=0;function tick(t){if(spin&&!drag&&!document.hidden){yaw+=Math.min(50,t-last)*.00012;draw()}last=t;requestAnimationFrame(tick)}requestAnimationFrame(tick);
+let last=0;function tick(t){if(spin&&!drag&&!document.hidden&&cv.offsetParent!==null){yaw+=Math.min(50,t-last)*.00012;draw()}last=t;requestAnimationFrame(tick)}requestAnimationFrame(tick);
 const item=(n,i,sub)=>'<li><button type="button" data-n="'+i+'">'+esc(n.t)+'<small>'+sub+'</small></button></li>';
 document.getElementById('lGap').innerHTML=gaps.slice(0,8).map(([n,i])=>item(n,i,esc(SL[n.stage])+'. '+esc(stepTxt(n)))).join('');
 document.getElementById('lDrift').innerHTML=drift.slice(0,8).map(([n,i])=>item(n,i,'Closest step “'+esc(D.steps[n.step].t)+'”')).join('');
