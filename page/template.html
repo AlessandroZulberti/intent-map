@@ -243,13 +243,13 @@ details.acc.mini>summary::before{border-color:var(--pre)}
 /* Embedded in the site: each tab is as tall as its content and the site page scrolls, so no blank space under short tabs */
 html.framed .dshell{height:auto;min-height:calc(var(--vph,100vh) - 80px)}
 html.framed .dbody{overflow:visible}
-html.framed.dashboard .dpanel .dash{height:clamp(560px,calc(var(--vph,100vh) - 80px),1100px)}
+html.framed .dpanel .dash{height:clamp(560px,calc(var(--vph,100vh) - 80px),1100px)}
 /* Full screen: the frame cannot scroll, so the tab body scrolls inside one screen */
 html.fs .dshell{height:100vh;min-height:0}
 html.fs .dbody{overflow:auto}
 html.fs .dpanel{min-height:100%}
 html.fs #dp-map{height:100%}
-html.fs.dashboard .dpanel .dash{height:100%}
+html.fs .dpanel .dash{height:100%}
 /* Full screen: a right-hand panel per tab with its filters and a list of its sections */
 .dside{display:none}
 html.fs .dpanel.hasside:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
@@ -265,9 +265,67 @@ html.fs .dside{display:flex;flex-direction:column;gap:18px;position:sticky;top:0
 .dside .dindex button:hover{background:var(--bg);border-left-color:var(--pre)}
 .dside .dindex button:focus-visible{outline:3px solid var(--pre);outline-offset:-3px}
 .dpanel:focus-visible{outline:3px solid var(--pre);outline-offset:-3px}
-.dashboard .dpanel .dash{height:100%}
-.dashboard .dpanel .band{padding-block:20px}
-.dashboard .dpanel>.tabpanel,.dashboard .dpanel.hasside>.tabpanel{padding:20px max(5vw,16px)}
+/* Sections of the open tab, listed under the tabs in the rail */
+.dsubs{border-top:1px solid var(--rule);padding:12px 0 0}
+.dsubs[hidden]{display:none}
+.dsubs h2{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0 16px 6px}
+.dsubs ul{list-style:none;margin:0;padding:0}
+.dsubs button{display:block;width:100%;text-align:left;border:0;border-left:4px solid transparent;border-radius:0;background:none;color:var(--soft);font:inherit;font-size:13.5px;line-height:1.35;padding:6px 16px 6px 24px;min-height:32px;cursor:pointer}
+.dsubs button:hover{color:var(--ink);background:var(--bg)}
+.dsubs button:focus-visible{outline:3px solid var(--pre);outline-offset:-3px}
+/* Map body: view switch, evidence labels, then the 2D blueprint or the 3D view */
+.mapbody{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;min-height:0}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:36px;padding:6px 14px;font-size:14px}
+.seg button+button{border-left:1px solid var(--line)}
+.evrow{display:flex;flex-wrap:wrap;gap:6px}
+.ev{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:1.2;padding:3px 8px 3px 6px;border:1px solid var(--ink);border-radius:3px;background:var(--bg);white-space:nowrap}
+.ev::before{content:"";width:9px;height:9px;background:#ffd84d;border:1px solid var(--ink);flex:none}
+.ev.none::before{background:var(--bg)}
+.bp2d{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--bg)}
+.bp2d[hidden],.stage[hidden]{display:none}
+.bp2d.open{grid-template-columns:minmax(0,1fr) clamp(300px,26vw,400px)}
+.bpmain{overflow:auto;padding:12px 16px 16px;min-height:0}
+.bpbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 10px;margin:0 0 12px;background:var(--deep);border:1px solid var(--rule);border-radius:4px;font-size:13px}
+.bpbar .lab{font-weight:600}
+.bpbar button{min-height:30px;padding:3px 10px;font-size:13px;border-radius:99px}
+.bpbar input{font:inherit;font-size:13px;min-height:30px;padding:3px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:180px}
+.bpbar .n{margin-left:auto;color:var(--soft)}
+.bplegend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft);margin:0 0 12px}
+.bplegend span{display:inline-flex;align-items:center;gap:6px}
+.mk{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;vertical-align:-1px;box-sizing:border-box}
+.mk.answers{background:var(--pre)}
+.mk.partly{background:linear-gradient(90deg,var(--pre) 50%,var(--bg) 50%);border:1.5px solid var(--pre)}
+.mk.none{background:var(--bg);border:2px solid var(--pink)}
+.bpcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bpcols h3{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:22px;margin:0}
+.bpcols .sub{font-size:12px;color:var(--soft);margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+button.bpstep{display:block;width:100%;text-align:left;min-height:0;padding:8px 10px;margin:0 0 8px;border:1px solid var(--rule);border-radius:3px;background:var(--bg);color:var(--ink)}
+button.bpstep.gap{border-left:3px solid var(--pink)}
+button.bpstep[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
+button.bpstep.dim{opacity:.35}
+.bpstep .no{display:block;font-size:11px;color:var(--soft)}
+.bpstep b{display:block;font-weight:600;font-size:14px;margin:1px 0 5px}
+.bpstep .mks{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 4px}
+.bpstep .c{display:block;font-size:12px;color:var(--soft)}
+.bpstep .c em{font-style:normal;color:var(--pink);font-weight:600}
+.bpside{border-left:1px solid var(--rule);background:var(--deep);overflow:auto;padding:14px 16px;min-height:0}
+.bpside .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bpside .top span{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.bpside .x{min-height:32px;min-width:32px;padding:0;font-size:18px;line-height:1}
+.bpside h3{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:22px;line-height:1.2;margin:6px 0 4px}
+.bpside p{font-size:13px;color:var(--soft);margin:0 0 6px}
+.bpside ul{list-style:none;margin:8px 0 0;padding:0}
+.bpside li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--rule);font-size:13.5px}
+.bpside li p{margin:2px 0 0}
+.bpside summary{cursor:pointer;font-size:12px;color:var(--pre);min-height:24px}
+.bphint{font-size:13px;color:var(--soft);margin:10px 0 0}
+@media(max-width:1100px){.bpcols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.bp2d.open{grid-template-columns:minmax(0,1fr)}.bpside{border-left:0;border-top:1px solid var(--rule)}.dsubs{display:none}}
+.dpanel .dash{height:100%}
+.dpanel .band{padding-block:20px}
+.dpanel>.tabpanel,.dpanel.hasside>.tabpanel{padding:20px max(5vw,16px)}
 @media(max-width:900px){.dshell{grid-template-columns:minmax(0,1fr);height:auto}.drail{flex-direction:row;border-right:0;border-bottom:1px solid var(--rule);padding:0;overflow-x:auto}.drail [role=tablist]{flex-direction:row;overflow-x:auto;min-width:100%}.drail [role=tab]{flex:none;border-left:0;border-bottom:4px solid transparent;white-space:nowrap}.drail [role=tab][aria-selected=true]{border-bottom-color:var(--pre)}.drail .fsbtn{display:none}.dbody{overflow:visible}}
 </style>
 </head>
@@ -282,7 +340,13 @@ html.fs .dside{display:flex;flex-direction:column;gap:18px;position:sticky;top:0
   </div>
   <div class="figs" id="figs"></div>
  </div>
- <div class="stage">
+ <div class="mapbody">
+ <div class="mapbar">
+  <div class="seg" role="group" aria-label="Map view"><button type="button" id="v2d" aria-pressed="true">Blueprint (2D)</button><button type="button" id="v3d" aria-pressed="false">Depth view (3D)</button></div>
+  <div class="evrow" id="evrow"></div>
+ </div>
+ <div class="bp2d" id="bp2d"><div class="bpmain" id="bpmain"></div><aside class="bpside" id="bpside" aria-label="Chosen step" hidden></aside></div>
+ <div class="stage" hidden>
   <div class="fig" id="fig">
    <a class="skip" href="#tb">Skip the map: every need is in the table</a>
    <canvas id="cv" tabindex="0" role="img" aria-describedby="cvhelp"></canvas>
@@ -304,6 +368,7 @@ html.fs .dside{display:flex;flex-direction:column;gap:18px;position:sticky;top:0
    <details class="howto"><summary>How to use the map</summary><p class="hint" id="cvhelp">As a blueprint, turn the map sideways to see depth. By meaning, points close together say similar things. Drag to turn the map, or focus it and use the arrow keys. Select a point to see where it lands. Every point is also in the table below.</p></details>
    <div class="detail" id="detail" aria-live="polite"></div>
   </div>
+ </div>
  </div>
 </section>
 
@@ -479,7 +544,8 @@ html.fs .dside{display:flex;flex-direction:column;gap:18px;position:sticky;top:0
 const D=__DATA__;
 if(D.dashboard){document.documentElement.classList.add('dashboard');
  document.getElementById('tab-how')?.remove();
- document.querySelectorAll('#panel-how, .dtitle .lede, .dtitle .brand, details.howto').forEach(e=>{e.hidden=true;e.setAttribute('aria-hidden','true');});
+ document.querySelectorAll('#panel-how, .dtitle .lede, .dtitle .brand, details.howto').forEach(e=>{e.hidden=true;e.setAttribute('aria-hidden','true');});}
+{
  // One section per tab in a left-hand rail, so the dashboard fits one screen instead of a long scroll
  const main=document.querySelector('main'),inner=document.querySelector('.tabsband');
  const parts=[['map','The map',document.querySelector('section.dash')],
@@ -487,7 +553,8 @@ if(D.dashboard){document.documentElement.classList.add('dashboard');
   ['actions','What to do',document.querySelector('section.actband')],
   ['missing','Missing steps',document.querySelector('section.msband')],
   ['findings','Why it happens',document.getElementById('panel-findings')],
-  ['needs','Every need',document.getElementById('panel-needs')]].filter(x=>x[2]);
+  ['needs','Every need',document.getElementById('panel-needs')],
+  ['how','How it was made',D.dashboard?null:document.getElementById('panel-how')]].filter(x=>x[2]);
  inner.querySelector('[role=tablist]').remove();
  const shell=document.createElement('div'),nav=document.createElement('nav'),list=document.createElement('div'),body=document.createElement('div');
  shell.className='dshell';nav.className='drail';nav.setAttribute('aria-label','Dashboard');body.className='dbody';
@@ -497,6 +564,16 @@ if(D.dashboard){document.documentElement.classList.add('dashboard');
   const p=document.createElement('div');p.className='dpanel';p.id='dp-'+id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);p.tabIndex=0;p.hidden=!!i;
   ['role','aria-labelledby','tabindex'].forEach(a=>el.removeAttribute(a));if(el.classList.contains('tabpanel'))el.hidden=false;p.append(el);body.append(p)});
  nav.append(list);
+ // Sections of the open tab, under the tabs
+ const subs=document.createElement('nav');subs.className='dsubs';subs.setAttribute('aria-label','On this tab');nav.append(subs);
+ const subsFor=()=>{const sel=list.querySelector('[aria-selected=true]');const p=sel&&document.getElementById(sel.getAttribute('aria-controls'));
+  const heads=p?[...p.querySelectorAll('h2, details > summary > h3')].filter(h=>!h.closest('[hidden]')&&h.textContent.trim()&&!h.closest('.dside')):[];
+  if(heads.length<2){subs.hidden=true;subs.innerHTML='';return}
+  subs.hidden=false;subs.innerHTML='<h2>On this tab</h2><ul></ul>';const ul=subs.querySelector('ul');
+  heads.forEach(hd=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.textContent=hd.textContent.trim();
+   bt.addEventListener('click',()=>{const d=hd.closest('details');if(d)d.open=true;hd.scrollIntoView({behavior:'smooth',block:'start'});const t=d?d.querySelector('summary'):hd;t.setAttribute('tabindex','-1');t.focus({preventScroll:true})});li.append(bt);ul.append(li)})};
+ new MutationObserver(()=>setTimeout(subsFor,0)).observe(list,{attributes:true,subtree:true,attributeFilter:['aria-selected']});
+ window.addEventListener('load',subsFor);setTimeout(subsFor,0);
  if(document.fullscreenEnabled){const fs=document.createElement('button');fs.type='button';fs.className='fsbtn';fs.textContent='Full screen';fs.setAttribute('aria-pressed','false');
   let vph='';fs.addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()});
   const moved=[];
@@ -505,11 +582,11 @@ if(D.dashboard){document.documentElement.classList.add('dashboard');
    body.querySelectorAll('.dpanel').forEach(p=>{if(p.id==='dp-map')return;
     const ctrls=[...p.querySelectorAll('.tools, #fwList, #fwBar:not([hidden]), #qcount')].filter(el=>!el.closest('details:not([open])')&&shown(el,p));
     const heads=[...p.querySelectorAll('h2, details > summary > h3')].filter(h=>shown(h,p)&&h.textContent.trim());
-    if(!ctrls.length&&heads.length<2)return;
+    if(!ctrls.length)return;
     const side=document.createElement('aside');side.className='dside';side.setAttribute('aria-label','Filters and sections');
     if(ctrls.length){const g=document.createElement('div'),h=document.createElement('h2');h.textContent='Filter';g.append(h);
      ctrls.forEach(el=>{const mark=document.createComment('dside');el.before(mark);moved.push([el,mark]);g.append(el)});side.append(g)}
-    if(heads.length>=2){const g=document.createElement('nav'),h=document.createElement('h2'),ul=document.createElement('ul');h.textContent='On this tab';g.setAttribute('aria-label','On this tab');ul.className='dindex';
+    if(false){const g=document.createElement('nav'),h=document.createElement('h2'),ul=document.createElement('ul');h.textContent='On this tab';g.setAttribute('aria-label','On this tab');ul.className='dindex';
      heads.forEach(hd=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.textContent=hd.textContent.trim();
       bt.addEventListener('click',()=>{const d=hd.closest('details');if(d)d.open=true;hd.scrollIntoView({behavior:'smooth',block:'start'});const t=d?d.querySelector('summary'):hd;t.setAttribute('tabindex','-1');t.focus({preventScroll:true})});li.append(bt);ul.append(li)});
      g.append(h,ul);side.append(g)}
@@ -620,7 +697,7 @@ function draw(){
   ctx.globalAlpha=act&&!on&&!(act.k==='step'&&q.k==='need'&&q.o.step===act.i)?al*.45:al;
   const qc=colourOf(q);ctx.fillStyle=qc;ctx.strokeStyle=qc;
   if(q.k==='need'){const r=(q.o.open?5:4.2)*f;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();if(q.o.open){if(q.o.partly)ctx.setLineDash([3,3]);ctx.lineWidth=1.8;ctx.strokeStyle=C.pink;ctx.beginPath();ctx.arc(x,y,r+3.5,0,7);ctx.stroke();ctx.setLineDash([])}}
-  else if(q.k==='step'){ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(x,y,7*f,0,7);ctx.stroke()}
+  else if(q.k==='step'){ctx.beginPath();ctx.arc(x,y,3.2*f,0,7);ctx.fill()}
   else{const r=6.5*f;ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath();ctx.fill()}
   if(on){ctx.globalAlpha=1;ctx.lineWidth=2;ctx.strokeStyle=C.ink;ctx.beginPath();ctx.arc(x,y,11*f,0,7);ctx.stroke()}
  }
@@ -891,6 +968,44 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  if(framed){window.addEventListener('message',e=>{if(e.source!==parent||!e.data)return;const v=e.data.intentMapViewport;if(typeof v==='number'&&v>200&&v<5000)document.documentElement.style.setProperty('--vph',Math.round(v)+'px')});const h=document.querySelector('h1');if(h){h.setAttribute('role','heading');h.setAttribute('aria-level','2')}document.documentElement.classList.add('framed');
   const send=()=>{try{parent.postMessage({intentMapHeight:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}};   // body, not the document: the document is never shorter than the frame, so the frame could only grow
   const ro2=new ResizeObserver(send);ro2.observe(document.body);send();}}
+// 2D blueprint: the default view. Three stage columns, one card per step, one mark per need.
+{const STG=[['pre','Pre-purchase'],['during','During purchase'],['post','Post-purchase']],VN={answers:'Answered',partly:'Partly answered',none:'No step answers it'};
+ const vOf=n=>n.verdict==='answers'||n.verdict==='partly'?n.verdict:'none';
+ const st={stages:{pre:1,during:1,post:1},gaps:false,q:'',sel:null};
+ const S2=D.steps.map((s,i)=>({s,i,needs:[]}));D.needs.forEach(n=>{if(S2[n.step])S2[n.step].needs.push(n)});
+ const cnt=a=>{const c={answers:0,partly:0,none:0};a.forEach(n=>c[vOf(n)]++);return c};
+ const ok=n=>!st.q||n.t.toLowerCase().includes(st.q);
+ const vis=x=>{if(!st.stages[x.s.stage])return false;const ns=x.needs.filter(ok);if(st.gaps&&!ns.some(n=>vOf(n)==='none'))return false;if(st.q&&!ns.length)return false;return true};
+ const main=document.getElementById('bpmain'),side=document.getElementById('bpside'),box=document.getElementById('bp2d'),stage=document.querySelector('.stage');
+ const byM=D.needs.filter(n=>n.by==='model').length,byR=D.needs.filter(n=>n.by==='researcher').length;
+ document.getElementById('evrow').innerHTML='<span class="ev" title="Made up for the invented shop Larkhob: shows the method, proves nothing about a real service.">Needs: invented'+(byM?', '+byM+' drafted by a model, '+byR+' by the researcher':'')+'</span><span class="ev none" title="Produced by a model, not yet checked against people.">Verdicts: one model judge, not yet tested against people</span>';
+ const order=['none','partly','answers'];
+ const card=x=>{const ns=x.needs.filter(ok),c=cnt(ns);
+  return '<button type="button" class="bpstep'+(c.none?' gap':'')+(vis(x)?'':' dim')+'" data-s="'+x.i+'" aria-pressed="'+(st.sel===x.i)+'"><span class="no">Step '+(x.i+1)+'</span><b>'+esc(x.s.t)+'</b>'+
+  '<span class="mks" aria-hidden="true">'+ns.slice().sort((a,b)=>order.indexOf(vOf(a))-order.indexOf(vOf(b))).map(n=>'<i class="mk '+vOf(n)+'"></i>').join('')+'</span>'+
+  '<span class="c">'+(ns.length?c.answers+' answered · '+c.partly+' partly · '+(c.none?'<em>'+c.none+' unanswered</em>':'0 unanswered'):'No needs land here')+'</span></button>'};
+ const cols=()=>STG.filter(([k])=>st.stages[k]).map(([k,name])=>{const xs=S2.filter(x=>x.s.stage===k),c=cnt(xs.flatMap(x=>x.needs));
+  return '<div><h3>'+name+'</h3><p class="sub">'+xs.length+' steps · '+(c.answers+c.partly+c.none)+' needs · '+c.none+' unanswered</p>'+xs.map(card).join('')+'</div>'}).join('');
+ const bar=()=>'<div class="bpbar" role="group" aria-label="Filter the blueprint"><span class="lab">Stage</span>'+STG.map(([k,n])=>'<button type="button" data-st="'+k+'" aria-pressed="'+!!st.stages[k]+'">'+n+'</button>').join('')+
+  '<button type="button" data-gaps aria-pressed="'+st.gaps+'">Only steps with gaps</button><label class="sr" for="bpq">Search needs</label><input type="search" id="bpq" placeholder="Search needs" value="'+esc(st.q)+'"><span class="n" id="bpn" aria-live="polite"></span></div>'+
+  '<div class="bplegend"><span><i class="mk answers"></i>Answered by the step</span><span><i class="mk partly"></i>Partly answered</span><span><i class="mk none"></i>No step answers it (gap)</span></div>';
+ const draw2=()=>{document.getElementById('bpcols').innerHTML=cols();document.getElementById('bpn').textContent=S2.filter(vis).length+' of '+S2.length+' steps';drawSide()};
+ const drawSide=()=>{if(st.sel==null){side.hidden=true;side.innerHTML='';box.classList.remove('open');return}
+  const x=S2[st.sel],ns=x.needs.filter(ok),c=cnt(x.needs);box.classList.add('open');side.hidden=false;
+  side.innerHTML='<div class="top"><span>Step '+(x.i+1)+'</span><button type="button" class="x" aria-label="Close step">&times;</button></div><h3>'+esc(x.s.t)+'</h3>'+(x.s.q?'<p>'+esc(x.s.q)+'</p>':'')+
+  '<p>'+c.answers+' answered · '+c.partly+' partly · '+c.none+' unanswered</p><ul>'+(ns.length?ns.map(n=>'<li><i class="mk '+vOf(n)+'" role="img" aria-label="'+VN[vOf(n)]+'"></i><div><b>'+esc(n.t)+'</b><p>'+VN[vOf(n)]+'</p>'+(n.reason?'<details><summary>Judge\'s reason</summary><p>'+esc(n.reason)+'</p></details>':'')+'</div></li>').join(''):'<li><span></span><p>'+(x.needs.length?'No needs match the search.':'No needs land on this step.')+'</p></li>')+'</ul>'+
+  '<p style="margin-top:10px"><span class="ev none">Verdicts: not yet tested</span></p>'};
+ main.innerHTML=bar()+'<div class="bpcols" id="bpcols"></div><p class="bphint">Choose a step to read its needs and the judge\'s reasons. The depth view shows the same needs in three dimensions.</p>';draw2();
+ main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.st){st.stages[b.dataset.st]=st.stages[b.dataset.st]?0:1;if(!Object.values(st.stages).some(Boolean))st.stages[b.dataset.st]=1;b.setAttribute('aria-pressed',!!st.stages[b.dataset.st]);draw2();return}
+  if(b.hasAttribute('data-gaps')){st.gaps=!st.gaps;b.setAttribute('aria-pressed',st.gaps);draw2();return}
+  if(b.dataset.s){const i=+b.dataset.s;st.sel=st.sel===i?null:i;main.querySelectorAll('.bpstep').forEach(y=>y.setAttribute('aria-pressed',+y.dataset.s===st.sel));drawSide();if(st.sel!=null)side.querySelector('.x').focus()}});
+ main.addEventListener('input',e=>{if(e.target.id==='bpq'){st.q=e.target.value.trim().toLowerCase();draw2()}});
+ side.addEventListener('click',e=>{if(!e.target.closest('.x'))return;const was=st.sel;st.sel=null;main.querySelectorAll('.bpstep').forEach(y=>y.setAttribute('aria-pressed','false'));drawSide();const b=main.querySelector('[data-s="'+was+'"]');if(b)b.focus()});
+ const v2=document.getElementById('v2d'),v3=document.getElementById('v3d');
+ const view=three=>{v2.setAttribute('aria-pressed',String(!three));v3.setAttribute('aria-pressed',String(three));box.hidden=three;stage.hidden=!three;if(three)requestAnimationFrame(size)};
+ v2.addEventListener('click',()=>view(false));v3.addEventListener('click',()=>view(true));
+}
 sel=pts[gaps[0][1]];detail();renderRows();size();
 }
 </script>
