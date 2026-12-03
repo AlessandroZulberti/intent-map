@@ -298,6 +298,7 @@ html.embed .esub .fwlist .fwcard[aria-pressed=true]{border-left-color:var(--pre)
 html.embed .esub .fwlist .fwcard[aria-pressed=true] b{font-weight:600}
 html.embed .esub .fwlist .fwcard:hover{border-left-color:var(--pre);background:var(--deep)}
 .esub [hidden]{display:none!important}
+.dhead.in3d,#evrow[hidden]{display:none!important}
 .esub .ctrls{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.esub .ctrls button{min-height:32px;padding:4px 10px;font-size:13px;flex:1 1 auto}
 .esub .key{display:flex;flex-direction:column;gap:6px;padding:0;border:0;overflow:visible;font-size:13px;margin:8px 0}
 .esub .key .lab{display:none}.esub .key button{min-height:30px}
@@ -1069,7 +1070,7 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  main.addEventListener('input',e=>{if(e.target.id==='bpq'){st.q=e.target.value.trim().toLowerCase();draw2()}});
  side.addEventListener('click',e=>{if(!e.target.closest('.x'))return;const was=st.sel;st.sel=null;main.querySelectorAll('.bpstep').forEach(y=>y.setAttribute('aria-pressed','false'));drawSide();const b=main.querySelector('[data-s="'+was+'"]');if(b)b.focus()});
  const v2=document.getElementById('v2d'),v3=document.getElementById('v3d');
- const view=three=>{const bb=document.querySelector('.bpbar');if(bb)bb.hidden=three;const g2=document.getElementById('g2d'),g3=document.getElementById('g3d');if(g2)g2.hidden=three;if(g3)g3.hidden=!three;v2.setAttribute('aria-pressed',String(!three));v3.setAttribute('aria-pressed',String(three));box.hidden=three;stage.hidden=!three;if(three)requestAnimationFrame(size)};
+ const view=three=>{const bb=document.querySelector('.bpbar');if(bb)bb.hidden=three;const dh=document.querySelector('.dhead'),er=document.getElementById('evrow');if(dh)dh.classList.toggle('in3d',three);if(er)er.hidden=three;const g2=document.getElementById('g2d'),g3=document.getElementById('g3d');if(g2)g2.hidden=three;if(g3)g3.hidden=!three;v2.setAttribute('aria-pressed',String(!three));v3.setAttribute('aria-pressed',String(three));box.hidden=three;stage.hidden=!three;if(three)requestAnimationFrame(size)};
  v2.addEventListener('click',()=>view(false));v3.addEventListener('click',()=>view(true));
  // from the Signal desk: confirmed needs are marked, and a signal can open its need here
  window.addEventListener('message',e=>{const d=e.data||{};
