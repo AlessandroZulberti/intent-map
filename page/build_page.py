@@ -38,6 +38,12 @@ if "calib" not in d:
 BUILT_IN = {"acc", "cat", "shop", "ai", "tier", "dg", "src"}
 reserved = set().union(*(n.keys() for n in d["needs"]))
 texts = {n["t"]: n for n in d["needs"]}
+# Blueprint Grammar readings of the open needs (pipeline/grammar_on_map.py), if present
+gp = os.path.join(root, "data", "grammar_on_map.json")
+if os.path.exists(gp):
+    for t_, g in json.load(open(gp, encoding="utf-8")).items():
+        if t_ in texts:
+            texts[t_]["gram"] = {"a": g["applies"], "c": g["agreed"], "j": g["judges"]}
 d["frameworks"] = []
 for path in fws:
     f = json.load(open(path, encoding="utf-8"))

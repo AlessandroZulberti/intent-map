@@ -370,6 +370,10 @@ button.bpstep.dim{opacity:.35}
 .bpside li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--rule);font-size:13.5px}
 .bpside li p{margin:2px 0 0}
 .bpside summary{cursor:pointer;font-size:12px;color:var(--pre);min-height:24px}
+.bpside li.hl{background:#fff6c7;outline:1px solid var(--ink);outline-offset:-1px}
+.sig{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;background:#ffd84d;color:#15111a;margin:3px 0 0}
+.bpstep .sig{display:block;width:max-content}
+.gr{font-size:12.5px;color:var(--soft);margin:3px 0 0}
 .bphint{font-size:13px;color:var(--soft);margin:10px 0 0}
 @media(max-width:1100px){.bpcols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.bp2d.open{grid-template-columns:minmax(0,1fr)}.bpside{border-left:0;border-top:1px solid var(--rule)}.dsubs{display:none}}
@@ -1032,7 +1036,8 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
 // 2D blueprint: the default view. Three stage columns, one card per step, one mark per need.
 {const STG=[['pre','Pre-purchase'],['during','During purchase'],['post','Post-purchase']],VN={answers:'Answered',partly:'Partly answered',none:'No step answers it'};
  const vOf=n=>n.verdict==='answers'||n.verdict==='partly'?n.verdict:'none';
- const st={stages:{pre:1,during:1,post:1},gaps:false,q:'',sel:null};
+ const st={stages:{pre:1,during:1,post:1},gaps:false,q:'',sel:null,hl:null};let CONFS=new Set();
+ const gramTxt=n=>!n.gram?'':n.gram.c.length?'<p class="gr">Kind of failure: <b>'+esc(n.gram.c.join(' + '))+'</b></p>':n.gram.a==='no'?'<p class="gr">Kind of failure: the grammar does not apply</p>':'<p class="gr">Kind of failure: the judges disagree</p>';
  const S2=D.steps.map((s,i)=>({s,i,needs:[]}));D.needs.forEach(n=>{if(S2[n.step])S2[n.step].needs.push(n)});
  const cnt=a=>{const c={answers:0,partly:0,none:0};a.forEach(n=>c[vOf(n)]++);return c};
  const ok=n=>!st.q||n.t.toLowerCase().includes(st.q);
@@ -1044,7 +1049,7 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  const card=x=>{const ns=x.needs.filter(ok),c=cnt(ns);
   return '<button type="button" class="bpstep'+(c.none?' gap':'')+(vis(x)?'':' dim')+'" data-s="'+x.i+'" aria-pressed="'+(st.sel===x.i)+'"><span class="no">Step '+(x.i+1)+'</span><b>'+esc(x.s.t)+'</b>'+
   '<span class="mks" aria-hidden="true">'+ns.slice().sort((a,b)=>order.indexOf(vOf(a))-order.indexOf(vOf(b))).map(n=>'<i class="mk '+vOf(n)+'"></i>').join('')+'</span>'+
-  '<span class="c">'+(ns.length?c.answers+' answered · '+c.partly+' partly · '+(c.none?'<em>'+c.none+' unanswered</em>':'0 unanswered'):'No needs land here')+'</span></button>'};
+  '<span class="c">'+(ns.length?c.answers+' answered · '+c.partly+' partly · '+(c.none?'<em>'+c.none+' unanswered</em>':'0 unanswered'):'No needs land here')+'</span>'+(x.needs.some(n=>CONFS.has(n.t))?'<span class="sig">Confirmed by a signal</span>':'')+'</button>'};
  const cols=()=>STG.filter(([k])=>st.stages[k]).map(([k,name])=>{const xs=S2.filter(x=>x.s.stage===k),c=cnt(xs.flatMap(x=>x.needs));
   return '<div><h3>'+name+'</h3><p class="sub">'+xs.length+' steps · '+(c.answers+c.partly+c.none)+' needs · '+c.none+' unanswered</p>'+xs.map(card).join('')+'</div>'}).join('');
  const bar=()=>'<div class="bpbar" role="group" aria-label="Filter the blueprint"><span class="lab">Stage</span>'+STG.map(([k,n])=>'<button type="button" data-st="'+k+'" aria-pressed="'+!!st.stages[k]+'">'+n+'</button>').join('')+
@@ -1054,8 +1059,8 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  const drawSide=()=>{if(st.sel==null){side.hidden=true;side.innerHTML='';box.classList.remove('open');return}
   const x=S2[st.sel],ns=x.needs.filter(ok),c=cnt(x.needs);box.classList.add('open');side.hidden=false;
   side.innerHTML='<div class="top"><span>Step '+(x.i+1)+'</span><button type="button" class="x" aria-label="Close step">&times;</button></div><h3>'+esc(x.s.t)+'</h3>'+(x.s.q?'<p>'+esc(x.s.q)+'</p>':'')+
-  '<p>'+c.answers+' answered · '+c.partly+' partly · '+c.none+' unanswered</p><ul>'+(ns.length?ns.map(n=>'<li><i class="mk '+vOf(n)+'" role="img" aria-label="'+VN[vOf(n)]+'"></i><div><b>'+esc(n.t)+'</b><p>'+VN[vOf(n)]+'</p>'+(n.reason?'<details><summary>Judge\'s reason</summary><p>'+esc(n.reason)+'</p></details>':'')+'</div></li>').join(''):'<li><span></span><p>'+(x.needs.length?'No needs match the search.':'No needs land on this step.')+'</p></li>')+'</ul>'+
-  '<p style="margin-top:10px"><span class="ev none">Verdicts: not yet tested</span></p>'};
+  '<p>'+c.answers+' answered · '+c.partly+' partly · '+c.none+' unanswered</p><ul>'+(ns.length?ns.map(n=>'<li'+(st.hl===n.t?' class="hl"':'')+'><i class="mk '+vOf(n)+'" role="img" aria-label="'+VN[vOf(n)]+'"></i><div><b>'+esc(n.t)+'</b>'+(CONFS.has(n.t)?'<span class="sig">Confirmed by a signal</span>':'')+'<p>'+VN[vOf(n)]+'</p>'+gramTxt(n)+(n.reason?'<details><summary>Judge\'s reason</summary><p>'+esc(n.reason)+'</p></details>':'')+'</div></li>').join(''):'<li><span></span><p>'+(x.needs.length?'No needs match the search.':'No needs land on this step.')+'</p></li>')+'</ul>'+
+  '<p style="margin-top:10px"><span class="ev none">Verdicts: not yet tested</span> <span class="ev none" title="Majority of three runs per judge; shown when two or more of three model judges agree. No condition has passed the coding test.">Kind of failure: model reading, not yet tested</span></p>'};
  main.innerHTML=bar()+'<div class="bpcols" id="bpcols"></div><p class="bphint">Choose a step to read its needs and the judge\'s reasons. The depth view shows the same needs in three dimensions.</p>';draw2();
  main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.st){st.stages[b.dataset.st]=st.stages[b.dataset.st]?0:1;if(!Object.values(st.stages).some(Boolean))st.stages[b.dataset.st]=1;b.setAttribute('aria-pressed',!!st.stages[b.dataset.st]);draw2();return}
@@ -1066,6 +1071,11 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  const v2=document.getElementById('v2d'),v3=document.getElementById('v3d');
  const view=three=>{const bb=document.querySelector('.bpbar');if(bb)bb.hidden=three;const g2=document.getElementById('g2d'),g3=document.getElementById('g3d');if(g2)g2.hidden=three;if(g3)g3.hidden=!three;v2.setAttribute('aria-pressed',String(!three));v3.setAttribute('aria-pressed',String(three));box.hidden=three;stage.hidden=!three;if(three)requestAnimationFrame(size)};
  v2.addEventListener('click',()=>view(false));v3.addEventListener('click',()=>view(true));
+ // from the Signal desk: confirmed needs are marked, and a signal can open its need here
+ window.addEventListener('message',e=>{const d=e.data||{};
+  if(d.roomsConfirmed){CONFS=new Set(d.roomsConfirmed);draw2()}
+  if(d.roomsNeed){const n=D.needs.find(x=>x.t===d.roomsNeed);if(!n)return;view(false);st.stages[n.stage]=1;st.gaps=false;st.q='';st.sel=n.step;st.hl=n.t;draw2();
+   const b=main.querySelector('[data-s="'+n.step+'"]');if(b){b.setAttribute('aria-pressed','true');b.scrollIntoView({block:'center'})}const h=side.querySelector('li.hl');if(h)h.scrollIntoView({block:'nearest'})}});
 }
 // Inside the lab shell: each tab gets the same left sub panel: view, filters, sections, open or close all
 // Missing steps inside the shell: the list in the sub panel, one step at a time in the content
@@ -1103,7 +1113,7 @@ if(EMBED){
  setTimeout(()=>document.querySelectorAll('.esub ul').forEach(ul=>{const p=ul.closest('.dpanel');ul.querySelectorAll('li button').forEach(b=>{if(!b.textContent.trim())b.parentElement.remove()})}),0);
 }
 // Inside the lab shell: hand the action list to the shell's worklist
-if(EMBED){const sendAct=()=>{try{parent.postMessage({rooms:'actions',rows:ACT.map(x=>({lv:x.lv,t:x.n.t,ow:x.ow,ac:x.ac,why:x.why,ms:x.n.missing||'',st:x.n.stage}))},'*')}catch(e){}};sendAct();window.addEventListener('message',e=>{if((e.data||{}).roomsHello)sendAct()})}
+if(EMBED){const sendAct=()=>{try{parent.postMessage({rooms:'actions',rows:ACT.map(x=>({lv:x.lv,t:x.n.t,ow:x.ow,ac:x.ac,why:x.why,ms:x.n.missing||'',st:x.n.stage,g:x.n.gram?(x.n.gram.c.length?x.n.gram.c.join(' + '):x.n.gram.a==='no'?'Does not apply':'Judges disagree'):''}))},'*')}catch(e){}};sendAct();window.addEventListener('message',e=>{if((e.data||{}).roomsHello)sendAct()})}
 sel=pts[gaps[0][1]];detail();renderRows();size();
 }
 </script>
