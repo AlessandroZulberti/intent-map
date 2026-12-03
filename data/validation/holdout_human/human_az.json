@@ -1,0 +1,246 @@
+{
+ "coder": "AZ",
+ "saved": "2026-12-03T15:49:18.156Z",
+ "labels": [
+  {
+   "need": "Can I change the pan size after I've placed the order?",
+   "verdict": "answers",
+   "step": "Change or cancel an order",
+   "note": ""
+  },
+  {
+   "need": "The error message says something is wrong but not which field.",
+   "verdict": "none",
+   "step": "",
+   "note": ""
+  },
+  {
+   "need": "I have arthritis. I need a kettle I can fill, lift and pour without much grip.",
+   "verdict": "answers",
+   "step": "Check size and weight",
+   "note": ""
+  },
+  {
+   "need": "The green colour is out of stock in this size. Will it come back?",
+   "verdict": "none",
+   "step": "",
+   "note": ""
+  },
+  {
+   "need": "The product photos have no descriptions, so my screen reader just says 'image'. What does the kettle look like?",
+   "verdict": "none",
+   "step": "",
+   "note": "this is email notification for out of stock "
+  },
+  {
+   "need": "I want to send it straight to the couple with a gift note and no price inside.",
+   "verdict": "none",
+   "step": "",
+   "note": "this is gift option in bag / checkout"
+  },
+  {
+   "need": "The return label needs a printer and I don't have one.",
+   "verdict": "",
+   "step": "",
+   "note": ""
+  },
+  {
+   "need": "I lost the receipt. Is the guarantee still valid?",
+   "verdict": "",
+   "step": "",
+   "note": ""
+  },
+  {
+   "need": "My discount code says it's invalid but the email says it runs until Sunday.",
+   "verdict": "partly",
+   "step": "Use a discount code",
+   "note": "need end of date on discount code"
+  },
+  {
+   "need": "Will the stand mixer fit under my wall cupboards? I have 45 centimetres of clearance.",
+   "verdict": "answers",
+   "step": "Check size and weight",
+   "note": ""
+  },
+  {
+   "need": "What's new this season? Nothing in mind, just looking.",
+   "verdict": "answers",
+   "step": "Browse a category",
+   "note": ""
+  },
+  {
+   "need": "My son wants to learn proper latte art. Is there a beginner's guide?",
+   "verdict": "answers",
+   "step": "Check what it can do",
+   "note": ""
+  },
+  {
+   "need": "The food processor has started smelling of burning. Is it safe to use?",
+   "verdict": "answers",
+   "step": "Get safety advice",
+   "note": ""
+  },
+  {
+   "need": "The enamel on the casserole has chipped. Is it still safe to cook in?",
+   "verdict": "answers",
+   "step": "Get safety advice",
+   "note": ""
+  },
+  {
+   "need": "Is the hand-hammered copper range worth three times the price of the stainless one, or is it just for show?",
+   "verdict": "answers",
+   "step": "Check price and offers",
+   "note": ""
+  },
+  {
+   "need": "How do I set up the grinder? The instructions are only pictures.",
+   "verdict": "answers",
+   "step": "Learn to use it",
+   "note": ""
+  },
+  {
+   "need": "What's the real difference between the two espresso machines apart from the steam wand?",
+   "verdict": "answers",
+   "step": "Compare options",
+   "note": ""
+  },
+  {
+   "need": "Which food processor is easy to clean for someone who hates washing up?",
+   "verdict": "answers",
+   "step": "Read reviews",
+   "note": ""
+  },
+  {
+   "need": "My dad has just retired and wants to learn to cook. Where do I even start?",
+   "verdict": "answers",
+   "step": "Read reviews",
+   "note": ""
+  },
+  {
+   "need": "Will the blender crush ice for smoothies, or only soft fruit?",
+   "verdict": "answers",
+   "step": "Work out what I actually need",
+   "note": ""
+  },
+  {
+   "need": "I want one good pan that does eggs in the morning and a stir-fry at night.",
+   "verdict": "answers",
+   "step": "Compare options",
+   "note": ""
+  },
+  {
+   "need": "My cast-iron pan has gone rusty after the dishwasher. Can I save it?",
+   "verdict": "answers",
+   "step": "Get safety advice",
+   "note": ""
+  },
+  {
+   "need": "Can I talk to someone who knows the products? I don't know what I need.",
+   "verdict": "answers",
+   "step": "Search for it",
+   "note": ""
+  },
+  {
+   "need": "Time to reorder the water filters. Same ones as last time.",
+   "verdict": "answers",
+   "step": "Reorder",
+   "note": ""
+  },
+  {
+   "need": "Can I return a gift if they already have one, without them seeing the price?",
+   "verdict": "answers",
+   "step": "Check delivery before committing",
+   "note": ""
+  },
+  {
+   "need": "I need a wedding present from their list, under a hundred pounds, that will still be in their kitchen in ten years.",
+   "verdict": "answers",
+   "step": "Find a gift",
+   "note": ""
+  },
+  {
+   "need": "Is the toaster wide enough for sourdough slices?",
+   "verdict": "answers",
+   "step": "Check size and weight",
+   "note": ""
+  },
+  {
+   "need": "My espresso tastes sour. Is it the beans, the grind or the machine?",
+   "verdict": "answers",
+   "step": "Service and maintain",
+   "note": ""
+  },
+  {
+   "need": "How often should I season the cast-iron pan, and with what oil?",
+   "verdict": "answers",
+   "step": "Clean and care",
+   "note": ""
+  },
+  {
+   "need": "Are the replacement filters still sold for last year's kettle?",
+   "verdict": "answers",
+   "step": "Reorder",
+   "note": ""
+  },
+  {
+   "need": "How do I dispose of an old toaster safely? Can it go in the bin?",
+   "verdict": "answers",
+   "step": "Recycle it",
+   "note": ""
+  },
+  {
+   "need": "I need a toaster that is easy to see and use with low vision: big buttons, high contrast.",
+   "verdict": "answers",
+   "step": "Read reviews",
+   "note": ""
+  },
+  {
+   "need": "I'm blind. Can I use this coffee machine without reading the display?",
+   "verdict": "answers",
+   "step": "Check what it can do",
+   "note": ""
+  },
+  {
+   "need": "Is there a bundle that works out cheaper than the machine and grinder separately?",
+   "verdict": "answers",
+   "step": "Check price and offers",
+   "note": ""
+  },
+  {
+   "need": "My grandmother left me her copper pans. Can they be re-tinned, and what would it cost?",
+   "verdict": "answers",
+   "step": "Service and maintain",
+   "note": ""
+  },
+  {
+   "need": "Do the handles get hot after twenty minutes on the hob?",
+   "verdict": "answers",
+   "step": "Ask before buying",
+   "note": ""
+  },
+  {
+   "need": "I'm selling my copper set second-hand. How do I prove it's genuine?",
+   "verdict": "answers",
+   "step": "Restore or value something old",
+   "note": ""
+  },
+  {
+   "need": "Can I pay for the espresso machine in instalments without a credit check?",
+   "verdict": "answers",
+   "step": "Pay",
+   "note": ""
+  },
+  {
+   "need": "Will it arrive before Saturday if I order today?",
+   "verdict": "answers",
+   "step": "Check delivery before committing",
+   "note": ""
+  },
+  {
+   "need": "The delivery driver only rings once and I can't get to the door quickly. Can they wait or leave it with a neighbour?",
+   "verdict": "answers",
+   "step": "Check delivery before committing",
+   "note": ""
+  }
+ ]
+}
