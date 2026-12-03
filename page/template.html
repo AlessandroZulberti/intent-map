@@ -292,7 +292,17 @@ html.embed .dpanel .esub h2,.esub h2{font:600 11px/1 Inter,system-ui,sans-serif;
 .esub .tools label,.esub .bpbar .lab{font-size:12px;font-weight:600;color:var(--ink);margin-top:6px}
 .esub .bpbar .n{margin:4px 0 0;color:var(--soft)}
 .esub .seg{display:flex;width:100%}.esub .seg button{flex:1;padding:6px 8px;font-size:13px}
-.esub .fwlist .fwcard{width:100%;text-align:left}
+html.embed .esub .fwlist .fwcard{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-left:3px solid transparent;padding:6px 8px;min-height:32px}
+html.embed .esub .fwlist .fwcard b{font-size:13.5px;font-weight:400;line-height:1.35}
+html.embed .esub .fwlist .fwcard[aria-pressed=true]{border-left-color:var(--pre);background:var(--deep);box-shadow:none}
+html.embed .esub .fwlist .fwcard[aria-pressed=true] b{font-weight:600}
+html.embed .esub .fwlist .fwcard:hover{border-left-color:var(--pre);background:var(--deep)}
+.esub [hidden]{display:none!important}
+.esub .ctrls{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.esub .ctrls button{min-height:32px;padding:4px 10px;font-size:13px;flex:1 1 auto}
+.esub .key{display:flex;flex-direction:column;gap:6px;padding:0;border:0;overflow:visible;font-size:13px;margin:8px 0}
+.esub .key .lab{display:none}.esub .key button{min-height:30px}
+.esub .howto summary{font-size:13px;color:var(--soft)}
+html.embed .stage{grid-template-columns:minmax(0,1fr) clamp(280px,24vw,380px);min-height:calc(100vh - 120px)}
 .esub ul{list-style:none;margin:0;padding:0}
 .esub li button{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-radius:0;background:none;color:var(--ink);font-size:13.5px;line-height:1.35;padding:6px 8px;min-height:32px}
 .esub li button:hover{border-left-color:var(--pre);background:var(--deep)}
@@ -1053,7 +1063,7 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  main.addEventListener('input',e=>{if(e.target.id==='bpq'){st.q=e.target.value.trim().toLowerCase();draw2()}});
  side.addEventListener('click',e=>{if(!e.target.closest('.x'))return;const was=st.sel;st.sel=null;main.querySelectorAll('.bpstep').forEach(y=>y.setAttribute('aria-pressed','false'));drawSide();const b=main.querySelector('[data-s="'+was+'"]');if(b)b.focus()});
  const v2=document.getElementById('v2d'),v3=document.getElementById('v3d');
- const view=three=>{const bb=document.querySelector('.bpbar');if(bb)bb.hidden=three;v2.setAttribute('aria-pressed',String(!three));v3.setAttribute('aria-pressed',String(three));box.hidden=three;stage.hidden=!three;if(three)requestAnimationFrame(size)};
+ const view=three=>{const bb=document.querySelector('.bpbar');if(bb)bb.hidden=three;const g2=document.getElementById('g2d'),g3=document.getElementById('g3d');if(g2)g2.hidden=three;if(g3)g3.hidden=!three;v2.setAttribute('aria-pressed',String(!three));v3.setAttribute('aria-pressed',String(three));box.hidden=three;stage.hidden=!three;if(three)requestAnimationFrame(size)};
  v2.addEventListener('click',()=>view(false));v3.addEventListener('click',()=>view(true));
 }
 // Inside the lab shell: each tab gets the same left sub panel: view, filters, sections, open or close all
@@ -1071,13 +1081,16 @@ if(EMBED){const el=document.getElementById('missing'),G=(D.missing||[]).filter(g
 if(EMBED){
  document.querySelectorAll('.dpanel').forEach(p=>{
   const side=document.createElement('aside');side.className='esub';side.setAttribute('aria-label','Sections and filters');
-  const grp=(title,els)=>{if(!els.length)return;const g=document.createElement('div'),h=document.createElement('h2');h.textContent=title;g.append(h);els.forEach(el=>g.append(el));side.append(g)};
-  const notIn3d=el=>!el.closest('.stage');
+  const grp=(title,els,id)=>{if(!els.length)return null;const g=document.createElement('div'),h=document.createElement('h2');if(id)g.id=id;h.textContent=title;g.append(h);els.forEach(el=>g.append(el));side.append(g);return g};
+  const notIn3d=el=>!el.closest('.stage')&&!el.closest('#g3d');
   grp('View',[...p.querySelectorAll('.mapbar .seg')]);
   if(MPICK&&p.contains(document.getElementById('missing')))grp('Missing steps ('+MPICK.children.length+')',[MPICK]);
-  grp(p.id==='dp-how'?'Tools':'Filter',[...p.querySelectorAll('.bpbar, .tools, #fwList, #fwBar:not([hidden]), #qcount')].filter(notIn3d));
+  grp('Framework',[...p.querySelectorAll('#fwList')]);
+  // depth view: its controls live in the sub panel too; the right of the map keeps only the chosen point
+  if(p.contains(document.getElementById('cv'))){const g=grp('Depth view',[...p.querySelectorAll('.stage .ctrls, .stage .tools, #key, .stage details.howto')],'g3d');if(g)g.hidden=true;}
+  grp(p.id==='dp-how'?'Tools':'Filter',[...p.querySelectorAll('.bpbar, .tools, #fwBar:not([hidden]), #qcount')].filter(notIn3d),p.contains(document.getElementById('cv'))?'g2d':null);
   const vis=h=>{const x=h.closest('[hidden]');return !x||x===p};
-  const heads=[...p.querySelectorAll('h2, details > summary > h3')].filter(h=>notIn3d(h)&&h.textContent.trim()&&vis(h));
+  const heads=[...p.querySelectorAll('h2, details > summary > h3, #fwBody h3')].filter(h=>notIn3d(h)&&h.textContent.trim()&&vis(h));
   if(heads.length){const ul=document.createElement('ul');heads.forEach(hd=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.textContent=hd.textContent.trim();
    bt.addEventListener('click',()=>{const d=hd.closest('details');if(d)d.open=true;hd.scrollIntoView({block:'start'});const tg=d?d.querySelector('summary'):hd;tg.setAttribute('tabindex','-1');tg.focus({preventScroll:true})});li.append(bt);ul.append(li)});grp('On this page',[ul])}
   const ds=[...p.querySelectorAll('details')].filter(notIn3d);
