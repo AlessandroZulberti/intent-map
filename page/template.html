@@ -296,6 +296,12 @@ html.embed .dpanel .esub h2,.esub h2{font:600 11px/1 Inter,system-ui,sans-serif;
 .esub ul{list-style:none;margin:0;padding:0}
 .esub li button{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-radius:0;background:none;color:var(--ink);font-size:13.5px;line-height:1.35;padding:6px 8px;min-height:32px}
 .esub li button:hover{border-left-color:var(--pre);background:var(--deep)}
+.esub li button[aria-current=true]{border-left-color:var(--pre);background:var(--deep);font-weight:600}
+.esub .mc{color:var(--soft);font-weight:400;font-size:12px}
+.mdet h3{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:26px;margin:4px 0 6px}
+.mlist{list-style:none;margin:10px 0;padding:0;max-width:80ch}.mlist li{border-top:1px solid var(--rule)}
+.mlist button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 0;cursor:pointer;font-size:15px}.mlist button:hover{color:var(--pre)}
+.mlist button:focus-visible{outline:3px solid var(--pre)}
 .esub .acc2{display:flex;gap:6px}.esub .acc2 button{flex:1;min-height:32px;padding:4px 8px;font-size:13px}
 html.embed details>summary{cursor:pointer}
 @media(max-width:900px){html.embed .dpanel.hasside:not([hidden]){grid-template-columns:minmax(0,1fr)}html.embed .dpanel.hasside>.esub{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule)}}   /* premium is a working tool: no public headline or figures */
@@ -1051,12 +1057,24 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  v2.addEventListener('click',()=>view(false));v3.addEventListener('click',()=>view(true));
 }
 // Inside the lab shell: each tab gets the same left sub panel: view, filters, sections, open or close all
+// Missing steps inside the shell: the list in the sub panel, one step at a time in the content
+let MPICK=null;
+if(EMBED){const el=document.getElementById('missing'),G=(D.missing||[]).filter(g=>g.needs.length).sort((a,b)=>b.needs.length-a.needs.length);
+ if(el&&G.length){let cur=0;MPICK=document.createElement('ul');
+  MPICK.innerHTML=G.map((g,i)=>'<li><button type="button" class="mpick" data-m="'+i+'">'+esc(g.name)+' <span class="mc">'+g.needs.length+'</span></button></li>').join('');
+  const draw=()=>{const g=G[cur];el.className='mdet';
+   el.innerHTML='<h3>'+esc(g.name)+'</h3><p class="hint">'+g.needs.length+(g.needs.length===1?' need would close':' needs would close')+' if the journey had this step.</p><ul class="mlist">'+g.needs.map(i=>'<li><button type="button" data-n="'+i+'">'+esc(D.needs[i].t)+'</button></li>').join('')+'</ul>'+(g.variants&&g.variants.length?'<p class="hint">The model called it: '+esc(g.variants.slice(0,4).join('; '))+'.</p>':'');
+   el.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>selectNeed(+b.dataset.n)));
+   MPICK.querySelectorAll('.mpick').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.m===cur)))};
+  MPICK.addEventListener('click',e=>{const b=e.target.closest('.mpick');if(!b)return;cur=+b.dataset.m;draw();el.scrollIntoView({block:'start'})});draw();
+  const ms=document.querySelector('.msband .lede');if(ms)ms.textContent='The judge names a specific missing step for most open needs. Choose one on the left to see the needs it would close; the list puts the most shared first.'}}
 if(EMBED){
  document.querySelectorAll('.dpanel').forEach(p=>{
   const side=document.createElement('aside');side.className='esub';side.setAttribute('aria-label','Sections and filters');
   const grp=(title,els)=>{if(!els.length)return;const g=document.createElement('div'),h=document.createElement('h2');h.textContent=title;g.append(h);els.forEach(el=>g.append(el));side.append(g)};
   const notIn3d=el=>!el.closest('.stage');
   grp('View',[...p.querySelectorAll('.mapbar .seg')]);
+  if(MPICK&&p.contains(document.getElementById('missing')))grp('Missing steps ('+MPICK.children.length+')',[MPICK]);
   grp(p.id==='dp-how'?'Tools':'Filter',[...p.querySelectorAll('.bpbar, .tools, #fwList, #fwBar:not([hidden]), #qcount')].filter(notIn3d));
   const vis=h=>{const x=h.closest('[hidden]');return !x||x===p};
   const heads=[...p.querySelectorAll('h2, details > summary > h3')].filter(h=>notIn3d(h)&&h.textContent.trim()&&vis(h));
