@@ -24,35 +24,41 @@ SEED = 11
 
 # Plain-language lines for the human coder, with a review-style example. They sit next to each tick box.
 PLAIN = {
-    "Indirect access": ("They can't get in on their own. Someone has to let them through, or there is a hidden step.",
-                        "Support said only the shop that sold it could start a claim."),
-    "Threshold": ("One step is hard to get past. Proof, forms or conditions block the way forward.",
-                  "They wanted the original receipt and box before they would even look at it."),
-    "Route": ("They have to keep track of a long sequence themselves.",
-              "First the seller, then the manufacturer, then a repair centre, each with its own form."),
-    "Dependency": ("What happens to them depends on work they can't see.",
-                   "The refund was 'with the warehouse' for three weeks, with no update."),
-    "Exchange": ("Something got lost when it was passed between people or teams.",
-                 "The manufacturer had no record of what the seller had told me."),
-    "Interruption": ("Something broke halfway and nobody helped them pick it up again.",
-                     "The return label expired and nobody would send a new one."),
-    "Repeated effort": ("They keep having to do the same small thing again.",
-                        "Every call, I had to give my order number and explain it all again."),
-    "Return": ("Coming back is how this service normally works, but it treats each time like the first.",
-               "Every replacement filter means registering the product again."),
-    "Directed effort": ("It only worked because they pushed far harder than it should take.",
-                        "Only after six emails and a formal complaint did they agree."),
-    "Ambiguity": ("They can carry on, but can't tell what is actually going on.",
-                  "The status says 'processed' and nobody can tell me what that means."),
-    "Shelter": ("After a setback, the service had to give a pause or reassurance before they could start again. Disappointment alone is not Shelter.",
-                "After the failed delivery I wouldn't reorder until someone confirmed the refund had gone through."),
-    "Edge": ("The service stops before their need does, and they have to find the rest themselves.",
-             "They don't do repairs. If you can find a repair person, the part costs about $90."),
+    "Indirect access": ("They can't start the fix themselves: someone else has to approve it or open it first. If only the shop can start it, this is Indirect access.",
+                        "Support said the repair centre had to authorise the claim."),
+    "Threshold": ("One condition blocks the next step. If the shop is just hard work to get back to, this is Threshold.",
+                  "Paying a fifth of the price in shipping to get a replacement, so they kept the broken one."),
+    "Route": ("They have to steer a sequence of steps across different places themselves.",
+              "Brand, then repair centre, then back to the brand, each with its own process."),
+    "Dependency": ("They are waiting on people they can't see, with no word.",
+                   "Emailed the brand a week ago, still no answer."),
+    "Exchange": ("Something doesn't pass between seller, maker and repairer: the case details, or the responsibility.",
+                 "The authorised repair shop refused to honour the maker's warranty."),
+    "Interruption": ("A fix already under way breaks, and they're left without the product or a way to restart.",
+                     "Sent the old oven back first; the new one arrived without its rack."),
+    "Repeated effort": ("They keep doing the same small task: explaining again, resending, retrying.",
+                        "Took it out and put it back in, as told, again and again."),
+    "Return": ("The service's answer is to send it back and get the same thing, so the loop repeats.",
+               "Returned it four times; each replacement broke."),
+    "Directed effort": ("Only pushing hard got a result: arguing, escalating, threatening.",
+                        "Refused until they threatened to go to the shop and report it."),
+    "Ambiguity": ("They can carry on but can't tell where things stand: no status, or mixed messages.",
+                  "Told yes on the phone, no in the email."),
+    "Shelter": ("After a setback, they needed a pause or reassurance before they'd try again. Disappointment alone is not Shelter.",
+                "Wouldn't reorder until the first refund had arrived."),
+    "Edge": ("The service stops before their need does, and they are on their own.",
+             "No spare blades anywhere, so they bought a new grinder."),
     "Indirect access + Threshold": ("The door looks open, but there is a hidden gate at the step itself.", ""),
     "Route + Interruption": ("A long path that breaks, and it is hard to get back on it.", ""),
     "Dependency + Exchange": ("Hidden work elsewhere, and a handover that drops things.", ""),
     "Shelter + Return": ("After a setback, they need a safe pause and a way back in.", ""),
     "Route + Shelter": ("A long path that only works with places to stop and regroup.", ""),
+}
+# Optional sub-choice, shown only when the condition is ticked; scored apart from the condition.
+SUBS = {
+    "Threshold": ("What blocks it?", ["Cost", "Proof", "Effort of getting it back"]),
+    "Dependency": ("Waiting for what?", ["An answer", "The fix", "Their money"]),
+    "Exchange": ("What failed to pass?", ["Information", "Responsibility"]),
 }
 
 
@@ -72,6 +78,8 @@ def main():
     rows = sample()
     for c in g["singles"] + g["pairs"]:
         c["plain"], c["eg"] = PLAIN.get(c["n"], ("", ""))
+        if c["n"] in SUBS:
+            c["subq"], c["subs"] = SUBS[c["n"]]
     data = {"version": "grammar-2-reviews", "rule": g["rule"], "singles": g["singles"], "pairs": g["pairs"],
             "reviews": [{"id": r["id"], "t": r["t"], "stars": r["stars"]} for r in rows]}
     html = open(os.path.join(HERE, "coding_sheet_template.html"), encoding="utf-8").read()
