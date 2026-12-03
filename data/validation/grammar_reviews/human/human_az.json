@@ -1,0 +1,306 @@
+{
+ "coder": "AZ",
+ "version": "grammar-2-reviews",
+ "saved": "2026-12-03T10:54:46.070Z",
+ "readings": [
+  {
+   "id": "A1UXMD0ZK1RLHE|B00004WKI3|1260403200",
+   "applies": "yes",
+   "conditions": [
+    "Threshold",
+    "Edge"
+   ],
+   "subs": {
+    "Threshold": "Proof"
+   },
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A38ESMEBUKQVSF|B000MMK448|1358380800",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "APGGTFK2CE6U1|B000GTR2F6|1311379200",
+   "applies": "yes",
+   "conditions": [
+    "Route"
+   ],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A2RJ4DUC9IUDY0|B0042H5OQW|1330128000",
+   "applies": "yes",
+   "conditions": [
+    "Threshold"
+   ],
+   "subs": {
+    "Threshold": "Proof"
+   },
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A3HIVZPHY3S8ZR|B000TVWFEY|1383091200",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "APD7GG81S9ZMC|B00ESDVRS4|1392163200",
+   "applies": "yes",
+   "conditions": [
+    "Indirect access"
+   ],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A1TIJI137WVAVI|B0089XOIBM|1354579200",
+   "applies": "yes",
+   "conditions": [
+    "Directed effort",
+    "Ambiguity"
+   ],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A1RIZ330QGQTU5|B00005AWCA|1252713600",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A1U9VNPCIDTRJT|B001KVZTFO|1365552000",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A1NBJ5IP5PEOR5|B001CSGR8S|1226448000",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A3HYFK0FCU03O7|B0000DASBI|1341014400",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A1CX66A1SRNPJC|B000IZ9602|1319760000",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A1PSP216PYV9A|B004K39DZQ|1340236800",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A3SO3DWO9A6KBT|B00024L9K4|1131062400",
+   "applies": "yes",
+   "conditions": [
+    "Indirect access",
+    "Threshold",
+    "Edge"
+   ],
+   "subs": {
+    "Threshold": "Cost"
+   },
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A3FYWNYUB3VDO6|B005E0VF3W|1390953600",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A1Q7K2TXDK0PJB|B00004RFQL|1175299200",
+   "applies": "yes",
+   "conditions": [
+    "Dependency"
+   ],
+   "subs": {
+    "Dependency": "An answer"
+   },
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "ACT09VROKU3QH|B000EGA6QI|1352419200",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A3Q2J7TQQFCLII|B002JM0ZWK|1325548800",
+   "applies": "yes",
+   "conditions": [
+    "Dependency",
+    "Edge"
+   ],
+   "subs": {
+    "Dependency": "An answer"
+   },
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A2EIL4YLO384VG|B0007NIIOU|1214524800",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "AVDYUDJSW595C|B002AKKCLK|1302134400",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "AH9CJUBQ0CWLN|B00004SGFM|1401148800",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A1M3HOSGQB81AN|B005MG762W|1326326400",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A828QDQ4YY5QZ|B001PB8EJ2|1328745600",
+   "applies": "yes",
+   "conditions": [
+    "Route",
+    "Dependency",
+    "Repeated effort"
+   ],
+   "subs": {
+    "Dependency": "An answer"
+   },
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A3A15L96IYUO6V|B00DY0CSR6|1380931200",
+   "applies": "yes",
+   "conditions": [
+    "Threshold",
+    "Edge"
+   ],
+   "subs": {
+    "Threshold": "Cost"
+   },
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A1R9QZ0SVO9L5Z|B000060K3T|1192924800",
+   "applies": "yes",
+   "conditions": [
+    "Threshold",
+    "Route"
+   ],
+   "subs": {
+    "Threshold": "Proof"
+   },
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A32R5K97FJEDKY|B0002YSYQG|1319932800",
+   "applies": "yes",
+   "conditions": [
+    "Interruption",
+    "Repeated effort"
+   ],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A28MZD2SLHPBNU|B008QCS33U|1361059200",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "AFI4K52LQ6I1F|B00006FMT8|1362268800",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "A39FP6EVUFKW9O|B000BRLXUI|1322006400",
+   "applies": "no",
+   "conditions": [],
+   "subs": {},
+   "pair": "",
+   "reason": ""
+  },
+  {
+   "id": "AEPA819QATRIX|B00004SGF2|1285113600",
+   "applies": "yes",
+   "conditions": [
+    "Threshold",
+    "Edge"
+   ],
+   "subs": {
+    "Threshold": "Proof"
+   },
+   "pair": "",
+   "reason": ""
+  }
+ ]
+}
