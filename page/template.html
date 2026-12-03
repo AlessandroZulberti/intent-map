@@ -281,7 +281,24 @@ html.embed .fwgrid{grid-template-columns:minmax(0,1fr);gap:16px}
 html.embed .fwlist{flex-direction:row;flex-wrap:wrap;gap:8px}
 html.embed .fwlist .fwcard{width:auto;min-height:0;padding:6px 12px}
 html.embed .fwlist .fwcard span{display:none}
-html.embed.dashboard .dhead{display:none}   /* premium is a working tool: no public headline or figures */
+html.embed.dashboard .dhead{display:none}
+/* Inside the lab shell: every tab is a sub panel on the left (sections, filters, view) and the content on the right */
+html.embed .dpanel.hasside:not([hidden]){display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start}
+html.embed .dpanel.hasside>.esub{order:-1;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--rule);background:var(--bg);padding:18px 16px;box-sizing:border-box}
+html.embed .dpanel.hasside>:not(.esub){min-width:0}
+html.embed .dpanel .esub h2,.esub h2{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+.esub .tools,.esub .bpbar,.esub .fwlist{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0;padding:0;background:none;border:0}
+.esub .tools select,.esub .tools input,.esub .tools button,.esub .bpbar input,.esub .bpbar button{width:100%;margin:0}
+.esub .tools label,.esub .bpbar .lab{font-size:12px;font-weight:600;color:var(--ink);margin-top:6px}
+.esub .bpbar .n{margin:4px 0 0;color:var(--soft)}
+.esub .seg{display:flex;width:100%}.esub .seg button{flex:1;padding:6px 8px;font-size:13px}
+.esub .fwlist .fwcard{width:100%;text-align:left}
+.esub ul{list-style:none;margin:0;padding:0}
+.esub li button{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-radius:0;background:none;color:var(--ink);font-size:13.5px;line-height:1.35;padding:6px 8px;min-height:32px}
+.esub li button:hover{border-left-color:var(--pre);background:var(--deep)}
+.esub .acc2{display:flex;gap:6px}.esub .acc2 button{flex:1;min-height:32px;padding:4px 8px;font-size:13px}
+html.embed details>summary{cursor:pointer}
+@media(max-width:900px){html.embed .dpanel.hasside:not([hidden]){grid-template-columns:minmax(0,1fr)}html.embed .dpanel.hasside>.esub{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule)}}   /* premium is a working tool: no public headline or figures */
 /* Sections of the open tab, listed under the tabs in the rail */
 .dsubs{border-top:1px solid var(--rule);padding:12px 0 0}
 .dsubs[hidden]{display:none}
@@ -1030,8 +1047,28 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  main.addEventListener('input',e=>{if(e.target.id==='bpq'){st.q=e.target.value.trim().toLowerCase();draw2()}});
  side.addEventListener('click',e=>{if(!e.target.closest('.x'))return;const was=st.sel;st.sel=null;main.querySelectorAll('.bpstep').forEach(y=>y.setAttribute('aria-pressed','false'));drawSide();const b=main.querySelector('[data-s="'+was+'"]');if(b)b.focus()});
  const v2=document.getElementById('v2d'),v3=document.getElementById('v3d');
- const view=three=>{v2.setAttribute('aria-pressed',String(!three));v3.setAttribute('aria-pressed',String(three));box.hidden=three;stage.hidden=!three;if(three)requestAnimationFrame(size)};
+ const view=three=>{const bb=document.querySelector('.bpbar');if(bb)bb.hidden=three;v2.setAttribute('aria-pressed',String(!three));v3.setAttribute('aria-pressed',String(three));box.hidden=three;stage.hidden=!three;if(three)requestAnimationFrame(size)};
  v2.addEventListener('click',()=>view(false));v3.addEventListener('click',()=>view(true));
+}
+// Inside the lab shell: each tab gets the same left sub panel: view, filters, sections, open or close all
+if(EMBED){
+ document.querySelectorAll('.dpanel').forEach(p=>{
+  const side=document.createElement('aside');side.className='esub';side.setAttribute('aria-label','Sections and filters');
+  const grp=(title,els)=>{if(!els.length)return;const g=document.createElement('div'),h=document.createElement('h2');h.textContent=title;g.append(h);els.forEach(el=>g.append(el));side.append(g)};
+  const notIn3d=el=>!el.closest('.stage');
+  grp('View',[...p.querySelectorAll('.mapbar .seg')]);
+  grp(p.id==='dp-how'?'Tools':'Filter',[...p.querySelectorAll('.bpbar, .tools, #fwList, #fwBar:not([hidden]), #qcount')].filter(notIn3d));
+  const vis=h=>{const x=h.closest('[hidden]');return !x||x===p};
+  const heads=[...p.querySelectorAll('h2, details > summary > h3')].filter(h=>notIn3d(h)&&h.textContent.trim()&&vis(h));
+  if(heads.length){const ul=document.createElement('ul');heads.forEach(hd=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.textContent=hd.textContent.trim();
+   bt.addEventListener('click',()=>{const d=hd.closest('details');if(d)d.open=true;hd.scrollIntoView({block:'start'});const tg=d?d.querySelector('summary'):hd;tg.setAttribute('tabindex','-1');tg.focus({preventScroll:true})});li.append(bt);ul.append(li)});grp('On this page',[ul])}
+  const ds=[...p.querySelectorAll('details')].filter(notIn3d);
+  if(ds.length>1){const w=document.createElement('div');w.className='acc2';w.innerHTML='<button type="button">Open all</button><button type="button">Close all</button>';
+   const [o,c]=w.querySelectorAll('button');o.onclick=()=>ds.forEach(d=>d.open=true);c.onclick=()=>ds.forEach(d=>d.open=false);grp('Sections',[w])}
+  if(side.children.length){p.classList.add('hasside');p.append(side)}
+ });
+ // headings built after load (lens findings) get listed too
+ setTimeout(()=>document.querySelectorAll('.esub ul').forEach(ul=>{const p=ul.closest('.dpanel');ul.querySelectorAll('li button').forEach(b=>{if(!b.textContent.trim())b.parentElement.remove()})}),0);
 }
 // Inside the lab shell: hand the action list to the shell's worklist
 if(EMBED){const sendAct=()=>{try{parent.postMessage({rooms:'actions',rows:ACT.map(x=>({lv:x.lv,t:x.n.t,ow:x.ow,ac:x.ac,why:x.why,ms:x.n.missing||'',st:x.n.stage}))},'*')}catch(e){}};sendAct();window.addEventListener('message',e=>{if((e.data||{}).roomsHello)sendAct()})}
