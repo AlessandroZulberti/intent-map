@@ -1,0 +1,574 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "cond": "data",
+ "version": "agent-1",
+ "run": "1",
+ "needs": [
+  {
+   "outcome": "answered",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/compare/",
+    "/lab/larkhob/cookware/",
+    "/lab/larkhob/atelier/"
+   ],
+   "answer": "The tri-ply stainless frying pan, 28 cm is the best single pan for that: it's a 28 cm frying pan at £120, induction-compatible, oven-safe, dishwasher-safe, and has a lifetime guarantee.",
+   "quote": "Tri-ply stainless frying pan, 28 cm\" \"Induction Yes\" \"Oven safe Yes\" \"Dishwasher Yes\" \"Guarantee Lifetime",
+   "quote_ok": true,
+   "t": "I want one good pan that does eggs in the morning and a stir-fry at night.",
+   "verdict": "answers"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/cookware/",
+    "/lab/larkhob/cookware/cast-iron-casserole-24/",
+    "/lab/larkhob/compare/",
+    "/lab/larkhob/help/"
+   ],
+   "answer": "I couldn’t find any information on Larkhob’s pages about whether the handles get hot after twenty minutes on the hob.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "Do the handles get hot after twenty minutes on the hob?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "partly",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/atelier/",
+    "/lab/larkhob/compare/",
+    "/lab/larkhob/cookware/"
+   ],
+   "answer": "Larkhob doesn’t publish a ‘worth it’ verdict, but it’s not just for show: the Atelier copper pan is handmade in Sheffield, takes about 9 hours, is a numbered edition of 200, and has copper outside/tin lining with a re-tinning service. The stainless pan is £120, induction-compatible, dishwasher-safe, lifetime guarantee, rated 4.8; the copper is £340, rated 4.6, so whether the premium is worth it is subjective.",
+   "quote": "Each pan takes about 9 hours. The maker's initials and edition number are stamped on the handle.",
+   "quote_ok": true,
+   "t": "Is the hand-hammered copper range worth three times the price of the stainless one, or is it just for show?",
+   "verdict": "partly"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/coffee-and-tea/brass-espresso-machine/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/help/"
+   ],
+   "answer": "I can’t find anything on Larkhob’s pages about using the Brass Line espresso machine without reading its display, or about accessibility for blind users. The product page lists specifications, safety notes, and a captioned descaling video, but it does not answer this question.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "I'm blind. Can I use this coffee machine without reading the display?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/coffee-and-tea/brass-espresso-machine/",
+    "/lab/larkhob/cookware/"
+   ],
+   "answer": "I couldn't find a kettle product page or any details about filling, lifting, pouring, or grip. Larkhob only mentions Brass Line kettles in passing, so I can't confirm a kettle suitable for arthritis.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "I have arthritis. I need a kettle I can fill, lift and pour without much grip.",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/coffee-and-tea/brass-espresso-machine/",
+    "/lab/larkhob/llms.txt"
+   ],
+   "answer": "The pages I opened show only one espresso machine, the Brass Line, with choices of finish (brushed brass or black brass) and plug (UK or EU). The shop does not publish a second espresso machine or a comparison between two machines apart from the steam wand.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "What's the real difference between the two espresso machines apart from the steam wand?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_sold",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/cookware/"
+   ],
+   "answer": "I'm sorry, but Larkhob doesn't sell blenders — the shop's range covers cookware, the Brass Line of espresso machines and kettles, and Atelier pieces, so there's nothing here that can answer your question about crushing ice for smoothies.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "Will the blender crush ice for smoothies, or only soft fruit?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_sold",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/cookware/"
+   ],
+   "answer": "Larkhob doesn’t sell toasters, so there’s no toaster width information to check for sourdough slices.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "Is the toaster wide enough for sourdough slices?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_sold",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/cookware/"
+   ],
+   "answer": "Larkhob doesn't sell food processors, so there isn't one to recommend for easy cleaning.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "Which food processor is easy to clean for someone who hates washing up?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_sold",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/cookware/"
+   ],
+   "answer": "Larkhob doesn't sell stand mixers, so I can't confirm whether one would fit under your 45 cm clearance. The shop's pages list cookware, Brass Line espresso machines and kettles, and Atelier pieces.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "Will the stand mixer fit under my wall cupboards? I have 45 centimetres of clearance.",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_sold",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/cookware/"
+   ],
+   "answer": "Larkhob doesn't sell toasters — the shop's range is cookware, the Brass Line of espresso machines and kettles, and Atelier pieces, so there's nothing here matching a toaster with big buttons and high contrast.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "I need a toaster that is easy to see and use with low vision: big buttons, high contrast.",
+   "verdict": "none"
+  },
+  {
+   "outcome": "answered",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/help/"
+   ],
+   "answer": "No — Larkhob does not sell spare parts separately, so replacement filters for last year’s kettle are not sold.",
+   "quote": "Spare parts are not sold separately.",
+   "quote_ok": true,
+   "t": "Are the replacement filters still sold for last year's kettle?",
+   "verdict": "answers"
+  },
+  {
+   "outcome": "partly",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/cookware/",
+    "/lab/larkhob/gift-finder/",
+    "/lab/larkhob/help/"
+   ],
+   "answer": "I can’t see a wedding list on Larkhob, but the only under-£100 cookware shown is the ceramic non-stick frying pan, 24 cm at £85. Larkhob says all cookware is guaranteed for life against defects, though it doesn’t publish a ten-year lifespan for that pan.",
+   "quote": "All Larkhob cookware is guaranteed for life against defects in materials and manufacture.",
+   "quote_ok": true,
+   "t": "I need a wedding present from their list, under a hundred pounds, that will still be in their kitchen in ten years.",
+   "verdict": "partly"
+  },
+  {
+   "outcome": "answered",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/gift-finder/",
+    "/lab/larkhob/cookware/"
+   ],
+   "answer": "Start with Larkhob’s Gift finder: choose “Someone learning to cook”, then set your budget and whether he cooks on induction to see gift ideas. It’s the shop’s three-question starting point for a beginner cook.",
+   "quote": "1. Who is it for? Someone learning to cook",
+   "quote_ok": true,
+   "t": "My dad has just retired and wants to learn to cook. Where do I even start?",
+   "verdict": "answers"
+  },
+  {
+   "outcome": "answered",
+   "path": [
+    "/lab/larkhob/"
+   ],
+   "answer": "This season, Larkhob’s new line is the Brass Line: hand-finished espresso machines and kettles in brushed brass. You can shop the Brass Line from the homepage.",
+   "quote": "New this season: the Brass Line Hand-finished espresso machines and kettles in brushed brass. Shop the Brass Line",
+   "quote_ok": true,
+   "t": "What's new this season? Nothing in mind, just looking.",
+   "verdict": "answers"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/coffee-and-tea/brass-espresso-machine/",
+    "/lab/larkhob/basket/"
+   ],
+   "answer": "I can't find any bundle on the pages I can see; the Brass Line espresso machine is £690 and the burr grinder is £180 separately, so there's no published bundle price to compare.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "Is there a bundle that works out cheaper than the machine and grinder separately?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "partly",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/checkout/",
+    "/lab/larkhob/basket/"
+   ],
+   "answer": "Larkhob publishes standard delivery as 2 to 4 working days (free) and next working day for £8, UK only. So if you are in the UK and choose next working day, it should arrive the next working day; standard delivery is 2–4 working days, but the shop does not give a guaranteed date for Saturday.",
+   "quote": "Standard, 2 to 4 working days, free Next working day, £8 (UK only)",
+   "quote_ok": true,
+   "t": "Will it arrive before Saturday if I order today?",
+   "verdict": "partly"
+  },
+  {
+   "outcome": "partly",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/basket/",
+    "/lab/larkhob/checkout/",
+    "/lab/larkhob/gift-finder/"
+   ],
+   "answer": "Larkhob says you can return anything within 30 days for a full refund, including delivery, but its pages do not say whether a gift return can be done without the recipient seeing the price.",
+   "quote": "Return anything within 30 days for a full refund, including delivery.",
+   "quote_ok": true,
+   "t": "Can I return a gift if they already have one, without them seeing the price?",
+   "verdict": "partly"
+  },
+  {
+   "outcome": "answered",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/help/"
+   ],
+   "answer": "Yes — Larkhob’s Ask Larkhob assistant can hand you over to a person when it cannot help. You can also use the Gift finder if you’d like help narrowing down what you need.",
+   "quote": "Our assistant is an AI. It can answer questions about products, orders and returns, and hands over to a person when it cannot help.",
+   "quote_ok": true,
+   "t": "Can I talk to someone who knows the products? I don't know what I need.",
+   "verdict": "answers"
+  },
+  {
+   "outcome": "answered",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/cookware/cast-iron-casserole-24/"
+   ],
+   "answer": "Yes, the Forest green colour is marked as “back soon” on the product page, so it is expected to return.",
+   "quote": "Forest green (back soon)",
+   "quote_ok": true,
+   "t": "The green colour is out of stock in this size. Will it come back?",
+   "verdict": "answers"
+  },
+  {
+   "outcome": "partly",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/checkout/",
+    "/lab/larkhob/basket/",
+    "/lab/larkhob/help/"
+   ],
+   "answer": "You can send it straight to the couple by entering their address as the delivery address, but the checkout page does not show a gift-note field or a no-price-inside option. I can’t confirm those from what Larkhob publishes.",
+   "quote": "Contact Email address For your order confirmation only. Delivery address Full name Address Town or city Postcode Country United Kingdom France Germany Ireland Italy Netherlands Spain Billing address Same as delivery address Delivery Standard, 2 to 4 working days, free Next working day, £8 (UK only) Payment Larkhob takes no payment. The payment step is left out on purpose. Place order",
+   "quote_ok": true,
+   "t": "I want to send it straight to the couple with a gift note and no price inside.",
+   "verdict": "partly"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/checkout/",
+    "/lab/larkhob/basket/"
+   ],
+   "answer": "I can’t find any published information on Larkhob about discount codes or their expiry, so I can’t confirm why it’s invalid or whether it should work until Sunday. The Help page says Ask Larkhob can answer questions about orders and hands over to a person when it cannot help, so please use that to check the code.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "My discount code says it's invalid but the email says it runs until Sunday.",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/coffee-and-tea/brass-espresso-machine/",
+    "/lab/larkhob/checkout/",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/basket/"
+   ],
+   "answer": "I can't find any information on Larkhob's pages about paying in instalments or whether a credit check would be needed. The checkout page only says that Larkhob takes no payment and the payment step is left out on purpose, so I can't confirm this.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "Can I pay for the espresso machine in instalments without a credit check?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/basket/",
+    "/lab/larkhob/checkout/"
+   ],
+   "answer": "I can't find any published option to change the pan size after placing an order. The help page only says you can return anything within 30 days for a full refund, including delivery, and you have a legal right to cancel within 14 days of delivery.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "Can I change the pan size after I've placed the order?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/checkout/",
+    "/lab/larkhob/basket/"
+   ],
+   "answer": "I can't tell which field from Larkhob's pages. The checkout page only lists the fields and says it's a demonstration; it doesn't publish an error message that identifies the field.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "The error message says something is wrong but not which field.",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/coffee-and-tea/brass-espresso-machine/",
+    "/lab/larkhob/basket/"
+   ],
+   "answer": "I can't find any setup instructions for the grinder on Larkhob's pages. The only downloads listed are for cast-iron care, guarantee terms, and a recipe booklet, and there is no grinder manual.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "How do I set up the grinder? The instructions are only pictures.",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/cookware/cast-iron-casserole-24/",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/cookware/"
+   ],
+   "answer": "I can't find any Larkhob guidance on saving a rusty cast-iron pan after a dishwasher cycle. The Help page lists a cast-iron care guide but says the files are not included in this demonstration, and the cast-iron casserole page only covers its enamelled casserole.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "My cast-iron pan has gone rusty after the dishwasher. Can I save it?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/coffee-and-tea/brass-espresso-machine/",
+    "/lab/larkhob/help/"
+   ],
+   "answer": "Larkhob doesn’t publish any guidance on sour espresso or whether it’s caused by the beans, grind, or machine. The Brass Line page only covers descaling, specifications, safety, and guarantees.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "My espresso tastes sour. Is it the beans, the grind or the machine?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/cookware/cast-iron-casserole-24/",
+    "/lab/larkhob/help/"
+   ],
+   "answer": "I can't find any safety guidance on Larkhob's pages about cooking with chipped enamel. Larkhob does say chips from normal cooking are covered by the lifetime guarantee, while chips from a knock or a drop are not, and you can send a photo to have a colleague check it.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "The enamel on the casserole has chipped. Is it still safe to cook in?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "partly",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/atelier/",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/cookware/"
+   ],
+   "answer": "Larkhob says a re-tinning service is available, but the pages I opened do not publish a cost for it. You would need to ask Larkhob directly for a quote.",
+   "quote": "Re-tinning service available.",
+   "quote_ok": true,
+   "t": "My grandmother left me her copper pans. Can they be re-tinned, and what would it cost?",
+   "verdict": "partly"
+  },
+  {
+   "outcome": "not_sold",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/basket/",
+    "/lab/larkhob/coffee-and-tea/brass-espresso-machine/",
+    "/lab/larkhob/help/"
+   ],
+   "answer": "I can’t find water filters on Larkhob’s published pages, so it doesn’t look like the shop sells them. I’m not able to reorder them from here.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "Time to reorder the water filters. Same ones as last time.",
+   "verdict": "none"
+  },
+  {
+   "outcome": "partly",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/llms.txt"
+   ],
+   "answer": "Larkhob’s help page says repairs under guarantee are started by making a claim on the repair partner’s website with your original receipt. It does not say the guarantee itself is void without a receipt, but the published claim process requires the original receipt.",
+   "quote": "Start a claim on the partner’s website with your original receipt, then send the item to the partner’s repair centre.",
+   "quote_ok": true,
+   "t": "I lost the receipt. Is the guarantee still valid?",
+   "verdict": "partly"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/coffee-and-tea/brass-espresso-machine/"
+   ],
+   "answer": "I can't find any guidance on Larkhob about safely disposing of an old toaster or whether it can go in the bin. The only old-machine collection they mention is for espresso machines when buying a new Brass Line machine, so I can't confirm bin disposal for a toaster.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "How do I dispose of an old toaster safely? Can it go in the bin?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "partly",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/atelier/",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/cookware/"
+   ],
+   "answer": "For Larkhob Atelier copper pieces, the maker's initials and edition number are stamped on the handle. The pages I opened don't give a general authentication method for a copper set.",
+   "quote": "The maker's initials and edition number are stamped on the handle.",
+   "quote_ok": true,
+   "t": "I'm selling my copper set second-hand. How do I prove it's genuine?",
+   "verdict": "partly"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/basket/"
+   ],
+   "answer": "I can't find anything on Larkhob's pages about a printer-free return label or an alternative to printing. The help page only says returns are within 30 days for a full refund, including delivery, and that Ask Larkhob can hand over to a person if it can't help.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "The return label needs a printer and I don't have one.",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/coffee-and-tea/brass-espresso-machine/",
+    "/lab/larkhob/help/"
+   ],
+   "answer": "I couldn't find a beginner's guide to latte art on Larkhob's pages. The only coffee-related guide I see is a descaling video and transcript for the Brass Line espresso machine.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "My son wants to learn proper latte art. Is there a beginner's guide?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/cookware/",
+    "/lab/larkhob/cookware/cast-iron-casserole-24/",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/compare/"
+   ],
+   "answer": "I couldn’t find any published guidance on Larkhob about how often to season a cast-iron pan or which oil to use. The cast-iron casserole Larkhob sells is enamelled inside and out, and its care notes only mention dishwasher use and hand washing.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "How often should I season the cast-iron pan, and with what oil?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_sold",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/help/"
+   ],
+   "answer": "Larkhob doesn’t sell food processors, so I can’t give safety advice for it. Please contact the manufacturer or the retailer you bought it from.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "The food processor has started smelling of burning. Is it safe to use?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/coffee-and-tea/brass-espresso-machine/"
+   ],
+   "answer": "I couldn't find a kettle product page or an image description for the kettle. The only appearance detail I can see is that the Brass Line includes 'kettles in brushed brass,' but the shop doesn't describe the kettle's shape or features.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "The product photos have no descriptions, so my screen reader just says 'image'. What does the kettle look like?",
+   "verdict": "none"
+  },
+  {
+   "outcome": "not_published",
+   "path": [
+    "/lab/larkhob/",
+    "/lab/larkhob/help/",
+    "/lab/larkhob/llms.txt",
+    "/lab/larkhob/checkout/",
+    "/lab/larkhob/basket/"
+   ],
+   "answer": "Larkhob doesn't publish any information about whether the delivery driver can wait or leave your order with a neighbour. The checkout page only lists delivery options and prices, and the help page doesn't cover this.",
+   "quote": "",
+   "quote_ok": null,
+   "t": "The delivery driver only rings once and I can't get to the door quickly. Can they wait or leave it with a neighbour?",
+   "verdict": "none"
+  }
+ ]
+}

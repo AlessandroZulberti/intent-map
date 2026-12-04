@@ -1,0 +1,1018 @@
+{
+ "model": "embeddinggemma + deepseek/deepseek-v4.1-flash (openrouter)",
+ "judge_version": "strict-2",
+ "steps": [
+  {
+   "t": "Work out what I actually need"
+  },
+  {
+   "t": "Search for it"
+  },
+  {
+   "t": "Browse a category"
+  },
+  {
+   "t": "See what is new and popular"
+  },
+  {
+   "t": "Compare options"
+  },
+  {
+   "t": "Check size and weight"
+  },
+  {
+   "t": "Check materials and safety"
+  },
+  {
+   "t": "Check what it can do"
+  },
+  {
+   "t": "Read reviews"
+  },
+  {
+   "t": "Check price and offers"
+  },
+  {
+   "t": "Check it fits what I own"
+  },
+  {
+   "t": "Find a gift"
+  },
+  {
+   "t": "Ask before buying"
+  },
+  {
+   "t": "Check delivery before committing"
+  },
+  {
+   "t": "Choose a variant"
+  },
+  {
+   "t": "Get told when it's back"
+  },
+  {
+   "t": "Add engraving"
+  },
+  {
+   "t": "Review the basket"
+  },
+  {
+   "t": "Enter the address"
+  },
+  {
+   "t": "Choose delivery speed"
+  },
+  {
+   "t": "Use a discount code"
+  },
+  {
+   "t": "Check out as a guest"
+  },
+  {
+   "t": "Pay"
+  },
+  {
+   "t": "Get confirmation"
+  },
+  {
+   "t": "Change or cancel an order"
+  },
+  {
+   "t": "Track the delivery"
+  },
+  {
+   "t": "Unbox and set up"
+  },
+  {
+   "t": "Learn to use it"
+  },
+  {
+   "t": "Learn from guides and articles"
+  },
+  {
+   "t": "Clean and care"
+  },
+  {
+   "t": "Service and maintain"
+  },
+  {
+   "t": "Get help"
+  },
+  {
+   "t": "Return for a refund"
+  },
+  {
+   "t": "Exchange it"
+  },
+  {
+   "t": "Repair under warranty"
+  },
+  {
+   "t": "Find out what went wrong"
+  },
+  {
+   "t": "Get safety advice"
+  },
+  {
+   "t": "Fix damage myself"
+  },
+  {
+   "t": "Send it to the brand for repair"
+  },
+  {
+   "t": "Restore or value something old"
+  },
+  {
+   "t": "Buy spares"
+  },
+  {
+   "t": "Reorder"
+  },
+  {
+   "t": "Recycle it"
+  }
+ ],
+ "needs": [
+  {
+   "t": "I want one good pan that does eggs in the morning and a stir-fry at night.",
+   "verdict": "answers",
+   "step": 7,
+   "by": "model",
+   "reason": "Check what it can do explicitly covers foods and jobs, so it answers whether one pan does both.",
+   "evidence": "Check what it can do explicitly covers capacity, settings, foods, jobs, and what it is not designed to do.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Check what it can do",
+    "Service and maintain",
+    "Compare options",
+    "Check it fits what I own",
+    "Work out what I actually need",
+    "Check materials and safety",
+    "Search for it",
+    "Reorder",
+    "Clean and care",
+    "Choose a variant"
+   ]
+  },
+  {
+   "t": "Do the handles get hot after twenty minutes on the hob?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "Check materials and safety covers heat limits, but not handle temperature after hob use.",
+   "evidence": "Check materials and safety asks about coatings, plastics, oven and heat limits; it does not mention handles or twenty minutes on the hob.",
+   "flag": "",
+   "missing": "Check handle heat on hob",
+   "shortlist": [
+    "Check materials and safety",
+    "Check what it can do",
+    "Service and maintain",
+    "Clean and care",
+    "Check it fits what I own",
+    "Get safety advice",
+    "Learn from guides and articles",
+    "Find out what went wrong",
+    "Exchange it",
+    "Send it to the brand for repair"
+   ]
+  },
+  {
+   "t": "Is the hand-hammered copper range worth three times the price of the stainless one, or is it just for show?",
+   "verdict": "partly",
+   "step": 4,
+   "by": "model",
+   "reason": "Compare options gives features and price, but not whether copper's benefits justify the premium or are just cosmetic.",
+   "evidence": "Compare options gives features and price differences, but it does not directly assess whether copper's benefits justify the premium or are merely cosmetic.",
+   "flag": "",
+   "missing": "Assess copper's value versus stainless",
+   "shortlist": [
+    "Compare options",
+    "Check what it can do",
+    "Restore or value something old",
+    "Check price and offers",
+    "Send it to the brand for repair",
+    "Repair under warranty",
+    "Service and maintain",
+    "Find out what went wrong",
+    "Search for it",
+    "Choose a variant"
+   ]
+  },
+  {
+   "t": "I'm blind. Can I use this coffee machine without reading the display?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "Learn to use it gives general instructions, not whether display-free operation is possible.",
+   "evidence": "Learn to use it gives general instructions, not whether display-free operation is possible.",
+   "flag": "",
+   "missing": "Check non-visual operation",
+   "shortlist": [
+    "Check what it can do",
+    "Learn to use it",
+    "Find out what went wrong",
+    "Check it fits what I own",
+    "Ask before buying",
+    "Send it to the brand for repair",
+    "Get safety advice",
+    "Add engraving",
+    "Search for it",
+    "Check out as a guest"
+   ]
+  },
+  {
+   "t": "I have arthritis. I need a kettle I can fill, lift and pour without much grip.",
+   "verdict": "partly",
+   "step": 5,
+   "by": "model",
+   "reason": "It gives weight for lifting, but not grip, filling or pouring.",
+   "evidence": "Check size and weight gives how heavy it is, but says nothing about grip, filling or pouring.",
+   "flag": "",
+   "missing": "Check easy-grip kettle features",
+   "shortlist": [
+    "Check what it can do",
+    "Service and maintain",
+    "Clean and care",
+    "Check it fits what I own",
+    "Send it to the brand for repair",
+    "Find out what went wrong",
+    "Search for it",
+    "Work out what I actually need",
+    "Exchange it",
+    "Check size and weight"
+   ]
+  },
+  {
+   "t": "What's the real difference between the two espresso machines apart from the steam wand?",
+   "verdict": "answers",
+   "step": 4,
+   "by": "model",
+   "reason": "Compare options directly shows side-by-side features and price, so it reveals the non-steam-wand differences.",
+   "evidence": "Compare options directly shows side-by-side features and price, so it reveals the non-steam-wand differences.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Compare options",
+    "Check what it can do",
+    "Exchange it",
+    "Buy spares",
+    "Find out what went wrong",
+    "Service and maintain",
+    "Choose a variant",
+    "Search for it",
+    "Check it fits what I own",
+    "Repair under warranty"
+   ]
+  },
+  {
+   "t": "Will the blender crush ice for smoothies, or only soft fruit?",
+   "verdict": "answers",
+   "step": 7,
+   "by": "model",
+   "reason": "Check what it can do explicitly covers foods and jobs it handles and its limits.",
+   "evidence": "Check what it can do explicitly covers foods and jobs it handles and its limits.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Check what it can do",
+    "Check it fits what I own",
+    "Find out what went wrong",
+    "Compare options",
+    "Choose a variant",
+    "Check materials and safety",
+    "Exchange it",
+    "Search for it",
+    "Buy spares",
+    "Get safety advice"
+   ]
+  },
+  {
+   "t": "Is the toaster wide enough for sourdough slices?",
+   "verdict": "answers",
+   "step": 7,
+   "by": "model",
+   "reason": "Check what it can do covers capacity and foods it copes with, so it can state if sourdough fits.",
+   "evidence": "Check what it can do covers capacity and foods it copes with, so it can state if sourdough fits.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Check what it can do",
+    "Check it fits what I own",
+    "Exchange it",
+    "Check size and weight",
+    "Check materials and safety",
+    "Choose a variant",
+    "Learn from guides and articles",
+    "Service and maintain",
+    "Search for it",
+    "Review the basket"
+   ]
+  },
+  {
+   "t": "Which food processor is easy to clean for someone who hates washing up?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "Clean and care explains how to clean a product, not which food processor is easy to clean.",
+   "evidence": "Clean and care answers how to clean and look after it, while Check what it can do covers capacity and jobs, not cleaning ease.",
+   "flag": "",
+   "missing": "Compare easy-clean food processors",
+   "shortlist": [
+    "Check what it can do",
+    "Clean and care",
+    "Service and maintain",
+    "Check it fits what I own",
+    "Find out what went wrong",
+    "Check materials and safety",
+    "Work out what I actually need",
+    "Exchange it",
+    "Search for it",
+    "Recycle it"
+   ]
+  },
+  {
+   "t": "Will the stand mixer fit under my wall cupboards? I have 45 centimetres of clearance.",
+   "verdict": "answers",
+   "step": 7,
+   "by": "model",
+   "reason": "The size and weight step gives dimensions and explicitly addresses whether it fits the available space.",
+   "evidence": "Check size and weight: Check the size, weight and dimensions. Questions it answers: How big and how heavy is it? Will it fit the space I have?",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Check what it can do",
+    "Check size and weight",
+    "Check it fits what I own",
+    "Check materials and safety",
+    "Exchange it",
+    "Clean and care",
+    "Repair under warranty",
+    "Work out what I actually need",
+    "Ask before buying",
+    "Check delivery before committing"
+   ]
+  },
+  {
+   "t": "I need a toaster that is easy to see and use with low vision: big buttons, high contrast.",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "No step such as Check what it can do or Compare options explicitly covers low-vision accessibility like big buttons or high contrast.",
+   "evidence": "Check what it can do covers capacity and settings; Compare options covers features and price; neither names low-vision accessibility.",
+   "flag": "",
+   "missing": "Check big buttons and contrast",
+   "shortlist": [
+    "Check what it can do",
+    "Compare options",
+    "Search for it",
+    "Work out what I actually need",
+    "Choose a variant",
+    "Check materials and safety",
+    "Find out what went wrong",
+    "Send it to the brand for repair",
+    "Check it fits what I own",
+    "Exchange it"
+   ]
+  },
+  {
+   "t": "Are the replacement filters still sold for last year's kettle?",
+   "verdict": "answers",
+   "step": 40,
+   "by": "model",
+   "reason": "Buy spares explicitly covers buying replacement filters for the kettle, so it answers availability.",
+   "evidence": "Buy spares explicitly says customers can buy spare parts, replacement cushions, filters or accessories for it.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Buy spares",
+    "Service and maintain",
+    "Exchange it",
+    "Clean and care",
+    "Repair under warranty",
+    "Check it fits what I own",
+    "Send it to the brand for repair",
+    "Get safety advice",
+    "Recycle it",
+    "Reorder"
+   ]
+  },
+  {
+   "t": "I need a wedding present from their list, under a hundred pounds, that will still be in their kitchen in ten years.",
+   "verdict": "partly",
+   "step": 11,
+   "by": "model",
+   "reason": "Find a gift covers budget and gifting, but not the wedding list or ten-year kitchen durability.",
+   "evidence": "Find a gift only asks what makes a good present within budget; it does not mention wedding list or ten-year durability.",
+   "flag": "",
+   "missing": "Check wedding list and durability",
+   "shortlist": [
+    "Find a gift",
+    "Check what it can do",
+    "Check it fits what I own",
+    "Clean and care",
+    "Work out what I actually need",
+    "Restore or value something old",
+    "Add engraving",
+    "Search for it",
+    "Send it to the brand for repair",
+    "Check delivery before committing"
+   ]
+  },
+  {
+   "t": "My dad has just retired and wants to learn to cook. Where do I even start?",
+   "verdict": "answers",
+   "step": 28,
+   "by": "model",
+   "reason": "Learn from guides and articles explicitly offers first-step cooking guidance, so it tells the dad where to start.",
+   "evidence": "Learn from guides and articles says it covers first steps and answers 'Where do I start?'",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Learn from guides and articles",
+    "Learn to use it",
+    "Check what it can do",
+    "Service and maintain",
+    "Work out what I actually need",
+    "Check materials and safety",
+    "Clean and care",
+    "Send it to the brand for repair",
+    "Fix damage myself",
+    "Restore or value something old"
+   ]
+  },
+  {
+   "t": "What's new this season? Nothing in mind, just looking.",
+   "verdict": "answers",
+   "step": 3,
+   "by": "model",
+   "reason": "See what is new and popular lists new arrivals, directly answering what is new this season.",
+   "evidence": "See what is new and popular lists new arrivals, directly answering what is new this season.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "See what is new and popular",
+    "Check price and offers",
+    "Search for it",
+    "Get confirmation",
+    "Browse a category",
+    "Review the basket",
+    "Find a gift",
+    "Get told when it's back",
+    "Reorder",
+    "Check out as a guest"
+   ]
+  },
+  {
+   "t": "Is there a bundle that works out cheaper than the machine and grinder separately?",
+   "verdict": "answers",
+   "step": 9,
+   "by": "model",
+   "reason": "Check price and offers explicitly covers bundle offers and prices, so it answers the bundle-cheaper question.",
+   "evidence": "Check price and offers explicitly includes bundle offers and prices.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Check price and offers",
+    "Buy spares",
+    "Check it fits what I own",
+    "Compare options",
+    "Reorder",
+    "Search for it",
+    "Restore or value something old",
+    "Check what it can do",
+    "Repair under warranty",
+    "Send it to the brand for repair"
+   ]
+  },
+  {
+   "t": "Will it arrive before Saturday if I order today?",
+   "verdict": "answers",
+   "step": 13,
+   "by": "model",
+   "reason": "It gives delivery cost and estimated arrival timing before checkout, so the customer can check Saturday.",
+   "evidence": "Check delivery before committing explicitly answers how quickly it will arrive and when it will arrive before deciding.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Check delivery before committing",
+    "Choose delivery speed",
+    "Track the delivery",
+    "Reorder",
+    "Review the basket",
+    "Change or cancel an order",
+    "Get confirmation",
+    "Ask before buying",
+    "Choose a variant",
+    "Get told when it's back"
+   ]
+  },
+  {
+   "t": "Can I return a gift if they already have one, without them seeing the price?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "No step covers gift returns or hiding the price from the recipient.",
+   "evidence": "Return for a refund and Exchange it do not cover gift returns or price concealment.",
+   "flag": "",
+   "missing": "Return gift without price shown",
+   "shortlist": [
+    "Return for a refund",
+    "Ask before buying",
+    "Find a gift",
+    "Reorder",
+    "Send it to the brand for repair",
+    "Exchange it",
+    "Change or cancel an order",
+    "Add engraving",
+    "Get told when it's back",
+    "Check out as a guest"
+   ]
+  },
+  {
+   "t": "Can I talk to someone who knows the products? I don't know what I need.",
+   "verdict": "partly",
+   "step": 12,
+   "by": "model",
+   "reason": "Ask before buying lets them ask a question, but not clearly talk to a product expert for unknown needs.",
+   "evidence": "Ask before buying answers only whether they can ask someone at the shop a question before buying.",
+   "flag": "",
+   "missing": "Talk to a product expert",
+   "shortlist": [
+    "Work out what I actually need",
+    "Search for it",
+    "Ask before buying",
+    "Send it to the brand for repair",
+    "Fix damage myself",
+    "Reorder",
+    "Buy spares",
+    "Check price and offers",
+    "Get help",
+    "Choose a variant"
+   ]
+  },
+  {
+   "t": "The green colour is out of stock in this size. Will it come back?",
+   "verdict": "answers",
+   "step": 15,
+   "by": "model",
+   "reason": "Get told when it's back directly covers whether the out-of-stock green size will return, notify, or be discontinued.",
+   "evidence": "Get told when it's back directly covers whether the out-of-stock green size will return, notify, or be discontinued.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Get told when it's back",
+    "Choose a variant",
+    "Exchange it",
+    "Reorder",
+    "Send it to the brand for repair",
+    "Buy spares",
+    "Clean and care",
+    "Ask before buying",
+    "Repair under warranty",
+    "Find out what went wrong"
+   ]
+  },
+  {
+   "t": "I want to send it straight to the couple with a gift note and no price inside.",
+   "verdict": "partly",
+   "step": 18,
+   "by": "model",
+   "reason": "Enter the address lets them ship to the couple, but it does not add a gift note or hide prices.",
+   "evidence": "Enter the address lets them ship to the couple, but it does not add a gift note or hide prices.",
+   "flag": "",
+   "missing": "Add gift note and hide prices",
+   "shortlist": [
+    "Find a gift",
+    "Add engraving",
+    "Enter the address",
+    "Send it to the brand for repair",
+    "Check out as a guest",
+    "Check delivery before committing",
+    "Search for it",
+    "Check price and offers",
+    "Ask before buying",
+    "Restore or value something old"
+   ]
+  },
+  {
+   "t": "My discount code says it's invalid but the email says it runs until Sunday.",
+   "verdict": "answers",
+   "step": 20,
+   "by": "model",
+   "reason": "Use a discount code explicitly covers applying a code and why it may not work.",
+   "evidence": "Use a discount code explicitly answers why the code does not work and how to apply it.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Use a discount code",
+    "Send it to the brand for repair",
+    "Check price and offers",
+    "Get help",
+    "Check out as a guest",
+    "Get confirmation",
+    "Find out what went wrong",
+    "Reorder",
+    "Change or cancel an order",
+    "Get told when it's back"
+   ]
+  },
+  {
+   "t": "Can I pay for the espresso machine in instalments without a credit check?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "Ask before buying only offers a general question channel, not instalment or credit-check details.",
+   "evidence": "Ask before buying only offers a general question channel, not instalment or credit-check details.",
+   "flag": "",
+   "missing": "Ask about no-credit-check instalments",
+   "shortlist": [
+    "Check out as a guest",
+    "Check it fits what I own",
+    "Ask before buying",
+    "Check what it can do",
+    "Check delivery before committing",
+    "Add engraving",
+    "Review the basket",
+    "Buy spares",
+    "Send it to the brand for repair",
+    "Check size and weight"
+   ]
+  },
+  {
+   "t": "Can I change the pan size after I've placed the order?",
+   "verdict": "answers",
+   "step": 24,
+   "by": "model",
+   "reason": "Change or cancel an order explicitly covers changing an order after checkout, so it answers the pan-size change question.",
+   "evidence": "Change or cancel an order says customers can change or cancel an order after placing it.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Change or cancel an order",
+    "Exchange it",
+    "Choose a variant",
+    "Review the basket",
+    "Reorder",
+    "Check what it can do",
+    "Add engraving",
+    "Check delivery before committing",
+    "Check size and weight",
+    "Choose delivery speed"
+   ]
+  },
+  {
+   "t": "The error message says something is wrong but not which field.",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "Get help only offers general customer service, not which field is invalid.",
+   "evidence": "Get help and Find out what went wrong do not identify the invalid field.",
+   "flag": "",
+   "missing": "Find which field is wrong",
+   "shortlist": [
+    "Send it to the brand for repair",
+    "Get help",
+    "Add engraving",
+    "Search for it",
+    "Find out what went wrong",
+    "Use a discount code",
+    "Find a gift",
+    "Repair under warranty",
+    "Enter the address",
+    "Get safety advice"
+   ]
+  },
+  {
+   "t": "How do I set up the grinder? The instructions are only pictures.",
+   "verdict": "answers",
+   "step": 26,
+   "by": "model",
+   "reason": "Unbox and set up explicitly covers first-time setup, so it gives the grinder setup guidance the customer needs.",
+   "evidence": "Unbox and set up explicitly answers: How do I set it up the first time?",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Learn to use it",
+    "Unbox and set up",
+    "Service and maintain",
+    "Clean and care",
+    "Check what it can do",
+    "Return for a refund",
+    "Send it to the brand for repair",
+    "Work out what I actually need",
+    "Check size and weight",
+    "Fix damage myself"
+   ]
+  },
+  {
+   "t": "My cast-iron pan has gone rusty after the dishwasher. Can I save it?",
+   "verdict": "answers",
+   "step": 37,
+   "by": "model",
+   "reason": "It directly covers fixing damage yourself and buying what you need.",
+   "evidence": "Fix damage myself directly covers fixing damage yourself and buying what you need.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Service and maintain",
+    "Clean and care",
+    "Send it to the brand for repair",
+    "Restore or value something old",
+    "Fix damage myself",
+    "Find out what went wrong",
+    "Check materials and safety",
+    "Get safety advice",
+    "Repair under warranty",
+    "Check what it can do"
+   ]
+  },
+  {
+   "t": "My espresso tastes sour. Is it the beans, the grind or the machine?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "No step explicitly diagnoses sour espresso by beans, grind, or machine; Find out what went wrong only covers faults, wear, or normal operation.",
+   "evidence": "",
+   "flag": "",
+   "missing": "Diagnose sour espresso cause",
+   "shortlist": [
+    "Find out what went wrong",
+    "Service and maintain",
+    "Check what it can do",
+    "Clean and care",
+    "Send it to the brand for repair",
+    "Check materials and safety",
+    "Exchange it",
+    "Repair under warranty",
+    "Search for it",
+    "Get safety advice"
+   ]
+  },
+  {
+   "t": "The enamel on the casserole has chipped. Is it still safe to cook in?",
+   "verdict": "answers",
+   "step": 36,
+   "by": "model",
+   "reason": "Get safety advice directly covers whether a damaged item is still safe to use and what to do.",
+   "evidence": "Get safety advice explicitly covers whether it is still safe to use after damage and what to do now.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Check materials and safety",
+    "Send it to the brand for repair",
+    "Service and maintain",
+    "Get safety advice",
+    "Clean and care",
+    "Fix damage myself",
+    "Check what it can do",
+    "Repair under warranty",
+    "Recycle it",
+    "Find out what went wrong"
+   ]
+  },
+  {
+   "t": "My grandmother left me her copper pans. Can they be re-tinned, and what would it cost?",
+   "verdict": "partly",
+   "step": 39,
+   "by": "model",
+   "reason": "Restore or value something old covers old handed-down restoration and cost, but not re-tinning specifically.",
+   "evidence": "Restore or value something old: Get something old or handed down restored, valued or checked, and find out what that would cost. Questions it answers: Can this old one be restored or valued?",
+   "flag": "",
+   "missing": "Ask if re-tinning is possible",
+   "shortlist": [
+    "Send it to the brand for repair",
+    "Restore or value something old",
+    "Service and maintain",
+    "Clean and care",
+    "Repair under warranty",
+    "Check materials and safety",
+    "Fix damage myself",
+    "Check what it can do",
+    "Recycle it",
+    "Exchange it"
+   ]
+  },
+  {
+   "t": "Time to reorder the water filters. Same ones as last time.",
+   "verdict": "answers",
+   "step": 41,
+   "by": "model",
+   "reason": "Reorder explicitly lets the customer buy the same thing again quickly, matching the need.",
+   "evidence": "Reorder says: Buy the same thing again quickly.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Reorder",
+    "Service and maintain",
+    "Clean and care",
+    "Buy spares",
+    "Repair under warranty",
+    "Review the basket",
+    "Work out what I actually need",
+    "Exchange it",
+    "Check delivery before committing",
+    "Send it to the brand for repair"
+   ]
+  },
+  {
+   "t": "I lost the receipt. Is the guarantee still valid?",
+   "verdict": "partly",
+   "step": 34,
+   "by": "model",
+   "reason": "Repair under warranty covers guarantee claims but does not say if a lost receipt is accepted.",
+   "evidence": "Repair under warranty answers whether it is covered by the guarantee, but it does not address the lost receipt requirement.",
+   "flag": "",
+   "missing": "Check guarantee without receipt",
+   "shortlist": [
+    "Repair under warranty",
+    "Get confirmation",
+    "Send it to the brand for repair",
+    "Return for a refund",
+    "Ask before buying",
+    "Get safety advice",
+    "Get told when it's back",
+    "Restore or value something old",
+    "Check it fits what I own",
+    "Check out as a guest"
+   ]
+  },
+  {
+   "t": "How do I dispose of an old toaster safely? Can it go in the bin?",
+   "verdict": "answers",
+   "step": 42,
+   "by": "model",
+   "reason": "Recycle it explicitly covers safe disposal or recycling at end of life, matching the toaster disposal question.",
+   "evidence": "Recycle it says to dispose of or recycle it at the end of its life and answers how to get rid of it safely or recycle it.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Recycle it",
+    "Get safety advice",
+    "Send it to the brand for repair",
+    "Clean and care",
+    "Check materials and safety",
+    "Restore or value something old",
+    "Service and maintain",
+    "Return for a refund",
+    "Exchange it",
+    "Check it fits what I own"
+   ]
+  },
+  {
+   "t": "I'm selling my copper set second-hand. How do I prove it's genuine?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "No step explains how to authenticate or document a second-hand copper set for resale.",
+   "evidence": "Restore or value something old only offers valuation or checking, not authenticity proof.",
+   "flag": "",
+   "missing": "Get proof of authenticity",
+   "shortlist": [
+    "Send it to the brand for repair",
+    "Service and maintain",
+    "Check price and offers",
+    "Check materials and safety",
+    "Restore or value something old",
+    "Check it fits what I own",
+    "Clean and care",
+    "Find out what went wrong",
+    "Ask before buying",
+    "Exchange it"
+   ]
+  },
+  {
+   "t": "The return label needs a printer and I don't have one.",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "Return for a refund explains sending back but not how to do it without a printer.",
+   "evidence": "Return for a refund mentions sending it back and getting money, but no step mentions printerless labels, QR codes, or drop-off.",
+   "flag": "",
+   "missing": "Return without a printer",
+   "shortlist": [
+    "Return for a refund",
+    "Send it to the brand for repair",
+    "Search for it",
+    "Check out as a guest",
+    "Exchange it",
+    "Recycle it",
+    "Reorder",
+    "Ask before buying",
+    "Repair under warranty",
+    "Get told when it's back"
+   ]
+  },
+  {
+   "t": "My son wants to learn proper latte art. Is there a beginner's guide?",
+   "verdict": "answers",
+   "step": 28,
+   "by": "model",
+   "reason": "Learn from guides and articles explicitly offers beginner-level guides for learning skills and techniques.",
+   "evidence": "Learn from guides and articles says it covers skills and techniques from first steps to more advanced use.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Learn from guides and articles",
+    "Learn to use it",
+    "Service and maintain",
+    "Clean and care",
+    "Check what it can do",
+    "Check materials and safety",
+    "Find out what went wrong",
+    "Send it to the brand for repair",
+    "Fix damage myself",
+    "Work out what I actually need"
+   ]
+  },
+  {
+   "t": "How often should I season the cast-iron pan, and with what oil?",
+   "verdict": "answers",
+   "step": 30,
+   "by": "model",
+   "reason": "Service and maintain explicitly covers seasoning, so it should state frequency and oil.",
+   "evidence": "Service and maintain explicitly answers how to season or service the pan.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Service and maintain",
+    "Clean and care",
+    "Check materials and safety",
+    "Check what it can do",
+    "Learn from guides and articles",
+    "Send it to the brand for repair",
+    "Learn to use it",
+    "Find out what went wrong",
+    "Work out what I actually need",
+    "Check price and offers"
+   ]
+  },
+  {
+   "t": "The food processor has started smelling of burning. Is it safe to use?",
+   "verdict": "answers",
+   "step": 36,
+   "by": "model",
+   "reason": "Get safety advice directly covers strange smells and whether the appliance is still safe to use.",
+   "evidence": "Get safety advice explicitly covers strange smells and whether the appliance is still safe to use.",
+   "flag": "",
+   "missing": "",
+   "shortlist": [
+    "Get safety advice",
+    "Find out what went wrong",
+    "Check what it can do",
+    "Check materials and safety",
+    "Send it to the brand for repair",
+    "Service and maintain",
+    "Clean and care",
+    "Repair under warranty",
+    "Recycle it",
+    "Check it fits what I own"
+   ]
+  },
+  {
+   "t": "The product photos have no descriptions, so my screen reader just says 'image'. What does the kettle look like?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "No step provides image descriptions or a verbal description of the kettle's appearance.",
+   "evidence": "Check size and weight gives dimensions, and Choose a variant gives colour, but no step provides image descriptions or a verbal appearance description.",
+   "flag": "",
+   "missing": "Hear product image descriptions",
+   "shortlist": [
+    "Check it fits what I own",
+    "Search for it",
+    "Browse a category",
+    "Choose a variant",
+    "Check what it can do",
+    "Review the basket",
+    "Check price and offers",
+    "Check size and weight",
+    "Exchange it",
+    "Unbox and set up"
+   ]
+  },
+  {
+   "t": "The delivery driver only rings once and I can't get to the door quickly. Can they wait or leave it with a neighbour?",
+   "verdict": "none",
+   "step": 0,
+   "by": "model",
+   "reason": "No step, including Get help or Ask before buying, explicitly covers driver waiting or leaving with a neighbour.",
+   "evidence": "Check delivery before committing, Track the delivery, Choose delivery speed, and Enter the address cover timing, tracking, options, and address details, not driver waiting or neighbour drop-offs.",
+   "flag": "",
+   "missing": "Add delivery instructions",
+   "shortlist": [
+    "Check delivery before committing",
+    "Track the delivery",
+    "Choose delivery speed",
+    "Enter the address",
+    "Send it to the brand for repair",
+    "Review the basket",
+    "Reorder",
+    "Change or cancel an order",
+    "Get help",
+    "Ask before buying"
+   ]
+  }
+ ],
+ "run": "3"
+}
