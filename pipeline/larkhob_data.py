@@ -152,7 +152,7 @@ LARKHOB = [
  ("post","K","Do you sell a replacement gasket for the pressure cooker?","P S M A B"),
  ("pre","G","The product photos have no descriptions, so my screen reader just says 'image'. What does the kettle look like?","R S P S B"),
  ("pre","G","Is the Larkhob shop step-free, and is there somewhere to sit while I wait?","R S P K B"),
- ("during","G","The delivery driver only rings once and I can't get to the door quickly. Can they wait or leave it with a neighbour?","P S M A B"),
+ ("pre","G","The delivery driver only rings once and I can't get to the door quickly. Can they wait or leave it with a neighbour?","P S M A B"),
  ("post","G","I'm deaf. Can I contact customer service by chat or text instead of phone?","P S M S B"),
  ("post","G","Can I get the care instructions in large print or as audio?","W S P S B"),
  # Larkhob Atelier: numbered limited editions and made-to-order pieces

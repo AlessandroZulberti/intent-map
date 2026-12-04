@@ -1,6 +1,6 @@
 {
  "coder": "AZ",
- "saved": "2026-12-03T15:49:18.156Z",
+ "saved": "2026-12-03T16:12:58.449Z",
  "labels": [
   {
    "need": "Can I change the pan size after I've placed the order?",
@@ -40,14 +40,14 @@
   },
   {
    "need": "The return label needs a printer and I don't have one.",
-   "verdict": "",
-   "step": "",
+   "verdict": "partly",
+   "step": "Send it to the brand for repair",
    "note": ""
   },
   {
    "need": "I lost the receipt. Is the guarantee still valid?",
-   "verdict": "",
-   "step": "",
+   "verdict": "partly",
+   "step": "Repair under warranty",
    "note": ""
   },
   {
@@ -83,7 +83,7 @@
   {
    "need": "The enamel on the casserole has chipped. Is it still safe to cook in?",
    "verdict": "answers",
-   "step": "Get safety advice",
+   "step": "Service and maintain",
    "note": ""
   },
   {
@@ -106,8 +106,8 @@
   },
   {
    "need": "Which food processor is easy to clean for someone who hates washing up?",
-   "verdict": "answers",
-   "step": "Read reviews",
+   "verdict": "partly",
+   "step": "Work out what I actually need",
    "note": ""
   },
   {
@@ -137,7 +137,7 @@
   {
    "need": "Can I talk to someone who knows the products? I don't know what I need.",
    "verdict": "answers",
-   "step": "Search for it",
+   "step": "Ask before buying",
    "note": ""
   },
   {
@@ -191,13 +191,13 @@
   {
    "need": "I need a toaster that is easy to see and use with low vision: big buttons, high contrast.",
    "verdict": "answers",
-   "step": "Read reviews",
+   "step": "Work out what I actually need",
    "note": ""
   },
   {
    "need": "I'm blind. Can I use this coffee machine without reading the display?",
    "verdict": "answers",
-   "step": "Check what it can do",
+   "step": "Work out what I actually need",
    "note": ""
   },
   {
@@ -215,7 +215,7 @@
   {
    "need": "Do the handles get hot after twenty minutes on the hob?",
    "verdict": "answers",
-   "step": "Ask before buying",
+   "step": "Check materials and safety",
    "note": ""
   },
   {
