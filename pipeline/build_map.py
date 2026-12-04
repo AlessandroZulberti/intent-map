@@ -10,6 +10,8 @@ Usage:
   python3 pipeline/build_map.py --dry-run    # random vectors and a fake judge, to test without Ollama
   python3 pipeline/build_map.py --model <id>   # judge with another OpenRouter model (OPENROUTER_API_KEY)
   python3 pipeline/build_map.py --only-holdout --run 2 --out holdout_nemotron_run2.json   # repeat the test, judged afresh
+  python3 pipeline/build_map.py --shortlist-check   # free: does the step a human chose make the shortlist? (needs Ollama only)
+  python3 pipeline/build_map.py --only-holdout --shortlist 8 --out holdout_x_sl8_run1.json   # judge with a longer shortlist
   python3 pipeline/build_map.py --judge ollama  # judge locally with gemma3:4b; weaker, finds about half the gaps
 Then: python3 page/build_page.py data/map.json data/twin.json   # bakes the data into index.html
 
@@ -35,7 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OLLAMA = "http://localhost:11434"
 EMBED_MODEL = "embeddinggemma"
 JUDGE_MODEL = "gemma3:4b"
-SHORTLIST = 5
+SHORTLIST = int(sys.argv[sys.argv.index("--shortlist") + 1]) if "--shortlist" in sys.argv else 5   # steps the judge sees per need
 OUT = os.path.join(HERE, "..", "data", "map.json")
 CACHE = os.path.join(HERE, "judge_cache.json")
 
@@ -285,6 +287,21 @@ def main():
 
     sim = Nq @ Sd.T
     shortlist = np.argsort(-sim, axis=1)[:, :SHORTLIST]
+    if "--shortlist-check" in sys.argv:
+        # Free check, no judge: where does the step a human chose rank among the nearest steps?
+        import glob as _g
+        titles = [s[1] for s in STEPS]
+        order = np.argsort(-sim, axis=1)
+        for p in sorted(_g.glob(os.path.join(HERE, "..", "data", "validation", "holdout_human", "human_*.json"))):
+            labs = [l for l in json.load(open(p))["labels"] if l.get("step") in titles and l["need"] in need_texts]
+            ranks = [int(np.where(order[need_texts.index(l["need"])] == titles.index(l["step"]))[0][0]) + 1 for l in labs]
+            print("\n%s: %d needs with a chosen step" % (os.path.basename(p), len(labs)))
+            for k in (3, 5, 8, 10, 15):
+                print("  step in the nearest %2d: %d of %d" % (k, sum(r <= k for r in ranks), len(ranks)))
+            for l, r in sorted(zip(labs, ranks), key=lambda x: -x[1]):
+                if r > SHORTLIST:
+                    print("  missed (rank %d): %s -> %s" % (r, l["need"][:70], l["step"]))
+        sys.exit(0)
 
     cache = {}
     if os.path.exists(CACHE) and not dry:
@@ -344,7 +361,8 @@ def main():
             step = int(shortlist[i][int(v["step"]) - 1]) if v["verdict"] != "none" else 0
             res["needs"].append({"t": need_texts[i], "verdict": v["verdict"], "step": step, "by": "model",
                                  "reason": v.get("reason", ""), "evidence": v.get("evidence", ""),
-                                 "flag": v.get("flag", ""), "missing": v.get("missing_step", "")})
+                                 "flag": v.get("flag", ""), "missing": v.get("missing_step", ""),
+                                 "shortlist": [STEPS[j][1] for j in shortlist[i]]})
         res["run"] = RUN or "1"
         path = os.path.join(HERE, HOLDOUT_OUT)
         json.dump(res, open(path, "w"), ensure_ascii=False, indent=1)
