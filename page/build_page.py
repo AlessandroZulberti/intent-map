@@ -55,6 +55,12 @@ if os.path.exists(gp):
     for t_, g in json.load(open(gp, encoding="utf-8")).items():
         if t_ in texts:
             texts[t_]["gram"] = {"a": g["applies"], "c": g["agreed"], "j": g["judges"]}
+# Agent shopper outcomes on the live pages (pipeline/agent_shopper.py --score), if present
+ap = os.path.join(root, "data", "agent_on_map.json")
+if os.path.exists(ap):
+    for t_, g in json.load(open(ap, encoding="utf-8"))["needs"].items():
+        if t_ in texts and "text" in g:
+            texts[t_]["agent"] = g["text"]["o"]
 d["frameworks"] = []
 for path in fws:
     f = json.load(open(path, encoding="utf-8"))

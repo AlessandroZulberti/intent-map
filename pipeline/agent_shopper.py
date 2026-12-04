@@ -8,6 +8,7 @@ unsupported claim (the assistant told the shopper something the shop never said)
   python3 pipeline/agent_shopper.py --cond data           # visible text + structured data + llms.txt (when present)
   python3 pipeline/agent_shopper.py --all --run 2         # all 113 needs, a repeat run
   python3 pipeline/agent_shopper.py --score               # compare runs with the human labels, writes agent_summary.md
+                                                          # and data/agent_on_map.json for the map and the room
 Options: --model <openrouter id> (default deepseek/deepseek-v4.1-flash)
 Needs OPENROUTER_API_KEY. Answers are cached in pipeline/agent_cache.json, so an interrupted run continues.
 Writes data/validation/agent_<cond>_<model>_run<N>.json
@@ -249,6 +250,39 @@ def score_all():
     out = os.path.join(VAL, "agent_summary.md")
     open(out, "w", encoding="utf-8").write("\n".join(lines))
     print("\n".join(lines))
+    export(runs)
+
+
+CAUTION = ["unsupported", "not_sold", "not_published", "partly", "answered"]
+
+
+def export(runs):
+    """data/agent_on_map.json: per need and condition, the majority outcome and one run that reached it.
+    Read by the map (page/build_page.py) and the Agent shopper room (lab/rooms/build.py)."""
+    conds, needs = {}, {}
+    for name, rs in sorted(runs.items()):
+        cond = name.split("_")[0]
+        if cond in conds:
+            continue                       # one model per condition: the first in name order
+        by = {}
+        for r in rs:
+            for n in r["needs"]:
+                by.setdefault(n["t"], []).append(n)
+        same = 0
+        for t, ns in by.items():
+            c = Counter(n["outcome"] for n in ns)
+            top = max(c.values())
+            o = min((x for x in c if c[x] == top), key=CAUTION.index)
+            rep = next(n for n in ns if n["outcome"] == o)
+            v = {VERDICT[n["outcome"]] for n in ns}
+            same += len(v) == 1 and len(ns) == len(rs)
+            needs.setdefault(t, {})[cond] = {"o": o, "runs": [n["outcome"] for n in ns], "path": rep["path"],
+                                            "answer": rep["answer"], "quote": rep["quote"] if rep.get("quote_ok") else ""}
+        conds[cond] = {"model": rs[0]["model"], "runs": len(rs), "needs": len(by), "same": same,
+                       "outcomes": dict(Counter(needs[t][cond]["o"] for t in by))}
+    out = os.path.join(HERE, "..", "data", "agent_on_map.json")
+    json.dump({"conds": conds, "needs": needs}, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("Wrote data/agent_on_map.json: %d needs, conditions %s" % (len(needs), ", ".join(conds)))
 
 
 # ---------- main ----------
