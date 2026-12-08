@@ -15,7 +15,7 @@ Larkhob, the shop in these files, is invented. Check what is still invented at a
 | `needs.csv` | Customer questions: one row per question, with plain-word codes | Real questions (see step 3) |
 | `categories.csv` | Product categories (code, category, covers) | Your categories |
 | `need_states.json` | Segments, personas, need states, competitors, and the tasks each persona shops for | Your segments and research-based personas |
-| `economics.json` | Visits, order values, cost of a fix, as ranges | Your analytics, order data and estimates |
+| `economics.json` | Visits, conversion, order values, share of visits with the listed needs, cost of a fix and upkeep, support contact cost, all as ranges. How far to trust each gap is measured, not set here. | Your analytics, order data, contact costs and the team's estimates. After `roi.py` runs, check the printed share of revenue at stake: if it is more than a small share of revenue, a range is too generous. |
 | `signals.json` | Worked cases for the Signal desk | Your own signals from search, contacts and analytics |
 
 Codes allowed in `needs.csv`:

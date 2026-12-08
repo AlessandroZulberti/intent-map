@@ -65,7 +65,7 @@ if ns:
         notes.append("Personas, segments and need states: invented.")
 eco = load("economics.json")
 if eco:
-    miss = [k for k in ("visits_per_month", "share_with_need", "order_value", "cost", "hit", "confidence") if k not in eco]
+    miss = [k for k in ("visits_per_month", "conversion_rate", "average_order_value", "share_with_listed_needs", "ready_to_buy", "kept_by_answer", "kept_by_answer_if_shoppers_leave", "order_value", "contact_rate", "cost_per_contact", "cost", "upkeep_per_year", "hit") if k not in eco]
     if miss:
         problems.append("economics.json is missing: " + ", ".join(miss))
     if "invented" in eco.get("note", "").lower():

@@ -1,15 +1,89 @@
 {
- "note": "Invented figures for Larkhob, the invented shop. They show the method; with a real shop, replace each range with measured data (analytics, order values, estimates from the team that would do the work).",
- "visits_per_month": 10000,
- "share_with_need": [0.005, 0.03],
- "winback": [0.03, 0.12],
- "winback_if_shoppers_leave": [0.06, 0.18],
- "order_value": {"M": [70, 110], "P": [120, 180], "L": [300, 460]},
+ "note": "Invented figures for Larkhob, the invented shop, set to a believable scale for a small premium kitchen shop. They show the method; with a real shop, replace each range with measured data (analytics, order data, support costs, estimates from the team that would do the work).",
+ "visits_per_month": 50000,
+ "visits_note": "A mid-sized premium kitchen shop.",
+ "conversion_rate": [
+  0.015,
+  0.03
+ ],
+ "conversion_note": "Share of all visits that end in an order. Used only for the revenue check: the value at stake must stay a modest share of the shop's revenue.",
+ "average_order_value": [
+  110,
+  170
+ ],
+ "share_with_listed_needs": [
+  0.05,
+  0.15
+ ],
+ "share_note": "Share of all visits that arrive with any of the listed needs. Shared equally across the needs until search logs and contact reasons measure each one: equal shares are the honest default, not a finding.",
+ "ready_to_buy": [
+  0.04,
+  0.1
+ ],
+ "ready_note": "Before and while buying: of shoppers who hit the gap, the share who were about to buy. Higher than the shop's conversion rate because they are asking about a specific product.",
+ "kept_by_answer": [
+  0.15,
+  0.4
+ ],
+ "kept_by_answer_if_shoppers_leave": [
+  0.25,
+  0.5
+ ],
+ "kept_note": "Of those about to buy, the share a published answer would keep. Higher where synthetic shoppers leave over the gap.",
+ "order_value": {
+  "M": [
+   70,
+   110
+  ],
+  "P": [
+   120,
+   180
+  ],
+  "L": [
+   300,
+   460
+  ]
+ },
  "order_value_note": "By the need's tier: mass (first-kitchen setters), premium (household hosts), luxury (craft buyers).",
- "cost": {"B": [300, 800], "M": [800, 2500], "X": [1500, 5000]},
- "cost_note": "By where the answer lives: with the brand (content), both (content plus outside judgement), outside the brand (reviews, experts, partners).",
- "hit": {"agent": {"not_published": 1.0, "not_sold": 1.0, "unsupported": 1.0, "partly": 0.5, "answered": 0.1},
-         "judge": {"none": 0.8, "partly": 0.5, "answers": 0.1}},
- "confidence": {"agent": 0.8, "judge": 0.4},
- "confidence_note": "Agent shopper outcomes are tested against the live pages (0.8). The judge's verdicts have failed their test against a human (0.4)."
+ "contact_rate": [
+  0.1,
+  0.3
+ ],
+ "cost_per_contact": [
+  4,
+  9
+ ],
+ "after_note": "After buying: an unanswered need becomes a support contact, not a lost order. Value = contacts avoided x cost of a contact.",
+ "cost": {
+  "B": [
+   1500,
+   4000
+  ],
+  "M": [
+   3000,
+   8000
+  ],
+  "X": [
+   5000,
+   15000
+  ]
+ },
+ "cost_note": "One-off cost of the fix by where the answer lives: with the brand (write, check with an expert, publish, test), both (plus outside sources and legal check), outside the brand (partners, reviews, experts). Needs that share a missing step share its cost: one page can answer several needs.",
+ "upkeep_per_year": 0.15,
+ "upkeep_note": "Keeping the answer correct each year, as a share of the one-off cost.",
+ "hit": {
+  "agent": {
+   "not_published": 1.0,
+   "not_sold": 1.0,
+   "unsupported": 1.0,
+   "partly": 0.5,
+   "answered": 0.1
+  },
+  "judge": {
+   "none": 0.8,
+   "partly": 0.5,
+   "answers": 0.1
+  }
+ },
+ "confidence_note": "How far to trust that a gap is real is not set by hand. It is measured from the lab's own checks, as a 95% adjusted-Wald range (Sauro and Lewis): the agent shopper from how often it gives the same verdict on a rerun, the judge from how often a person agrees with its gaps."
 }

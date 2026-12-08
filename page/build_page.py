@@ -90,7 +90,7 @@ if os.path.exists(rp):
     for r in roi["needs"]:
         if r["t"] in texts:
             texts[r["t"]]["prio"] = [r["rank"], r["value"][1], len(roi["needs"])]
-    d["prio_top"] = [{"t": r["t"], "v": r["value"][1], "do": r["missing"]} for r in roi["needs"][:3]]
+    d["prio_top"] = [{"t": r["t"], "v": r["value"][1], "n": r.get("net12", [0, None])[1], "do": r["missing"]} for r in roi["needs"][:3]]
 # Categories and where each need came from: data/input/categories.csv and needs.csv
 import csv as _csv
 _in = os.path.join(root, "data", "input")

@@ -1173,7 +1173,7 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
   const q=e.target.closest('[data-cn]');if(q){csel=+q.dataset.cn;drawCmp();fx('[data-cn="'+csel+'"]');return}
   const g=e.target.closest('[data-go]');if(g){try{parent.postMessage({roomsGo:g.dataset.go,need:''},PMO)}catch(x){}return}
   if(e.target.closest('#bpside .x')&&csel!=null&&!document.getElementById('bpcmp').hidden){csel=null;side.hidden=true;box.classList.remove('open');drawCmp()}});
- const prioBar=()=>D.prio_top&&D.prio_top.length?'<div class="prioline"><b>Do first:</b> '+D.prio_top.map((r,i)=>'<span>'+(i+1)+'. '+esc(r.do||r.t)+' <i>£'+Math.round(r.v).toLocaleString('en-GB')+'/month</i></span>').join('')+'<button type="button" class="tgo" data-go="first/top">All priorities ›</button></div>':'';
+ const prioBar=()=>D.prio_top&&D.prio_top.length?'<div class="prioline"><b>Do first:</b> '+D.prio_top.map((r,i)=>'<span>'+(i+1)+'. '+esc(r.do||r.t)+' <i>'+(r.n!=null?'£'+Math.round(r.n).toLocaleString('en-GB')+' over a year':'£'+Math.round(r.v).toLocaleString('en-GB')+'/month')+'</i></span>').join('')+'<button type="button" class="tgo" data-go="first/top">All priorities ›</button></div>':'';
  main.innerHTML=prioBar()+bar()+'<div id="bpnew"></div><div class="bpcols" id="bpcols"></div><p class="bphint">Choose a step to read its needs and the judge\'s reasons. Compare sources reads the judge, the agent shopper and the grammar across one table.</p>';draw2();
  main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.st){st.stages[b.dataset.st]=st.stages[b.dataset.st]?0:1;if(!Object.values(st.stages).some(Boolean))st.stages[b.dataset.st]=1;b.setAttribute('aria-pressed',!!st.stages[b.dataset.st]);draw2();return}
@@ -1228,7 +1228,7 @@ if(EMBED){
   if(false&&heads.length){const ul=document.createElement('ul');heads.forEach(hd=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.textContent=hd.textContent.trim();
    bt.addEventListener('click',()=>{const d=hd.closest('details');if(d)d.open=true;hd.scrollIntoView({block:'start'});const tg=d?d.querySelector('summary'):hd;tg.setAttribute('tabindex','-1');tg.focus({preventScroll:true})});li.append(bt);ul.append(li)});grp('On this page',[ul])}
   const ds=[...p.querySelectorAll('details')].filter(notIn3d);
-  if(ds.length>1){const w=document.createElement('div');w.className='acc2';w.innerHTML='<button type="button">Open all</button><button type="button">Close all</button>';
+  if(ds.length>1&&p.id==='dp-how'){const w=document.createElement('div');w.className='acc2';w.innerHTML='<button type="button">Open all</button><button type="button">Close all</button>';
    const [o,c]=w.querySelectorAll('button');o.onclick=()=>ds.forEach(d=>d.open=true);c.onclick=()=>ds.forEach(d=>d.open=false);grp('Sections',[w])}
   if(side.children.length){p.classList.add('hasside');p.append(side)}
  });
