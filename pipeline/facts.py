@@ -47,9 +47,12 @@ def facts():
     a = _load("agent_on_map.json")
     if a and "text" in a["conds"]:
         t = a["conds"]["text"]
-        o = Counter(v["text"]["o"] for v in a["needs"].values() if "text" in v)
-        F["AGENT_RESULT"] = ("%d needs, %d runs each: %d answered in full, %d in part, %d made up. The same verdict in %d of %d needs across runs"
-                             % (t["needs"], t["runs"], o["answered"], o["partly"], o["unsupported"], t["same"], t["needs"]))
+        rows = [v["text"] for v in a["needs"].values() if "text" in v]
+        o = Counter(r["o"] for r in rows)
+        rep = [r for r in rows if len(r["runs"]) == t["runs"]]
+        same = sum(1 for r in rep if len({x in ("answered", "unsupported") and "a" or x == "partly" and "p" or "n" for x in r["runs"]}) == 1)
+        F["AGENT_RESULT"] = ("%d needs: %d answered in full, %d in part, %d made up. %d of them run %d times, with the same verdict in %d of %d"
+                             % (len(rows), o["answered"], o["partly"], o["unsupported"], len(rep), t["runs"], same, len(rep)))
     return F
 
 

@@ -7,6 +7,7 @@ unsupported claim (the assistant told the shopper something the shop never said)
   python3 pipeline/agent_shopper.py                       # 40 held-out needs, visible text only (condition "text")
   python3 pipeline/agent_shopper.py --cond data           # visible text + structured data + llms.txt (when present)
   python3 pipeline/agent_shopper.py --all --run 2         # all 113 needs, a repeat run
+  python3 pipeline/agent_shopper.py --all --limit 10      # a costed sample: 10 needs not yet answered
   python3 pipeline/agent_shopper.py --score               # compare runs with the human labels, writes agent_summary.md
                                                           # and data/agent_on_map.json for the map and the room
 Options: --model <openrouter id> (default deepseek/deepseek-v4.1-flash)
@@ -309,6 +310,14 @@ def main():
         needs = [t for _, t in NEEDS]
     else:
         needs = [g["need"] for g in json.load(open(os.path.join(HERE, "gold_labels.json")))["holdout"]]
+    if "--limit" in sys.argv:
+        # a costed sample: needs already answered stay in, and at most N new ones are added
+        lim = int(arg("--limit"))
+        done = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+        key = lambda t: "|".join([VERSION, COND, MODEL, RUN, t])
+        new = [t for t in needs if key(t) not in done][:lim]
+        needs = [t for t in needs if key(t) in done] + new
+        print("Sample: %d new needs (plus %d already answered, no cost)" % (len(new), len(needs) - len(new)))
     if "--dry-run" in sys.argv:
         t, links = read_page(ROOT)
         print(t[:600], "\n", links)
