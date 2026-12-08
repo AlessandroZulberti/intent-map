@@ -56,7 +56,9 @@ From the `intent-map` folder, with Ollama running and `OPENROUTER_API_KEY` set. 
     python3 pipeline/agent_shopper.py --all --limit 10     # costed sample first
     python3 pipeline/agent_shopper.py --all                # then every need
     python3 pipeline/agent_shopper.py --score
-    python3 pipeline/synthetic_shopper.py && python3 pipeline/synthetic_shopper.py --run 2 && python3 pipeline/synthetic_shopper.py --score
+    python3 pipeline/synthetic_shopper.py                  # synthetic shoppers, run 1
+    python3 pipeline/synthetic_shopper.py --run 2
+    python3 pipeline/synthetic_shopper.py --score
     python3 pipeline/grammar_test.py --gv 3 --model openai/gpt-oss-120b --run 1      # repeat for each judge, runs 1 and 2
     python3 pipeline/grammar_compare.py && python3 pipeline/grammar_on_map.py
     python3 pipeline/roi.py
