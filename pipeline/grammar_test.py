@@ -10,7 +10,7 @@ Usage:
   python3 pipeline/grammar_test.py --model openai/gpt-oss-120b --run 2
   python3 pipeline/grammar_test.py --dry-run --model test --run 1          # no API calls, random answers
   python3 pipeline/grammar_test.py --model openai/gpt-oss-120b --run 1 --limit 10   # costed sample
-  (version 3 by default: Edge narrowed, agent evidence added; --gv 2 for the previous sheet)
+  (version 4 by default: Edge narrowed, Silence added, agent evidence shown; --gv 3 or 2 for earlier sheets)
   python3 pipeline/grammar_test.py --set reviews --model openai/gpt-oss-120b --run 1   # real reviews (run fetch_reviews.py first)
 Then: python3 pipeline/grammar_compare.py
 
@@ -33,7 +33,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SET = sys.argv[sys.argv.index("--set") + 1] if "--set" in sys.argv[:-1] else "larkhob"   # larkhob | reviews
-GV = sys.argv[sys.argv.index("--gv") + 1] if "--gv" in sys.argv[:-1] else "3"   # 1 = as published 2 Dec; 2 = with Edge (3 Dec); 3 = Edge narrowed, agent evidence added (8 Dec). Separate folders.
+GV = sys.argv[sys.argv.index("--gv") + 1] if "--gv" in sys.argv[:-1] else "4"   # 1 = as published 2 Dec; 2 = with Edge (3 Dec); 3 = Edge narrowed, agent evidence added (8 Dec); 4 = Silence added (8 Dec). Separate folders.
 VERSION = ("grammar-%s" if SET == "larkhob" else "grammar-%s-reviews") % GV
 OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
 CACHE = os.path.join(HERE, "grammar_cache.json")
@@ -52,9 +52,9 @@ RUN = arg("--run", "1")
 DRY = "--dry-run" in sys.argv
 WORKERS = int(arg("--workers", "4"))
 
-G = json.load(open(os.path.join(HERE, "grammar_v3.json" if GV == "3" else "grammar.json"), encoding="utf-8"))
+G = json.load(open(os.path.join(HERE, {"3": "grammar_v3.json", "4": "grammar_v4.json"}.get(GV, "grammar.json")), encoding="utf-8"))
 AGENT = {}
-if GV == "3" and os.path.exists(os.path.join(ROOT, "data", "agent_on_map.json")):
+if GV in ("3", "4") and os.path.exists(os.path.join(ROOT, "data", "agent_on_map.json")):
     AGENT = {t: v["text"] for t, v in json.load(open(os.path.join(ROOT, "data", "agent_on_map.json"), encoding="utf-8"))["needs"].items() if "text" in v}
 AGN = {"answered": "found the full answer on the shop's pages", "partly": "found part of the answer on the shop's pages",
        "not_published": "did not find the answer anywhere on the shop's pages", "not_sold": "found the shop does not sell this product",
@@ -89,6 +89,11 @@ def grammar_text():
 
 
 GRAMMAR = grammar_text()
+MISSING_RULE = ("A missing piece of information is Silence only when there is evidence the shop knows the answer; if there "
+                "is no such evidence and no condition explains why the shopper is stuck, applies is \"no\" and conditions is empty."
+                if GV == "4" else
+                "If the gap is only a missing piece of information and no condition explains why the shopper is stuck, applies "
+                "is \"no\" and conditions is empty.")
 
 
 def prompt_review(n):
@@ -128,13 +133,12 @@ def prompt(n, steps):
         "problem a service has. The shop is Larkhob, a fictional kitchen brand selling online.\n\n"
         "Conditions:\n%s\n\n"
         "Rules: %s If two conditions clearly work together and match a listed pair, name that pair and also list "
-        "both conditions. If the gap is only a missing piece of information and no condition explains why the "
-        "shopper is stuck, applies is \"no\" and conditions is empty. If the obstacle looks deliberate, applies is "
+        "both conditions. %s If the obstacle looks deliberate, applies is "
         "\"adversarial\" and conditions is empty.\n\n"
         "The gap:\n%s\n\n"
         "Fill the fields in order. reason: one plain sentence under 30 words saying what the service condition is. "
         "Then applies, conditions (at most three, fewest first) and pair (or an empty string)."
-        % (GRAMMAR, G["rule"], "\n".join(evidence)))
+        % (GRAMMAR, G["rule"], MISSING_RULE, "\n".join(evidence)))
 
 
 def call(text):

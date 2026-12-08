@@ -44,6 +44,7 @@ def facts():
         edge = sum(1 for v in agreed if "Edge" in v["agreed"])
         F["GRAMMAR_AGREED"] = "%d of %d" % (len(agreed), len(vals))
         F["GRAMMAR_EDGE"] = "%d of %d" % (edge, len(agreed))
+        F["GRAMMAR_SILENCE"] = "%d of %d" % (sum(1 for v in vals if "Silence" in v.get("measured", [])), len(vals))
     a = _load("agent_on_map.json")
     if a and "text" in a["conds"]:
         t = a["conds"]["text"]

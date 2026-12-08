@@ -67,7 +67,7 @@ gp = os.path.join(root, "data", "grammar_on_map.json")
 if os.path.exists(gp):
     for t_, g in read_json(gp).items():
         if t_ in texts:
-            texts[t_]["gram"] = {"a": g["applies"], "c": g["agreed"], "j": g["judges"]}
+            texts[t_]["gram"] = {"a": g["applies"], "c": g["agreed"], "j": g["judges"], "m": g.get("measured", [])}
 # Agent shopper outcomes on the live pages (pipeline/agent_shopper.py --score), if present
 ap = os.path.join(root, "data", "agent_on_map.json")
 if os.path.exists(ap):
@@ -147,9 +147,13 @@ for path in fws:
 if dashboard:
     d["dashboard"] = True
 # Blueprint Grammar definitions, in the framework's own words, for the "kind of failure" line
-gj = os.path.join(root, "pipeline", "grammar_v3.json")   # the sheet the map's readings were made with
-if not os.path.exists(gj):
-    gj = os.path.join(root, "pipeline", "grammar.json")
+# the sheet the map's readings were made with: the newest one that has been run
+gj = os.path.join(root, "pipeline", "grammar.json")
+for _v in ("4", "3"):
+    _d = os.path.join(root, "data", "validation", "grammar_v" + _v)
+    if os.path.isdir(_d) and any(f.endswith(".json") and not f.startswith("dry_") for f in os.listdir(_d)):
+        gj = os.path.join(root, "pipeline", "grammar_v%s.json" % _v)
+        break
 if os.path.exists(gj):
     d["gdef"] = {c["n"]: c["d"] for c in read_json(gj).get("singles", [])}
 with open(os.path.join(here, "template.html"), encoding="utf-8") as f:

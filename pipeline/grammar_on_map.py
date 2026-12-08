@@ -13,9 +13,14 @@ import collections, glob, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 runs = collections.defaultdict(list)
-GDIR = os.path.join(ROOT, "data", "validation", "grammar_v3")
-if not os.path.isdir(GDIR) or not [f for f in os.listdir(GDIR) if f.endswith(".json") and not f.startswith("dry_")]:
-    GDIR = os.path.join(ROOT, "data", "validation", "grammar_v2")
+def _has_runs(d):
+    return os.path.isdir(d) and any(f.endswith(".json") and not f.startswith("dry_") for f in os.listdir(d))
+
+
+# Structure is read by the judges on sheet v3 (Edge narrowed). Silence is measured, not read: the v4 run, where the
+# judges read Silence too, made it a catch-all (64 of 84 needs) and is kept only as a record.
+_dirs = [os.path.join(ROOT, "data", "validation", v) for v in ("grammar_v3", "grammar_v2")]
+GDIR = next((d for d in _dirs if _has_runs(d)), _dirs[-1])
 if not glob.glob(os.path.join(GDIR, "*_run[123].json")):
     GDIR = os.path.join(ROOT, "data", "validation", "grammar")
 for f in sorted(glob.glob(os.path.join(GDIR, "*_run[123].json"))):
@@ -48,8 +53,21 @@ for t in texts:
               "agreed": [c for c, k in named.most_common() if k >= 2],
               "judges": judges}
 
+# Silence, measured: the agent shopper found the answer missing or only partly published on the live pages, and the
+# judges do not read the need as Edge (the service does not have the answer at all).
+ap_ = os.path.join(ROOT, "data", "agent_on_map.json")
+silent = 0
+if os.path.exists(ap_):
+    ag = json.load(open(ap_, encoding="utf-8"))["needs"]
+    for t, v in out.items():
+        o = ag.get(t, {}).get("text", {}).get("o")
+        if o in ("not_published", "partly") and "Edge" not in v["agreed"]:
+            v["measured"] = ["Silence"]
+            silent += 1
+
 path = os.path.join(ROOT, "data", "grammar_on_map.json")
 json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
 agreed = sum(1 for v in out.values() if v["agreed"])
 print("From %s. Wrote %s: %d open needs, %d with a condition two or more judges agree on, judges: %s"
       % (os.path.relpath(GDIR, ROOT), os.path.relpath(path, ROOT), len(out), agreed, ", ".join(sorted(runs))))
+print("Silence, measured from the agent shopper: %d open needs" % silent)

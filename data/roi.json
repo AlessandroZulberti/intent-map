@@ -8,6 +8,7 @@
    "t": "Can I book a private appointment to see the Atelier pieces before ordering?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Book a private viewing",
    "hit": 1.0,
@@ -31,7 +32,8 @@
   {
    "t": "Do I need a special cleaner for copper, or will lemon and salt do?",
    "stage": "pre",
-   "src": "X",
+   "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Check safe copper cleaners",
    "hit": 1.0,
@@ -44,11 +46,11 @@
     7395
    ],
    "cost": [
-    1846,
-    3269,
-    4647
+    349,
+    553,
+    750
    ],
-   "payback": 0.9,
+   "payback": 0.1,
    "rank": 2,
    "beats_next": 50
   },
@@ -56,6 +58,7 @@
    "t": "My numbered pan arrived with a scratch. Will you make me another from the same edition?",
    "stage": "post",
    "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Replace from the same edition",
    "hit": 1.0,
@@ -79,7 +82,8 @@
   {
    "t": "Is it worth insuring the Atelier set, and do you give a valuation?",
    "stage": "post",
-   "src": "M",
+   "src": "X",
+   "kind": "Edge",
    "tier": "L",
    "missing": "Get a valuation for insurance",
    "hit": 1.0,
@@ -92,11 +96,11 @@
     7385
    ],
    "cost": [
-    959,
-    1649,
-    2328
+    1828,
+    3248,
+    4645
    ],
-   "payback": 0.5,
+   "payback": 0.9,
    "rank": 4,
    "beats_next": 51
   },
@@ -104,6 +108,7 @@
    "t": "The copper set is a numbered limited edition, but it ships in batches. Is a second batch more than the number you announced?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Check edition size and batches",
    "hit": 1.0,
@@ -128,6 +133,7 @@
    "t": "I'm paying a deposit for a commission. What happens if I change my mind?",
    "stage": "during",
    "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Pay a deposit and know the terms",
    "hit": 1.0,
@@ -152,6 +158,7 @@
    "t": "I want to commission a set as a wedding gift. Can it arrive gift-wrapped with a handwritten card?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Arrange gift wrapping and a card",
    "hit": 1.0,
@@ -176,6 +183,7 @@
    "t": "Can I order a pan made to a size that fits my old range cooker?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Order a custom size",
    "hit": 1.0,
@@ -200,6 +208,7 @@
    "t": "The brass espresso machine is hand-finished. Will every one look slightly different?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Try the finish in a shop",
    "hit": 1.0,
@@ -224,6 +233,7 @@
    "t": "Does a limited-edition piece come with a certificate, and how do I register it in my name?",
    "stage": "post",
    "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Register it with its certificate",
    "hit": 1.0,
@@ -248,6 +258,7 @@
    "t": "Can I approve the engraving and the finish before the piece is made?",
    "stage": "during",
    "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Preview finishes online or in a shop",
    "hit": 1.0,
@@ -272,6 +283,7 @@
    "t": "I want to send it straight to the couple with a gift note and no price inside.",
    "stage": "during",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Add gift note and hide price",
    "hit": 1.0,
@@ -295,7 +307,8 @@
   {
    "t": "Where is the cookware made and under what conditions?",
    "stage": "pre",
-   "src": "M",
+   "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Check where and how it's made",
    "hit": 0.5,
@@ -308,11 +321,11 @@
     3650
    ],
    "cost": [
-    969,
-    1661,
-    2336
+    350,
+    553,
+    752
    ],
-   "payback": 0.9,
+   "payback": 0.3,
    "rank": 13,
    "beats_next": 50
   },
@@ -320,6 +333,7 @@
    "t": "I'm selling my copper set second-hand. How do I prove it's genuine?",
    "stage": "post",
    "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Prove it's genuine",
    "hit": 0.5,
@@ -344,6 +358,7 @@
    "t": "Does the copper set work on induction, or do I need a separate disc?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Check induction disc option",
    "hit": 0.5,
@@ -368,6 +383,7 @@
    "t": "My grandmother left me her copper pans. Can they be re-tinned, and what would it cost?",
    "stage": "post",
    "src": "X",
+   "kind": "",
    "tier": "L",
    "missing": "",
    "hit": 0.5,
@@ -392,6 +408,7 @@
    "t": "Is the hand-hammered copper range worth three times the price of the stainless one, or is it just for show?",
    "stage": "pre",
    "src": "X",
+   "kind": "Edge",
    "tier": "L",
    "missing": "Judge if it's worth it",
    "hit": 0.5,
@@ -416,6 +433,7 @@
    "t": "I love the green enamel colour. What else comes in it?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Find other green enamel products",
    "hit": 0.5,
@@ -440,6 +458,7 @@
    "t": "Who services a hand-built espresso machine, and will parts still exist in twenty years?",
    "stage": "post",
    "src": "B",
+   "kind": "Silence",
    "tier": "L",
    "missing": "Check how long parts are kept",
    "hit": 0.5,
@@ -463,7 +482,8 @@
   {
    "t": "Do the handles get hot after twenty minutes on the hob?",
    "stage": "pre",
-   "src": "M",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check handle heat after use",
    "hit": 1.0,
@@ -476,18 +496,19 @@
     2877
    ],
    "cost": [
-    963,
-    1673,
-    2319
+    348,
+    557,
+    747
    ],
-   "payback": 1.1,
+   "payback": 0.4,
    "rank": 20,
    "beats_next": 50
   },
   {
    "t": "How much electricity does the machine use if I leave it on standby?",
    "stage": "pre",
-   "src": "X",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check standby power usage",
    "hit": 1.0,
@@ -500,11 +521,11 @@
     2938
    ],
    "cost": [
-    1852,
-    3229,
-    4663
+    350,
+    547,
+    752
    ],
-   "payback": 2.2,
+   "payback": 0.4,
    "rank": 21,
    "beats_next": 50
   },
@@ -512,6 +533,7 @@
    "t": "Can I get the care instructions in large print or as audio?",
    "stage": "post",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Request large print or audio instructions",
    "hit": 1.0,
@@ -536,6 +558,7 @@
    "t": "Which grinder works with this machine for both espresso and filter?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check grinder fits machine and brew",
    "hit": 1.0,
@@ -559,7 +582,8 @@
   {
    "t": "How often should I season the cast-iron pan, and with what oil?",
    "stage": "post",
-   "src": "M",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check seasoning frequency and oil",
    "hit": 1.0,
@@ -572,11 +596,11 @@
     2933
    ],
    "cost": [
-    979,
-    1646,
-    2332
+    353,
+    549,
+    751
    ],
-   "payback": 1.1,
+   "payback": 0.4,
    "rank": 24,
    "beats_next": 51
   },
@@ -584,6 +608,7 @@
    "t": "Is the sale price on the casserole actually lower than usual?",
    "stage": "pre",
    "src": "X",
+   "kind": "",
    "tier": "P",
    "missing": "",
    "hit": 1.0,
@@ -607,7 +632,8 @@
   {
    "t": "Are the reviews from people who used it for months, or just from unboxing it?",
    "stage": "pre",
-   "src": "X",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check how long reviewers used it",
    "hit": 1.0,
@@ -620,11 +646,11 @@
     2855
    ],
    "cost": [
-    1866,
-    3278,
-    4671
+    352,
+    554,
+    753
    ],
-   "payback": 2.2,
+   "payback": 0.4,
    "rank": 26,
    "beats_next": 49
   },
@@ -632,6 +658,7 @@
    "t": "I'm ordering for our café. Can I get a VAT invoice with the business name?",
    "stage": "during",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Request a VAT invoice",
    "hit": 1.0,
@@ -655,7 +682,8 @@
   {
    "t": "Do I need a water filter jug as well, or does the machine's own filter do the job?",
    "stage": "pre",
-   "src": "M",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check if built-in filter is enough",
    "hit": 1.0,
@@ -668,11 +696,11 @@
     2904
    ],
    "cost": [
-    962,
-    1631,
-    2327
+    348,
+    544,
+    749
    ],
-   "payback": 1.1,
+   "payback": 0.4,
    "rank": 28,
    "beats_next": 49
   },
@@ -680,6 +708,7 @@
    "t": "How do I set up the grinder? The instructions are only pictures.",
    "stage": "post",
    "src": "B",
+   "kind": "",
    "tier": "P",
    "missing": "",
    "hit": 1.0,
@@ -704,6 +733,7 @@
    "t": "Can I see what the engraving on the chopping board will look like before I pay?",
    "stage": "during",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Preview the engraving",
    "hit": 1.0,
@@ -727,7 +757,8 @@
   {
    "t": "Is a tri-ply stainless pan really better than aluminium for someone who cooks every night?",
    "stage": "pre",
-   "src": "X",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Compare pan materials for daily use",
    "hit": 1.0,
@@ -740,18 +771,19 @@
     2877
    ],
    "cost": [
-    1867,
-    3292,
-    4635
+    352,
+    556,
+    748
    ],
-   "payback": 2.3,
+   "payback": 0.4,
    "rank": 31,
    "beats_next": 50
   },
   {
    "t": "My espresso tastes sour. Is it the beans, the grind or the machine?",
    "stage": "post",
-   "src": "X",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Identify sour espresso cause",
    "hit": 1.0,
@@ -764,11 +796,11 @@
     2896
    ],
    "cost": [
-    1831,
-    3212,
-    4631
+    347,
+    545,
+    747
    ],
-   "payback": 2.2,
+   "payback": 0.4,
    "rank": 32,
    "beats_next": 50
   },
@@ -776,6 +808,7 @@
    "t": "Is it normal for the stainless pan to have rainbow marks?",
    "stage": "post",
    "src": "X",
+   "kind": "",
    "tier": "P",
    "missing": "",
    "hit": 1.0,
@@ -800,6 +833,7 @@
    "t": "The product photos have no descriptions, so my screen reader just says 'image'. What does the kettle look like?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Describe the product",
    "hit": 1.0,
@@ -823,7 +857,8 @@
   {
    "t": "I have arthritis. I need a kettle I can fill, lift and pour without much grip.",
    "stage": "pre",
-   "src": "X",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Test filling, lifting and pouring",
    "hit": 1.0,
@@ -836,11 +871,11 @@
     2898
    ],
    "cost": [
-    1843,
-    3173,
-    4622
+    349,
+    539,
+    746
    ],
-   "payback": 2.2,
+   "payback": 0.4,
    "rank": 35,
    "beats_next": 51
   },
@@ -848,6 +883,7 @@
    "t": "My son wants to learn proper latte art. Is there a beginner's guide?",
    "stage": "post",
    "src": "X",
+   "kind": "",
    "tier": "P",
    "missing": "",
    "hit": 1.0,
@@ -871,7 +907,8 @@
   {
    "t": "How loud is the grinder at six in the morning in a small flat?",
    "stage": "pre",
-   "src": "X",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check noise level",
    "hit": 1.0,
@@ -884,11 +921,11 @@
     2905
    ],
    "cost": [
-    1882,
-    3309,
-    4670
+    355,
+    558,
+    753
    ],
-   "payback": 2.3,
+   "payback": 0.4,
    "rank": 37,
    "beats_next": 49
   },
@@ -896,6 +933,7 @@
    "t": "Can I see the pan in a shop before I buy? The weight matters to me.",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Find a shop to view it",
    "hit": 1.0,
@@ -920,6 +958,7 @@
    "t": "What's the real difference between the two espresso machines apart from the steam wand?",
    "stage": "pre",
    "src": "B",
+   "kind": "",
    "tier": "P",
    "missing": "",
    "hit": 1.0,
@@ -944,6 +983,7 @@
    "t": "Can I use metal utensils on the stainless pans, or will they scratch?",
    "stage": "post",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check metal utensil safety",
    "hit": 1.0,
@@ -968,6 +1008,7 @@
    "t": "Can I pay for the espresso machine in instalments without a credit check?",
    "stage": "during",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check instalment and credit terms",
    "hit": 1.0,
@@ -992,6 +1033,7 @@
    "t": "My cast-iron pan has gone rusty after the dishwasher. Can I save it?",
    "stage": "post",
    "src": "X",
+   "kind": "",
    "tier": "P",
    "missing": "",
    "hit": 1.0,
@@ -1016,6 +1058,7 @@
    "t": "The manual PDF doesn't work with my screen reader.",
    "stage": "post",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Get an accessible manual",
    "hit": 1.0,
@@ -1039,7 +1082,8 @@
   {
    "t": "We live in a hard water area. Will the machine scale up quickly, and does it have a filter?",
    "stage": "pre",
-   "src": "M",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check hard water scaling and filter",
    "hit": 1.0,
@@ -1052,11 +1096,11 @@
     2904
    ],
    "cost": [
-    971,
-    1650,
-    2328
+    350,
+    550,
+    750
    ],
-   "payback": 1.1,
+   "payback": 0.4,
    "rank": 44,
    "beats_next": 51
   },
@@ -1064,6 +1108,7 @@
    "t": "The milk frother is leaving a film. How do I clean it properly?",
    "stage": "post",
    "src": "B",
+   "kind": "",
    "tier": "P",
    "missing": "",
    "hit": 1.0,
@@ -1087,7 +1132,8 @@
   {
    "t": "Can I use oat milk in the frother, or will it damage it?",
    "stage": "post",
-   "src": "M",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check oat milk compatibility",
    "hit": 1.0,
@@ -1100,18 +1146,19 @@
     2907
    ],
    "cost": [
-    975,
-    1653,
-    2340
+    351,
+    551,
+    753
    ],
-   "payback": 1.2,
+   "payback": 0.4,
    "rank": 46,
    "beats_next": 50
   },
   {
    "t": "The machine shows an error light I can't find in the manual.",
    "stage": "post",
-   "src": "M",
+   "src": "X",
+   "kind": "Edge",
    "tier": "P",
    "missing": "Check error light codes",
    "hit": 1.0,
@@ -1124,11 +1171,11 @@
     2874
    ],
    "cost": [
-    969,
-    1652,
-    2333
+    1848,
+    3255,
+    4657
    ],
-   "payback": 1.1,
+   "payback": 2.2,
    "rank": 47,
    "beats_next": 50
   },
@@ -1136,6 +1183,7 @@
    "t": "Is there a bundle that works out cheaper than the machine and grinder separately?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Compare bundle and separate",
    "hit": 1.0,
@@ -1159,7 +1207,8 @@
   {
    "t": "I'm moving into my first flat with an induction hob. Which pans do I actually need to start with, and which can wait?",
    "stage": "pre",
-   "src": "M",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Choose essential starter pans",
    "hit": 1.0,
@@ -1172,11 +1221,11 @@
     2933
    ],
    "cost": [
-    969,
-    1646,
-    2322
+    350,
+    549,
+    748
    ],
-   "payback": 1.1,
+   "payback": 0.4,
    "rank": 49,
    "beats_next": 51
   },
@@ -1184,6 +1233,7 @@
    "t": "I want to register the mixer so I hear about recalls, without signing up to marketing.",
    "stage": "post",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Register for recall alerts",
    "hit": 1.0,
@@ -1207,7 +1257,8 @@
   {
    "t": "I'm blind. Can I use this coffee machine without reading the display?",
    "stage": "pre",
-   "src": "X",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Test it without the display",
    "hit": 1.0,
@@ -1220,11 +1271,11 @@
     2910
    ],
    "cost": [
-    1848,
-    3305,
-    4659
+    350,
+    558,
+    751
    ],
-   "payback": 2.3,
+   "payback": 0.4,
    "rank": 51,
    "beats_next": 49
   },
@@ -1232,6 +1283,7 @@
    "t": "The enamel on the casserole has chipped. Is it still safe to cook in?",
    "stage": "post",
    "src": "X",
+   "kind": "",
    "tier": "P",
    "missing": "",
    "hit": 1.0,
@@ -1256,6 +1308,7 @@
    "t": "Is the Larkhob shop step-free, and is there somewhere to sit while I wait?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check step-free access and seating",
    "hit": 1.0,
@@ -1280,6 +1333,7 @@
    "t": "Will the casserole fit in a standard oven with the lid on? I need the height including the knob.",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check height with lid and knob",
    "hit": 1.0,
@@ -1304,6 +1358,7 @@
    "t": "Is this frying pan's coating PTFE-free? I've read worrying things about non-stick and I don't know what to believe.",
    "stage": "pre",
    "src": "X",
+   "kind": "",
    "tier": "P",
    "missing": "",
    "hit": 1.0,
@@ -1327,7 +1382,8 @@
   {
    "t": "How heavy is the cast-iron casserole when it's full? I have weak wrists.",
    "stage": "pre",
-   "src": "M",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check full weight and handling",
    "hit": 0.5,
@@ -1340,11 +1396,11 @@
     2280
    ],
    "cost": [
-    978,
-    1656,
-    2332
+    352,
+    552,
+    751
    ],
-   "payback": 1.4,
+   "payback": 0.5,
    "rank": 56,
    "beats_next": 72
   },
@@ -1352,6 +1408,7 @@
    "t": "Is my card saved securely or do I enter it every time?",
    "stage": "during",
    "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Save my card details",
    "hit": 1.0,
@@ -1376,6 +1433,7 @@
    "t": "My discount code says it's invalid but the email says it runs until Sunday.",
    "stage": "during",
    "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Check discount code terms",
    "hit": 1.0,
@@ -1400,6 +1458,7 @@
    "t": "The parcel says delivered but nothing arrived.",
    "stage": "post",
    "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Report a missing parcel",
    "hit": 1.0,
@@ -1423,7 +1482,8 @@
   {
    "t": "The non-stick coating is wearing off after three months. Am I using the wrong utensils?",
    "stage": "post",
-   "src": "X",
+   "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Check utensil compatibility",
    "hit": 1.0,
@@ -1436,11 +1496,11 @@
     1780
    ],
    "cost": [
-    1827,
-    3236,
-    4645
+    347,
+    548,
+    749
    ],
-   "payback": 3.7,
+   "payback": 0.6,
    "rank": 60,
    "beats_next": 51
   },
@@ -1448,6 +1508,7 @@
    "t": "Is there a subscription for descaler and filters so I never run out?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Set up a subscription",
    "hit": 1.0,
@@ -1472,6 +1533,7 @@
    "t": "The delivery driver only rings once and I can't get to the door quickly. Can they wait or leave it with a neighbour?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Add delivery instructions",
    "hit": 1.0,
@@ -1496,6 +1558,7 @@
    "t": "The checkout timed out while I was looking for my card. Do I have to start again?",
    "stage": "during",
    "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Resume timed-out checkout",
    "hit": 1.0,
@@ -1520,6 +1583,7 @@
    "t": "How do I dispose of an old toaster safely? Can it go in the bin?",
    "stage": "post",
    "src": "X",
+   "kind": "Edge",
    "tier": "M",
    "missing": "Check bin disposal rules",
    "hit": 1.0,
@@ -1544,6 +1608,7 @@
    "t": "The return label needs a printer and I don't have one.",
    "stage": "post",
    "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Return without a printer",
    "hit": 1.0,
@@ -1568,6 +1633,7 @@
    "t": "Which descaler is safe for this espresso machine? I don't want to void the warranty.",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Check descaler safety and warranty",
    "hit": 1.0,
@@ -1592,6 +1658,7 @@
    "t": "The error message says something is wrong but not which field.",
    "stage": "during",
    "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Identify the error field",
    "hit": 1.0,
@@ -1615,7 +1682,8 @@
   {
    "t": "My mum has early dementia. Is there a kettle or toaster that switches itself off?",
    "stage": "pre",
-   "src": "X",
+   "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Check auto shut-off feature",
    "hit": 1.0,
@@ -1628,11 +1696,11 @@
     1746
    ],
    "cost": [
-    1871,
-    3209,
-    4658
+    353,
+    544,
+    751
    ],
-   "payback": 3.6,
+   "payback": 0.6,
    "rank": 68,
    "beats_next": 50
   },
@@ -1640,6 +1708,7 @@
    "t": "Why is the delivery charge only shown at the last step?",
    "stage": "during",
    "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Ask about delivery charge timing",
    "hit": 1.0,
@@ -1664,6 +1733,7 @@
    "t": "Can I collect from a shop instead of having a heavy box left on the doorstep?",
    "stage": "during",
    "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Choose shop collection",
    "hit": 1.0,
@@ -1688,6 +1758,7 @@
    "t": "Can I change the pan size after I've placed the order?",
    "stage": "during",
    "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Change my pan size",
    "hit": 1.0,
@@ -1712,6 +1783,7 @@
    "t": "What are people buying as kitchen presents this Christmas?",
    "stage": "pre",
    "src": "X",
+   "kind": "",
    "tier": "M",
    "missing": "",
    "hit": 1.0,
@@ -1735,7 +1807,8 @@
   {
    "t": "Which cleaner gets burnt-on grease off the bottom of a stainless pan?",
    "stage": "post",
-   "src": "M",
+   "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Find the right cleaner",
    "hit": 1.0,
@@ -1748,11 +1821,11 @@
     1736
    ],
    "cost": [
-    983,
-    1643,
-    2316
+    354,
+    548,
+    746
    ],
-   "payback": 1.9,
+   "payback": 0.6,
    "rank": 73,
    "beats_next": 51
   },
@@ -1760,6 +1833,7 @@
    "t": "Is there a kettle that heats water to the right temperature for green tea?",
    "stage": "pre",
    "src": "B",
+   "kind": "",
    "tier": "M",
    "missing": "",
    "hit": 1.0,
@@ -1784,6 +1858,7 @@
    "t": "It's not what I expected from the photos. How do I send it back and how long does the refund take?",
    "stage": "post",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check refund timescale",
    "hit": 0.5,
@@ -1808,6 +1883,7 @@
    "t": "I lost the receipt. Is the guarantee still valid?",
    "stage": "post",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check guarantee without receipt",
    "hit": 0.5,
@@ -1831,7 +1907,8 @@
   {
    "t": "I need a wedding present from their list, under a hundred pounds, that will still be in their kitchen in ten years.",
    "stage": "pre",
-   "src": "M",
+   "src": "X",
+   "kind": "Edge",
    "tier": "P",
    "missing": "Check it lasts ten years",
    "hit": 0.5,
@@ -1844,11 +1921,11 @@
     1468
    ],
    "cost": [
-    970,
-    1651,
-    2331
+    1850,
+    3253,
+    4652
    ],
-   "payback": 2.3,
+   "payback": 4.5,
    "rank": 77,
    "beats_next": 53
   },
@@ -1856,6 +1933,7 @@
    "t": "The kettle lid hinge has snapped. Is that covered?",
    "stage": "post",
    "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Check warranty coverage",
    "hit": 0.5,
@@ -1880,6 +1958,7 @@
    "t": "Which pans can go from the hob straight into a 250 degree oven?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Find oven-safe pans",
    "hit": 0.5,
@@ -1903,7 +1982,8 @@
   {
    "t": "I want my first espresso machine. I drink two flat whites a day and I've never steamed milk.",
    "stage": "pre",
-   "src": "M",
+   "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Check beginner milk steaming",
    "hit": 0.5,
@@ -1916,11 +1996,11 @@
     1447
    ],
    "cost": [
-    981,
-    1662,
-    2337
+    353,
+    553,
+    752
    ],
-   "payback": 2.3,
+   "payback": 0.8,
    "rank": 80,
    "beats_next": 50
   },
@@ -1928,6 +2008,7 @@
    "t": "Can I return a gift if they already have one, without them seeing the price?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "P",
    "missing": "Return a gift privately",
    "hit": 0.5,
@@ -1952,6 +2033,7 @@
    "t": "I want one good pan that does eggs in the morning and a stir-fry at night.",
    "stage": "pre",
    "src": "M",
+   "kind": "",
    "tier": "P",
    "missing": "",
    "hit": 0.5,
@@ -1976,6 +2058,7 @@
    "t": "Will it arrive before Saturday if I order today?",
    "stage": "pre",
    "src": "B",
+   "kind": "",
    "tier": "M",
    "missing": "",
    "hit": 0.5,
@@ -2000,6 +2083,7 @@
    "t": "Anything in the sale under thirty pounds that makes a decent present?",
    "stage": "pre",
    "src": "B",
+   "kind": "Silence",
    "tier": "M",
    "missing": "Browse sale gifts under £30",
    "hit": 0.5,
@@ -2024,6 +2108,7 @@
    "t": "Which delivery option is cheapest and still arrives before the weekend?",
    "stage": "during",
    "src": "B",
+   "kind": "",
    "tier": "M",
    "missing": "",
    "hit": 0.5,

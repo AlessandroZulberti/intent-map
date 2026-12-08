@@ -1,0 +1,107 @@
+{
+ "source": "Blueprint Grammar, alessandrozulberti.com/framework-user-experience/blueprint-grammar/ (read 2 December 2026; Edge added 3 December 2026); v3 (8 December 2026): Edge narrowed; v4 (8 December 2026): Silence added by Alessandro. Lab test copy only.",
+ "rule": "A reading uses at most three conditions. Name the fewest that explain the problem. Do not apply the grammar to deliberate adversarial design such as cancellation friction, dark patterns or manufactured obstacles.",
+ "singles": [
+  {
+   "n": "Indirect access",
+   "d": "a service says access is available, but the person still needs another person, permission, or a hidden step to get through.",
+   "use": "entry depends on help, approval, or a condition the service doesn't show up front.",
+   "not": "poor wording, but the issue is hidden mediation, not explanation."
+  },
+  {
+   "n": "Threshold",
+   "d": "the hard part is getting over the line into the next step.",
+   "use": "the key question is entry: what must happen before a person can move forward.",
+   "not": "general onboarding trouble, but the pressure sits at the crossing itself."
+  },
+  {
+   "n": "Route",
+   "d": "the service only works if the person can keep track of the sequence.",
+   "use": "the problem lives in the path between steps, not one screen or form.",
+   "not": "one broken touchpoint, but the issue is the sequence as a whole."
+  },
+  {
+   "n": "Dependency",
+   "d": "the visible service depends on hidden work elsewhere.",
+   "use": "the person-facing experience relies on another team, queue, or system they can't see.",
+   "not": "delay or staff error, but the real issue is the hidden support work the service depends on."
+  },
+  {
+   "n": "Exchange",
+   "d": "the service depends on something important being handed over well.",
+   "use": "information, trust, responsibility, or case state has to pass between people or teams.",
+   "not": "bad content, but the failure is in the handover."
+  },
+  {
+   "n": "Interruption",
+   "d": "the process breaks and the service doesn't help the person recover.",
+   "use": "a pause or break leaves people unsure how to restart.",
+   "not": "a one-off disruption, but the issue is weak recovery."
+  },
+  {
+   "n": "Repeated effort",
+   "d": "the same small piece of work keeps coming back.",
+   "use": "re-entry, restating, or chasing becomes part of the service burden.",
+   "not": "a minor nuisance, but the repetition has become structural."
+  },
+  {
+   "n": "Return",
+   "d": "coming back is part of how the service really works.",
+   "use": "retrying or looping back is normal rather than exceptional.",
+   "not": "failure to get it right first time, but the service actually runs in cycles."
+  },
+  {
+   "n": "Directed effort",
+   "provisional": true,
+   "d": "progress is possible only if someone pushes far harder than the task should require."
+  },
+  {
+   "n": "Ambiguity",
+   "provisional": true,
+   "d": "a person can continue but still can't tell what the situation means."
+  },
+  {
+   "n": "Shelter",
+   "provisional": true,
+   "d": "the service needs to give pause or reassurance before movement can restart."
+  },
+  {
+   "n": "Edge",
+   "provisional": true,
+   "d": "the person has to leave the service to finish: go to a repairer, a supplier, an outside expert or another shop.",
+   "use": "the record shows the person must go outside the service to get the rest done.",
+   "not": "a gap in what the shop says: if the shop could publish the answer but has not, it is not an Edge. Nor is it Route, where a path exists but is hard to follow, or Indirect access, where someone must let them through."
+  },
+  {
+   "n": "Silence",
+   "provisional": true,
+   "d": "the service has the answer but does not say it where the person looks, so they must ask, guess or leave.",
+   "use": "there is evidence the service knows the answer (a related page, a policy, a product fact, or a step that partly answers) but it is not published where the person looks.",
+   "not": "Edge, where the service does not have the answer at all and the person must go elsewhere; or Ambiguity, where the answer is published but can be read two ways."
+  }
+ ],
+ "pairs": [
+  {
+   "n": "Indirect access + Threshold",
+   "d": "access looks open, but the real gate is hidden (permission, proof, or reassurance surfacing only at the crossing)."
+  },
+  {
+   "n": "Route + Interruption",
+   "d": "the path exists, but breaks in it are hard to recover from."
+  },
+  {
+   "n": "Dependency + Exchange",
+   "d": "the experience depends on hidden coordination and a handover that isn't holding. Both are needed: the hidden dependency and the failed transfer."
+  },
+  {
+   "n": "Shelter + Return",
+   "provisional": true,
+   "d": "safe pause and re-entry together, after a setback."
+  },
+  {
+   "n": "Route + Shelter",
+   "provisional": true,
+   "d": "a path that only works if it contains places to pause and regroup."
+  }
+ ]
+}

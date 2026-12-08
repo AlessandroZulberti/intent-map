@@ -10,7 +10,10 @@
    "nemotron-3.5-super-vl": [
     "Route"
    ]
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Are the replacement filters still sold for last year's kettle?": {
   "agreed": [],
@@ -28,7 +31,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Can I approve the engraving and the finish before the piece is made?": {
   "agreed": [
@@ -44,7 +50,10 @@
    "nemotron-3.5-super-vl": [
     "Indirect access"
    ]
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Can I book a private appointment to see the Atelier pieces before ordering?": {
   "agreed": [
@@ -60,7 +69,10 @@
     "Indirect access"
    ],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Can I change the pan size after I've placed the order?": {
   "agreed": [
@@ -76,7 +88,10 @@
     "Indirect access",
     "Threshold"
    ]
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Can I collect from a shop instead of having a heavy box left on the doorstep?": {
   "agreed": [],
@@ -85,7 +100,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Can I get the care instructions in large print or as audio?": {
   "agreed": [],
@@ -96,7 +114,10 @@
     "Indirect access"
    ],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Can I order a pan made to a size that fits my old range cooker?": {
   "agreed": [],
@@ -105,7 +126,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Can I pay for the espresso machine in instalments without a credit check?": {
   "agreed": [],
@@ -114,7 +138,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Can I return a gift if they already have one, without them seeing the price?": {
   "agreed": [],
@@ -123,7 +150,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Can I see the pan in a shop before I buy? The weight matters to me.": {
   "agreed": [],
@@ -134,7 +164,10 @@
     "Edge"
    ],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Can I see what the engraving on the chopping board will look like before I pay?": {
   "agreed": [],
@@ -145,7 +178,10 @@
    ],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Can I talk to someone who knows the products? I don't know what I need.": {
   "agreed": [
@@ -172,7 +208,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Can I use oat milk in the frother, or will it damage it?": {
   "agreed": [],
@@ -181,7 +220,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Do I need a special cleaner for copper, or will lemon and salt do?": {
   "agreed": [],
@@ -190,7 +232,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Do I need a water filter jug as well, or does the machine's own filter do the job?": {
   "agreed": [],
@@ -199,7 +244,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Do the handles get hot after twenty minutes on the hob?": {
   "agreed": [],
@@ -210,7 +258,10 @@
    ],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Does a limited-edition piece come with a certificate, and how do I register it in my name?": {
   "agreed": [],
@@ -219,7 +270,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Does the copper set work on induction, or do I need a separate disc?": {
   "agreed": [],
@@ -228,7 +282,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "How do I dispose of an old toaster safely? Can it go in the bin?": {
   "agreed": [
@@ -252,7 +309,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "How long is the wait for a made-to-order espresso machine, and can I see and touch the finish in a shop first?": {
   "agreed": [],
@@ -281,7 +341,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "How much electricity does the machine use if I leave it on standby?": {
   "agreed": [],
@@ -290,7 +353,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "How often should I season the cast-iron pan, and with what oil?": {
   "agreed": [],
@@ -301,7 +367,10 @@
     "Edge"
    ],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "I have arthritis. I need a kettle I can fill, lift and pour without much grip.": {
   "agreed": [],
@@ -312,7 +381,10 @@
    ],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "I lost the receipt. Is the guarantee still valid?": {
   "agreed": [
@@ -328,7 +400,10 @@
    "nemotron-3.5-super-vl": [
     "Threshold"
    ]
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "I love the green enamel colour. What else comes in it?": {
   "agreed": [],
@@ -339,7 +414,10 @@
     "Route"
    ],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "I need a toaster that is easy to see and use with low vision: big buttons, high contrast.": {
   "agreed": [
@@ -387,7 +465,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "I want the casserole sent to my sister and the rest to me.": {
   "agreed": [],
@@ -428,7 +509,10 @@
    "nemotron-3.5-super-vl": [
     "Indirect access"
    ]
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "I want to register the mixer so I hear about recalls, without signing up to marketing.": {
   "agreed": [],
@@ -437,7 +521,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "I want to send it straight to the couple with a gift note and no price inside.": {
   "agreed": [
@@ -452,7 +539,10 @@
     "Indirect access"
    ],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "I'm blind. Can I use this coffee machine without reading the display?": {
   "agreed": [],
@@ -463,7 +553,10 @@
     "Edge"
    ],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "I'm deaf. Can I contact customer service by chat or text instead of phone?": {
   "agreed": [],
@@ -483,7 +576,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "I'm ordering for our café. Can I get a VAT invoice with the business name?": {
   "agreed": [],
@@ -492,7 +588,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "I'm paying a deposit for a commission. What happens if I change my mind?": {
   "agreed": [],
@@ -501,7 +600,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "I'm selling my copper set second-hand. How do I prove it's genuine?": {
   "agreed": [],
@@ -510,7 +612,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Is a tri-ply stainless pan really better than aluminium for someone who cooks every night?": {
   "agreed": [],
@@ -519,7 +624,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Is it worth insuring the Atelier set, and do you give a valuation?": {
   "agreed": [
@@ -543,7 +651,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Is the 14-day return period from when I ordered or when it arrived?": {
   "agreed": [],
@@ -569,7 +680,10 @@
    "nemotron-3.5-super-vl": [
     "Indirect access"
    ]
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Is the hand-hammered copper range worth three times the price of the stainless one, or is it just for show?": {
   "agreed": [
@@ -604,7 +718,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Is there a cheaper pan that does the same job? I don't need the copper finish.": {
   "agreed": [],
@@ -622,7 +739,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "It's not what I expected from the photos. How do I send it back and how long does the refund take?": {
   "agreed": [],
@@ -631,7 +751,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "My discount code says it's invalid but the email says it runs until Sunday.": {
   "agreed": [
@@ -649,7 +772,10 @@
     "Indirect access",
     "Threshold"
    ]
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "My espresso tastes sour. Is it the beans, the grind or the machine?": {
   "agreed": [],
@@ -660,7 +786,10 @@
    ],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "My mum has early dementia. Is there a kettle or toaster that switches itself off?": {
   "agreed": [],
@@ -671,7 +800,10 @@
    ],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "My numbered pan arrived with a scratch. Will you make me another from the same edition?": {
   "agreed": [],
@@ -680,7 +812,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "The address form won't accept my flat number.": {
   "agreed": [],
@@ -700,7 +835,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "The checkout timed out while I was looking for my card. Do I have to start again?": {
   "agreed": [
@@ -717,7 +855,10 @@
    "nemotron-3.5-super-vl": [
     "Interruption"
    ]
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "The copper set is a numbered limited edition, but it ships in batches. Is a second batch more than the number you announced?": {
   "agreed": [],
@@ -726,7 +867,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "The delivery driver only rings once and I can't get to the door quickly. Can they wait or leave it with a neighbour?": {
   "agreed": [],
@@ -737,7 +881,10 @@
    "nemotron-3.5-super-vl": [
     "Indirect access"
    ]
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "The error message says something is wrong but not which field.": {
   "agreed": [],
@@ -750,7 +897,10 @@
    "nemotron-3.5-super-vl": [
     "Indirect access"
    ]
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "The kettle lid hinge has snapped. Is that covered?": {
   "agreed": [],
@@ -761,7 +911,10 @@
     "Indirect access"
    ],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "The machine shows an error light I can't find in the manual.": {
   "agreed": [
@@ -794,7 +947,10 @@
    "nemotron-3.5-super-vl": [
     "Indirect access"
    ]
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "The non-stick coating is wearing off after three months. Am I using the wrong utensils?": {
   "agreed": [],
@@ -805,7 +961,10 @@
     "Edge"
    ],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "The parcel says delivered but nothing arrived.": {
   "agreed": [
@@ -823,7 +982,10 @@
     "Threshold"
    ],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "The product photos have no descriptions, so my screen reader just says 'image'. What does the kettle look like?": {
   "agreed": [],
@@ -832,7 +994,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "The return label needs a printer and I don't have one.": {
   "agreed": [],
@@ -843,7 +1008,10 @@
     "Indirect access"
    ],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "We live in a hard water area. Will the machine scale up quickly, and does it have a filter?": {
   "agreed": [],
@@ -852,7 +1020,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Where is the cookware made and under what conditions?": {
   "agreed": [],
@@ -861,7 +1032,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Which cleaner gets burnt-on grease off the bottom of a stainless pan?": {
   "agreed": [],
@@ -872,7 +1046,10 @@
     "Edge"
    ],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Which descaler is safe for this espresso machine? I don't want to void the warranty.": {
   "agreed": [],
@@ -881,7 +1058,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Which food processor is easy to clean for someone who hates washing up?": {
   "agreed": [
@@ -905,7 +1085,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Which pans can go from the hob straight into a 250 degree oven?": {
   "agreed": [],
@@ -916,7 +1099,10 @@
    "nemotron-3.5-super-vl": [
     "Ambiguity"
    ]
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Who services a hand-built espresso machine, and will parts still exist in twenty years?": {
   "agreed": [],
@@ -927,7 +1113,10 @@
     "Indirect access"
    ],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Why is the delivery charge only shown at the last step?": {
   "agreed": [],
@@ -936,7 +1125,10 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  },
  "Will the casserole fit in a standard oven with the lid on? I need the height including the knob.": {
   "agreed": [],
@@ -945,6 +1137,9 @@
    "deepseek-v4.1-flash": [],
    "gpt-oss-120b": [],
    "nemotron-3.5-super-vl": []
-  }
+  },
+  "measured": [
+   "Silence"
+  ]
  }
 }

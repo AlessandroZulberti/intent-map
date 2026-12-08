@@ -29,6 +29,7 @@ def load(name):
 
 def main():
     E, M = load("economics.json"), load("map.json")
+    G = load("grammar_on_map.json") or {}
     A = (load("agent_on_map.json") or {}).get("needs", {})
     ns, sh = load("need_states.json") or {}, load("states_on_shop.json") or {"personas": []}
     tn = ns.get("task_needs", {}).get("map", {})
@@ -55,8 +56,10 @@ def main():
                 continue
             hit, conf, src = E["hit"]["judge"][n["verdict"]], E["confidence"]["judge"], "judge"
         lv = leaves.get(n["t"], [])
+        agreed = (G.get(n["t"]) or {}).get("agreed", []) + (G.get(n["t"]) or {}).get("measured", [])
+        cost_src = "B" if "Silence" in agreed else "X" if "Edge" in agreed else n["src"]
         wb = E["winback_if_shoppers_leave"] if "leave" in lv else E["winback"]
-        rows.append({"t": n["t"], "stage": n["stage"], "src": n["src"], "tier": n["tier"], "missing": n.get("missing", ""),
+        rows.append({"t": n["t"], "stage": n["stage"], "src": cost_src, "kind": "Silence" if cost_src == "B" and "Silence" in agreed else "Edge" if "Edge" in agreed else "", "tier": n["tier"], "missing": n.get("missing", ""),
                      "hit": hit, "conf": conf, "evidence": src, "shoppers_leave": "leave" in lv, "_wb": wb})
     sims = []
     draws = {"share_with_need": [], "winback": [], "order_value": [], "cost": []}
