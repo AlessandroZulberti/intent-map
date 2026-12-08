@@ -1,0 +1,191 @@
+{
+ "note": "Everything here is invented for Larkhob, the invented shop. Three layers: segments (who, sized), proto personas (one per segment, assumptions with no research behind them, after NN/g's guidance) and need states (why now, situational). A persona moves between states; each task is one persona in one state. Built on two plain axes (inward or outward looking; for myself or for others), not on any commercial framework. Competitors are invented too.",
+ "competitors": {
+  "Hobwell": "A value kitchen brand sold online and in supermarkets. Its enamelled casserole costs about £60, comes in six colours, carries a 5-year guarantee with published terms and has thousands of reviews.",
+  "Arden & Lowe": "A department store with a cookware hall, free gift wrapping, a wedding list service, staff you can ask in person and no-quibble returns for a year.",
+  "Fennick Copper": "A small heritage copper workshop. Each pan is signed, comes with a certificate and a care visit after a year, and is sold by appointment."
+ },
+ "states": [
+  {
+   "id": "specifier",
+   "name": "The specifier",
+   "axes": "Inward looking, for myself",
+   "colour": "#0047ab",
+   "essence": "In control. Buys once, buys right, and wants the numbers to prove it.",
+   "wants": "Exact dimensions and weights, materials, hob and oven limits, what the guarantee covers in writing, like-for-like comparison, the real price over time.",
+   "dealbreakers": "Vague claims, missing numbers, a guarantee without terms, having to ask instead of read.",
+   "competitor": "Hobwell",
+   "competitor_pull": "Hobwell's casserole costs a quarter of the price and publishes full specifications and a 5-year guarantee with terms."
+  },
+  {
+   "id": "keeper",
+   "name": "The keeper",
+   "axes": "Inward looking, for others",
+   "colour": "#8a5a2b",
+   "essence": "Looks after people. Buys to make someone else safe, comfortable or cared for, and wants to be reassured it will be all right.",
+   "wants": "Safety and ease of use for someone with less strength, reassurance it can go back if it is wrong, a gift that arrives looking cared for, a person to talk to.",
+   "dealbreakers": "Anything heavy, hot or fiddly for the person it is for; no human help; returns that land on the recipient.",
+   "competitor": "Arden & Lowe",
+   "competitor_pull": "Arden & Lowe wraps gifts for free, has staff to ask and takes returns for a year without fuss."
+  },
+  {
+   "id": "collector",
+   "name": "The collector",
+   "axes": "Outward looking, for myself",
+   "colour": "#b3138d",
+   "essence": "Buys the story as much as the object. Wants something few people own, made by someone with a name.",
+   "wants": "Who made it and how, scarcity and edition numbers, provenance and proof it is genuine, how it ages and is kept for decades, the chance to see it first.",
+   "dealbreakers": "Mass-produced feel, vague craft claims, no proof of edition, no after-care.",
+   "competitor": "Fennick Copper",
+   "competitor_pull": "Fennick signs each pan, issues a certificate, visits after a year and sells by appointment."
+  }
+ ],
+ "segments": [
+  {
+   "id": "setters",
+   "name": "First-kitchen setters",
+   "definition": "Customers buying their first proper cookware for a home they have just moved into, usually rented, usually small.",
+   "customers": 45,
+   "revenue": 25,
+   "value": "Many orders, low basket; a lifetime customer if the first pan lasts.",
+   "channel": "Mobile, search, comparison sites."
+  },
+  {
+   "id": "hosts",
+   "name": "Household hosts",
+   "definition": "The person who cooks for a household and buys most of its kitchen presents.",
+   "customers": 40,
+   "revenue": 45,
+   "value": "Repeat buyers across cookware, coffee and gifts; the core of revenue.",
+   "channel": "Desktop and mobile, email, the gift finder."
+  },
+  {
+   "id": "craft",
+   "name": "Craft buyers",
+   "definition": "Few, high-value purchases of Atelier and Brass Line pieces, bought for the maker and the story.",
+   "customers": 15,
+   "revenue": 30,
+   "value": "Highest basket; small number; strong word of mouth.",
+   "channel": "Social media, newsletters, appointments."
+  }
+ ],
+ "shares_note": "Segment shares of customers and revenue are invented. NN/g notes that only statistical personas, from a large survey, can say what share of users a persona represents.",
+ "personas": [
+  {
+   "id": "sam",
+   "name": "Sam",
+   "type": "Proto persona: assumptions, no research",
+   "segment": "setters",
+   "quote": "I'd rather pay once for the right pan than three times for the wrong one.",
+   "context": "Moved into a rented one-bedroom flat with an induction hob six months ago. Cooks most evenings after work. Short on cupboard space.",
+   "goals": "Build a small set of pans that work on induction and last; avoid buying twice.",
+   "motivations": "Feeling in control of money and of the kitchen; getting it right first time.",
+   "needs": "Clear specifications, honest comparisons with cheaper brands, guarantee terms in writing, the real price over time.",
+   "approach": "Researches on the phone in the evening, compares three shops, reads reviews for problems rather than praise, buys on payday.",
+   "frustrations": "Prices without the facts to justify them; having to email to find out basics.",
+   "usual_state": "specifier",
+   "crossover_state": "keeper",
+   "crossover_occasion": "Buying for a partner or a parent instead of for themself.",
+   "tasks": {
+    "specifier": [
+     "Decide between the Larkhob 24 cm casserole and a £60 Hobwell one for slow-cooking on induction.",
+     "Choose one frying pan for daily use on induction that will last ten years.",
+     "Check exactly what the lifetime guarantee covers before spending £210."
+    ],
+    "keeper": [
+     "Buy a first good pan for my dad, who has just retired and wants to learn to cook, and make sure it is easy for a beginner.",
+     "Send a birthday present to my partner's mother, gift-wrapped, without the price inside."
+    ]
+   },
+   "assumptions": [
+    "Setters compare against value brands before buying.",
+    "Guarantee terms change their decision more than reviews do.",
+    "They shop mostly on mobile in the evening."
+   ]
+  },
+  {
+   "id": "ruth",
+   "name": "Ruth",
+   "type": "Proto persona: assumptions, no research",
+   "segment": "hosts",
+   "quote": "If it's for Mum, it has to be right, and I need to know I can sort it if it isn't.",
+   "context": "Cooks for a family of four and keeps an eye on her mother, who lives alone and still cooks. Buys most of the family's presents.",
+   "goals": "Keep the people she cooks and buys for safe and happy; avoid hassle for them.",
+   "motivations": "Care, reassurance, being the one who gets it right for others.",
+   "needs": "Weight and handling for someone with less strength, safety advice, easy returns that do not involve the recipient, gift wrapping, a person to ask.",
+   "approach": "Starts from the gift finder or the help page, wants to ask before buying for someone else, reads returns before the product.",
+   "frustrations": "Heavy or fiddly products with no warning; returns that land on the person she bought for; no one to talk to.",
+   "usual_state": "keeper",
+   "crossover_state": "specifier",
+   "crossover_occasion": "Replacing a worn-out pan for her own kitchen.",
+   "tasks": {
+    "keeper": [
+     "Find a casserole my 80-year-old mother can lift safely, and make sure it can go back if it is too heavy for her.",
+     "Check that a pan is safe to keep using after the enamel chipped, because my mother cooks with it every day.",
+     "Find someone to talk to before I buy an espresso machine for my father, who has never used one."
+    ],
+    "specifier": [
+     "Replace my worn-out non-stick frying pan with one that is free of PTFE and PFAS and works on induction.",
+     "Compare the casserole and the frying pan to decide which earns its place in a busy family kitchen."
+    ]
+   },
+   "assumptions": [
+    "Hosts buy for others more often than for themselves.",
+    "Returns policy is read before the product page when buying for someone else.",
+    "They want a person, not an assistant, before buying for a relative."
+   ]
+  },
+  {
+   "id": "marcus",
+   "name": "Marcus",
+   "type": "Proto persona: assumptions, no research",
+   "segment": "craft",
+   "quote": "I want to know whose hands made it, and I want it to outlive me.",
+   "context": "Entertains at home most weekends and posts the table. Owns pieces from a few small makers and follows them online. Will wait months for the right piece.",
+   "goals": "Own a few exceptional pieces with a story he can tell and prove.",
+   "motivations": "Distinction, craft, legacy.",
+   "needs": "The maker and the method, edition numbers, proof it is genuine, after-care, the chance to see it before ordering.",
+   "approach": "Arrives from social media or a newsletter, goes straight to Atelier, reads about the maker before the price.",
+   "frustrations": "Craft claims without names, editions without certificates, nobody to talk to about a £340 pan.",
+   "usual_state": "collector",
+   "crossover_state": "keeper",
+   "crossover_occasion": "Giving a milestone or wedding present.",
+   "tasks": {
+    "collector": [
+     "Buy a numbered Atelier copper pan and be sure I can prove it is genuine if I ever sell it.",
+     "Find out who makes the Atelier pieces and how, before I commit to one.",
+     "Arrange to see an Atelier piece in person before I order."
+    ],
+    "keeper": [
+     "Commission an Atelier piece as a wedding gift that arrives gift-wrapped with a handwritten card.",
+     "Choose a present for a friend's new kitchen that will still be in use in twenty years."
+    ]
+   },
+   "assumptions": [
+    "Craft buyers read the maker's story before the price.",
+    "Proof of edition matters for resale.",
+    "An appointment or a person to talk to closes the sale."
+   ]
+  }
+ ],
+ "task_needs": {
+  "note": "Each task's closest need on the Intent map, chosen by the researcher. Links the synthetic shoppers into each need's thread.",
+  "map": {
+   "Decide between the Larkhob 24 cm casserole and a £60 Hobwell one for slow-cooking on induction.": "Is there a cheaper pan that does the same job? I don't need the copper finish.",
+   "Choose one frying pan for daily use on induction that will last ten years.": "How long will it last? I want to buy one good set rather than replace cheap pans every two years.",
+   "Check exactly what the lifetime guarantee covers before spending £210.": "The kettle lid hinge has snapped. Is that covered?",
+   "Buy a first good pan for my dad, who has just retired and wants to learn to cook, and make sure it is easy for a beginner.": "My dad has just retired and wants to learn to cook. Where do I even start?",
+   "Send a birthday present to my partner's mother, gift-wrapped, without the price inside.": "I want to send it straight to the couple with a gift note and no price inside.",
+   "Find a casserole my 80-year-old mother can lift safely, and make sure it can go back if it is too heavy for her.": "How heavy is the cast-iron casserole when it's full? I have weak wrists.",
+   "Check that a pan is safe to keep using after the enamel chipped, because my mother cooks with it every day.": "The enamel on the casserole has chipped. Is it still safe to cook in?",
+   "Find someone to talk to before I buy an espresso machine for my father, who has never used one.": "Can I talk to someone who knows the products? I don't know what I need.",
+   "Replace my worn-out non-stick frying pan with one that is free of PTFE and PFAS and works on induction.": "Is this frying pan's coating PTFE-free? I've read worrying things about non-stick and I don't know what to believe.",
+   "Compare the casserole and the frying pan to decide which earns its place in a busy family kitchen.": "Is a tri-ply stainless pan really better than aluminium for someone who cooks every night?",
+   "Buy a numbered Atelier copper pan and be sure I can prove it is genuine if I ever sell it.": "I'm selling my copper set second-hand. How do I prove it's genuine?",
+   "Find out who makes the Atelier pieces and how, before I commit to one.": "Where is the cookware made and under what conditions?",
+   "Arrange to see an Atelier piece in person before I order.": "Can I book a private appointment to see the Atelier pieces before ordering?",
+   "Commission an Atelier piece as a wedding gift that arrives gift-wrapped with a handwritten card.": "I want to commission a set as a wedding gift. Can it arrive gift-wrapped with a handwritten card?",
+   "Choose a present for a friend's new kitchen that will still be in use in twenty years.": "Something nice for a friend's new kitchen. No idea what yet."
+  }
+ }
+}

@@ -27,7 +27,20 @@ while rest:
         out = rest.pop(0)
     else:
         args.append(x)
-d = json.load(open(args[0], encoding="utf-8"))
+if not args:
+    sys.exit(__doc__)
+
+
+def read_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+d = read_json(args[0])
+bad = [n["t"] for n in d["needs"] if not isinstance(n.get("step"), int) or not 0 <= n["step"] < len(d["steps"])
+       or any(not 0 <= j < len(d["steps"]) for j in n.get("also") or [])]
+if bad:
+    sys.exit("Needs with a step that does not exist: %s" % "; ".join(bad[:5]))
 tw = args[1] if len(args) > 1 else None
 
 for n in d["needs"]:
@@ -52,18 +65,27 @@ for n in d["needs"]:
 # Blueprint Grammar readings of the open needs (pipeline/grammar_on_map.py), if present
 gp = os.path.join(root, "data", "grammar_on_map.json")
 if os.path.exists(gp):
-    for t_, g in json.load(open(gp, encoding="utf-8")).items():
+    for t_, g in read_json(gp).items():
         if t_ in texts:
             texts[t_]["gram"] = {"a": g["applies"], "c": g["agreed"], "j": g["judges"]}
 # Agent shopper outcomes on the live pages (pipeline/agent_shopper.py --score), if present
 ap = os.path.join(root, "data", "agent_on_map.json")
 if os.path.exists(ap):
-    for t_, g in json.load(open(ap, encoding="utf-8"))["needs"].items():
+    for t_, g in read_json(ap)["needs"].items():
         if t_ in texts and "text" in g:
             texts[t_]["agent"] = g["text"]["o"]
+# Synthetic shoppers on each need (pipeline/synthetic_shopper.py --score, linked by data/need_states.json)
+sp, nsp = os.path.join(root, "data", "states_on_shop.json"), os.path.join(root, "data", "need_states.json")
+if os.path.exists(sp) and os.path.exists(nsp):
+    tn = read_json(nsp).get("task_needs", {}).get("map", {})
+    for pe in read_json(sp)["personas"]:
+        for c in pe["cells"]:
+            for t in c["tasks"]:
+                if tn.get(t["task"]) in texts:
+                    texts[tn[t["task"]]].setdefault("synth", []).append({"p": pe["name"], "s": c["state"], "d": t["decision"]})
 d["frameworks"] = []
 for path in fws:
-    f = json.load(open(path, encoding="utf-8"))
+    f = read_json(path)
     key = f.get("key", "")
     if (not re.fullmatch(r"[a-z][a-z0-9_]{1,20}", key) or key in reserved
             or key in {x["key"] for x in d["frameworks"]}):
@@ -116,12 +138,22 @@ for path in fws:
 
 if dashboard:
     d["dashboard"] = True
-h = open(os.path.join(here, "template.html"), encoding="utf-8").read()
+# Blueprint Grammar definitions, in the framework's own words, for the "kind of failure" line
+gj = os.path.join(root, "pipeline", "grammar.json")
+if os.path.exists(gj):
+    d["gdef"] = {c["n"]: c["d"] for c in read_json(gj).get("singles", [])}
+with open(os.path.join(here, "template.html"), encoding="utf-8") as f:
+    h = f.read()
 h = h.replace("__NN__", str(len(d["needs"]))).replace("__NS__", str(len(d["steps"])))
 h = h.replace("__THR__", str(d.get("threshold", "")))
-h = h.replace("__TWIN__", json.dumps(json.load(open(tw, encoding="utf-8")), ensure_ascii=False)
+h = h.replace("__TWIN__", json.dumps(read_json(tw), ensure_ascii=False)
               .replace("</", "<\\/") if tw else "null")
 h = h.replace("__DATA__", json.dumps(d, ensure_ascii=False).replace("</", "<\\/"))
+sys.path.insert(0, os.path.join(root, "pipeline"))
+from facts import fill, check_scripts
+h = fill(h, "page/template.html")
+check_scripts(h, os.path.relpath(out, root))
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-open(out, "w", encoding="utf-8").write(h)
+with open(out, "w", encoding="utf-8") as f:
+    f.write(h)
 print("Wrote %s" % os.path.relpath(out, root))

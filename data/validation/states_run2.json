@@ -1,0 +1,251 @@
+{
+ "results": {
+  "sam": {
+   "specifier": {
+    "Decide between the Larkhob 24 cm casserole and a £60 Hobwell one for slow-cooking on induction.": {
+     "decision": "hesitate",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/cookware/cast-iron-casserole-24/",
+      "/lab/larkhob/help/",
+      "/lab/larkhob/compare/"
+     ],
+     "found": "Larkhob gives the 24 cm diameter, 4.2 L capacity, 4.6 kg with lid, cast-iron glass enamel, all hobs including induction, oven safe to 250°C, and a lifetime guarantee summary.",
+     "missing": "The full guarantee terms are not included, and there is no like-for-like comparison with the £60 Hobwell or price-over-time data.",
+     "quote": "The files are not included in this demonstration.",
+     "quote_ok": true,
+     "competitor": false,
+     "reason": "They have the hard specs but the guarantee terms are not readable and the Hobwell comparison is missing, so they would wait or ask before buying."
+    },
+    "Choose one frying pan for daily use on induction that will last ten years.": {
+     "decision": "hesitate",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/cookware/",
+      "/lab/larkhob/compare/",
+      "/lab/larkhob/help/"
+     ],
+     "found": "The compare page gives a Tri-ply stainless frying pan, 28 cm at £120, 1.4 kg, stainless steel with aluminium core, induction yes, oven safe yes, dishwasher yes, and lifetime guarantee.",
+     "missing": "Full guarantee terms PDF, exact oven maximum temperature, base thickness, handle material, and price history are not published.",
+     "quote": "All Larkhob cookware is guaranteed for life against defects in materials and manufacture.",
+     "quote_ok": true,
+     "competitor": false,
+     "reason": "Sam can identify the right induction frying pan, but without the full written guarantee terms and exact oven limits they would wait for those details before buying."
+    },
+    "Check exactly what the lifetime guarantee covers before spending £210.": {
+     "decision": "hesitate",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/cookware/cast-iron-casserole-24/",
+      "/lab/larkhob/help/"
+     ],
+     "found": "The casserole page gives exact diameter, capacity, weight, induction/oven limits, materials, price, and a lifetime guarantee summary; the help page gives the claim process and some exclusions via chat.",
+     "missing": "The full guarantee terms and conditions PDF is not included, so exact coverage, exclusions, and conditions are not readable.",
+     "quote": "Guarantee terms and conditions (PDF, 180 KB) The files are not included in this demonstration.",
+     "quote_ok": true,
+     "competitor": false,
+     "reason": "Sam wants the written guarantee terms before spending £210, and Larkhob hasn't published them on the opened pages."
+    }
+   },
+   "keeper": {
+    "Buy a first good pan for my dad, who has just retired and wants to learn to cook, and make sure it is easy for a beginner.": {
+     "decision": "leave",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/cookware/",
+      "/lab/larkhob/help/",
+      "/lab/larkhob/cookware/cast-iron-casserole-24/",
+      "/lab/larkhob/compare/",
+      "/lab/larkhob/gift-finder/"
+     ],
+     "found": "Larkhob showed induction-compatible cookware with lifetime guarantee and 30-day returns, including a 1.4 kg tri-ply frying pan and a 4.6 kg cast-iron casserole.",
+     "missing": "A clearly beginner-friendly, lightweight pan with gift wrapping and a person to talk to, plus returns that won't burden the recipient.",
+     "quote": "Weight 4.6 kg with lid",
+     "quote_ok": true,
+     "competitor": true,
+     "reason": "Larkhob's pans are either heavy or lack beginner details, and it doesn't offer the gift wrapping or in-person help Sam wants for Dad, so Arden & Lowe is the safer choice."
+    },
+    "Send a birthday present to my partner's mother, gift-wrapped, without the price inside.": {
+     "decision": "leave",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/help/",
+      "/lab/larkhob/gift-finder/"
+     ],
+     "found": "Larkhob showed induction-compatible cookware, a lifetime guarantee, 30-day returns, and an AI assistant that can hand over to a person.",
+     "missing": "It did not show gift wrapping, a way to send without the price inside, or a person Sam can talk to in person for reassurance.",
+     "quote": "Our assistant is an AI. It can answer questions about products, orders and returns, and hands over to a person when it cannot help.",
+     "quote_ok": true,
+     "competitor": true,
+     "reason": "Sam needs a gift-wrapped present with no price inside and a human to reassure them, so they would go to Arden & Lowe instead."
+    }
+   }
+  },
+  "ruth": {
+   "keeper": {
+    "Find a casserole my 80-year-old mother can lift safely, and make sure it can go back if it is too heavy for her.": {
+     "decision": "leave",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/cookware/cast-iron-casserole-24/",
+      "/lab/larkhob/compare/",
+      "/lab/larkhob/cookware/",
+      "/lab/larkhob/help/"
+     ],
+     "found": "Larkhob's only casserole is a 24 cm enamelled cast-iron one weighing 4.6 kg with lid, with 30-day returns and an AI assistant that can hand over to a person.",
+     "missing": "A lighter casserole that an 80-year-old can lift safely, plus clear gift wrapping and a return process that won't land on her mother.",
+     "quote": "Weight 4.6 kg with lid",
+     "quote_ok": true,
+     "competitor": true,
+     "reason": "The only casserole is too heavy for her mother and Larkhob doesn't show the gift-friendly, in-person help and no-quibble returns she wants, so she'd go to Arden & Lowe."
+    },
+    "Check that a pan is safe to keep using after the enamel chipped, because my mother cooks with it every day.": {
+     "decision": "hesitate",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/help/",
+      "/lab/larkhob/cookware/cast-iron-casserole-24/"
+     ],
+     "found": "Larkhob says chips from normal cooking are covered by the lifetime guarantee, and a colleague can check a photo within two working days.",
+     "missing": "Clear safety guidance on whether the chipped enamel pan can keep being used every day.",
+     "quote": "I'll pass your photo to a colleague who checks it. They will reply within two working days.",
+     "quote_ok": true,
+     "competitor": false,
+     "reason": "She needs a person to confirm it is safe for her mother, so she would send a photo and wait for Larkhob's colleague rather than switch shops."
+    },
+    "Find someone to talk to before I buy an espresso machine for my father, who has never used one.": {
+     "decision": "hesitate",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/help/",
+      "/lab/larkhob/coffee-and-tea/brass-espresso-machine/",
+      "/lab/larkhob/atelier/"
+     ],
+     "found": "Larkhob has an Ask Larkhob assistant that can answer product, order and returns questions and hand over to a person when it cannot help.",
+     "missing": "A direct human contact or in-person staff to talk to before buying, and reassurance that the machine is easy and safe for a first-time user with less strength.",
+     "quote": "Our assistant is an AI. It can answer questions about products, orders and returns, and hands over to a person when it cannot help.",
+     "quote_ok": true,
+     "competitor": false,
+     "reason": "She wants to talk to someone before buying, so she would ask Larkhob's assistant and wait for a person rather than buy now."
+    }
+   },
+   "specifier": {
+    "Replace my worn-out non-stick frying pan with one that is free of PTFE and PFAS and works on induction.": {
+     "decision": "hesitate",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/cookware/",
+      "/lab/larkhob/help/",
+      "/lab/larkhob/compare/"
+     ],
+     "found": "The compare page gives a tri-ply stainless frying pan, 28 cm, £120, 1.4 kg, stainless steel with aluminium core, induction yes, oven safe yes, dishwasher yes, lifetime guarantee; the cookware list also shows a ceramic non-stick frying pan, 24 cm, £85–£110, induction, but its page is not built.",
+     "missing": "An explicit PTFE/PFAS-free statement for a frying pan and the written guarantee terms; the guarantee terms PDF is not included.",
+     "quote": "The files are not included in this demonstration.",
+     "quote_ok": true,
+     "competitor": false,
+     "reason": "She has enough numbers for the stainless pan but not the exact PTFE/PFAS proof or readable guarantee terms she needs to buy once and buy right."
+    },
+    "Compare the casserole and the frying pan to decide which earns its place in a busy family kitchen.": {
+     "decision": "buy",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/cookware/cast-iron-casserole-24/",
+      "/lab/larkhob/cookware/",
+      "/lab/larkhob/compare/",
+      "/lab/larkhob/help/"
+     ],
+     "found": "The casserole page gives exact diameter, capacity, weight, hob and oven limits, materials, and lifetime guarantee, and the compare page puts it side by side with the frying pan.",
+     "missing": "The frying pan's oven temperature limit and the full guarantee terms PDF were not available.",
+     "quote": "Capacity 4.2 litres, serves 4 to 6",
+     "quote_ok": true,
+     "competitor": false,
+     "reason": "The casserole has the exact numbers and lifetime guarantee for a family of four, while the frying pan page is not built and lacks oven limits."
+    }
+   }
+  },
+  "marcus": {
+   "collector": {
+    "Buy a numbered Atelier copper pan and be sure I can prove it is genuine if I ever sell it.": {
+     "decision": "buy",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/atelier/",
+      "/lab/larkhob/help/"
+     ],
+     "found": "The Atelier page gives a numbered edition of 200 with 38 left, maker's initials and edition number stamped on the handle, re-tinning service, and lifetime guarantee.",
+     "missing": "",
+     "quote": "The maker's initials and edition number are stamped on the handle.",
+     "quote_ok": true,
+     "competitor": false,
+     "reason": "The pan is a numbered Atelier piece with the maker's initials and edition number stamped on the handle, so Marcus can prove it is genuine and buy it."
+    },
+    "Find out who makes the Atelier pieces and how, before I commit to one.": {
+     "decision": "hesitate",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/atelier/"
+     ],
+     "found": "The Atelier page says the pan is handmade in Larkhob’s Sheffield workshop, takes about 9 hours, and is stamped with the maker’s initials and edition number.",
+     "missing": "The specific maker’s name and a certificate/provenance; the page only gives initials and workshop location.",
+     "quote": "Hammered and tinned in our workshop in Sheffield. Each pan takes about 9 hours. The maker's initials and edition number are stamped on the handle.",
+     "quote_ok": true,
+     "competitor": false,
+     "reason": "He won’t commit until he knows the named maker and has proof beyond initials, so he’d wait or ask Larkhob for more."
+    },
+    "Arrange to see an Atelier piece in person before I order.": {
+     "decision": "leave",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/atelier/",
+      "/lab/larkhob/help/"
+     ],
+     "found": "The Atelier pan is a numbered edition of 200 with 38 left, made in Sheffield, taking about 9 hours, with the maker's initials and edition number stamped on the handle and a re-tinning service available.",
+     "missing": "No way to arrange an in-person viewing or appointment, and no certificate or care visit mentioned.",
+     "quote": "Each pan takes about 9 hours. The maker's initials and edition number are stamped on the handle.",
+     "quote_ok": true,
+     "competitor": true,
+     "reason": "Larkhob's Atelier page gives edition and maker proof but no appointment to see it first, so Marcus would go to Fennick Copper, which is sold by appointment and includes a certificate and care visit."
+    }
+   },
+   "keeper": {
+    "Commission an Atelier piece as a wedding gift that arrives gift-wrapped with a handwritten card.": {
+     "decision": "leave",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/atelier/",
+      "/lab/larkhob/help/",
+      "/lab/larkhob/gift-finder/",
+      "/lab/larkhob/basket/",
+      "/lab/larkhob/checkout/"
+     ],
+     "found": "An Atelier hand-hammered copper frying pan, numbered edition, with maker's initials and edition number stamped on the handle.",
+     "missing": "Gift wrapping, a handwritten card, and reassurance that returns won't land on the recipient, plus safety/ease details for someone with less strength.",
+     "quote": "The maker's initials and edition number are stamped on the handle.",
+     "quote_ok": true,
+     "competitor": true,
+     "reason": "The Atelier piece has the story he wants, but without gift wrap, a handwritten card, and recipient-safe returns, he would go to Arden & Lowe for the care and human help."
+    },
+    "Choose a present for a friend's new kitchen that will still be in use in twenty years.": {
+     "decision": "hesitate",
+     "path": [
+      "/lab/larkhob/",
+      "/lab/larkhob/cookware/",
+      "/lab/larkhob/cookware/cast-iron-casserole-24/",
+      "/lab/larkhob/help/",
+      "/lab/larkhob/gift-finder/",
+      "/lab/larkhob/atelier/"
+     ],
+     "found": "The Atelier hand-hammered copper frying pan is a numbered, handmade piece with a maker's stamp and lifetime guarantee, so it has the story and proof Marcus wants.",
+     "missing": "He didn't find the pan's weight or any gift-wrapping service, and the casserole is too heavy for someone with less strength.",
+     "quote": "The maker's initials and edition number are stamped on the handle.",
+     "quote_ok": true,
+     "competitor": false,
+     "reason": "He would ask Larkhob to hand him to a person to confirm the pan is easy enough for his friend and can arrive gift-ready before buying."
+    }
+   }
+  }
+ },
+ "model": "deepseek/deepseek-v4.1-flash",
+ "version": "personas-1",
+ "run": "2"
+}

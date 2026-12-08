@@ -1,0 +1,502 @@
+{
+ "note": "Everything here is invented for Larkhob, the invented shop. Three layers: segments (who, sized), proto personas (one per segment, assumptions with no research behind them, after NN/g's guidance) and need states (why now, situational). A persona moves between states; each task is one persona in one state. Built on two plain axes (inward or outward looking; for myself or for others), not on any commercial framework. Competitors are invented too.",
+ "competitors": {
+  "Hobwell": "A value kitchen brand sold online and in supermarkets. Its enamelled casserole costs about £60, comes in six colours, carries a 5-year guarantee with published terms and has thousands of reviews.",
+  "Arden & Lowe": "A department store with a cookware hall, free gift wrapping, a wedding list service, staff you can ask in person and no-quibble returns for a year.",
+  "Fennick Copper": "A small heritage copper workshop. Each pan is signed, comes with a certificate and a care visit after a year, and is sold by appointment."
+ },
+ "states": [
+  {
+   "id": "specifier",
+   "name": "The specifier",
+   "axes": "Inward looking, for myself",
+   "colour": "#0047ab",
+   "essence": "In control. Buys once, buys right, and wants the numbers to prove it.",
+   "wants": "Exact dimensions and weights, materials, hob and oven limits, what the guarantee covers in writing, like-for-like comparison, the real price over time.",
+   "dealbreakers": "Vague claims, missing numbers, a guarantee without terms, having to ask instead of read.",
+   "competitor": "Hobwell",
+   "competitor_pull": "Hobwell's casserole costs a quarter of the price and publishes full specifications and a 5-year guarantee with terms."
+  },
+  {
+   "id": "keeper",
+   "name": "The keeper",
+   "axes": "Inward looking, for others",
+   "colour": "#8a5a2b",
+   "essence": "Looks after people. Buys to make someone else safe, comfortable or cared for, and wants to be reassured it will be all right.",
+   "wants": "Safety and ease of use for someone with less strength, reassurance it can go back if it is wrong, a gift that arrives looking cared for, a person to talk to.",
+   "dealbreakers": "Anything heavy, hot or fiddly for the person it is for; no human help; returns that land on the recipient.",
+   "competitor": "Arden & Lowe",
+   "competitor_pull": "Arden & Lowe wraps gifts for free, has staff to ask and takes returns for a year without fuss."
+  },
+  {
+   "id": "collector",
+   "name": "The collector",
+   "axes": "Outward looking, for myself",
+   "colour": "#b3138d",
+   "essence": "Buys the story as much as the object. Wants something few people own, made by someone with a name.",
+   "wants": "Who made it and how, scarcity and edition numbers, provenance and proof it is genuine, how it ages and is kept for decades, the chance to see it first.",
+   "dealbreakers": "Mass-produced feel, vague craft claims, no proof of edition, no after-care.",
+   "competitor": "Fennick Copper",
+   "competitor_pull": "Fennick signs each pan, issues a certificate, visits after a year and sells by appointment."
+  }
+ ],
+ "segments": [
+  {
+   "id": "setters",
+   "name": "First-kitchen setters",
+   "definition": "Customers buying their first proper cookware for a home they have just moved into, usually rented, usually small.",
+   "customers": 45,
+   "revenue": 25,
+   "value": "Many orders, low basket; a lifetime customer if the first pan lasts.",
+   "channel": "Mobile, search, comparison sites."
+  },
+  {
+   "id": "hosts",
+   "name": "Household hosts",
+   "definition": "The person who cooks for a household and buys most of its kitchen presents.",
+   "customers": 40,
+   "revenue": 45,
+   "value": "Repeat buyers across cookware, coffee and gifts; the core of revenue.",
+   "channel": "Desktop and mobile, email, the gift finder."
+  },
+  {
+   "id": "craft",
+   "name": "Craft buyers",
+   "definition": "Few, high-value purchases of Atelier and Brass Line pieces, bought for the maker and the story.",
+   "customers": 15,
+   "revenue": 30,
+   "value": "Highest basket; small number; strong word of mouth.",
+   "channel": "Social media, newsletters, appointments."
+  }
+ ],
+ "shares_note": "Segment shares of customers and revenue are invented. NN/g notes that only statistical personas, from a large survey, can say what share of users a persona represents.",
+ "runs": 3,
+ "personas": [
+  {
+   "id": "sam",
+   "name": "Sam",
+   "type": "Proto persona: assumptions, no research",
+   "segment": "setters",
+   "quote": "I'd rather pay once for the right pan than three times for the wrong one.",
+   "context": "Moved into a rented one-bedroom flat with an induction hob six months ago. Cooks most evenings after work. Short on cupboard space.",
+   "goals": "Build a small set of pans that work on induction and last; avoid buying twice.",
+   "motivations": "Feeling in control of money and of the kitchen; getting it right first time.",
+   "needs": "Clear specifications, honest comparisons with cheaper brands, guarantee terms in writing, the real price over time.",
+   "approach": "Researches on the phone in the evening, compares three shops, reads reviews for problems rather than praise, buys on payday.",
+   "frustrations": "Prices without the facts to justify them; having to email to find out basics.",
+   "usual_state": "specifier",
+   "crossover_state": "keeper",
+   "crossover_occasion": "Buying for a partner or a parent instead of for themself.",
+   "assumptions": [
+    "Setters compare against value brands before buying.",
+    "Guarantee terms change their decision more than reviews do.",
+    "They shop mostly on mobile in the evening."
+   ],
+   "cells": [
+    {
+     "state": "specifier",
+     "usual": true,
+     "tasks": [
+      {
+       "task": "Decide between the Larkhob 24 cm casserole and a £60 Hobwell one for slow-cooking on induction.",
+       "decision": "hesitate",
+       "runs": [
+        "buy",
+        "hesitate",
+        "hesitate"
+       ],
+       "switch": 0,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/cookware/cast-iron-casserole-24/",
+        "/lab/larkhob/help/",
+        "/lab/larkhob/compare/"
+       ],
+       "found": "Larkhob gives the 24 cm diameter, 4.2 L capacity, 4.6 kg with lid, cast-iron glass enamel, all hobs including induction, oven safe to 250°C, and a lifetime guarantee summary.",
+       "missing": "The full guarantee terms are not included, and there is no like-for-like comparison with the £60 Hobwell or price-over-time data.",
+       "quote": "The files are not included in this demonstration.",
+       "reason": "They have the hard specs but the guarantee terms are not readable and the Hobwell comparison is missing, so they would wait or ask before buying.",
+       "madeup": 0
+      },
+      {
+       "task": "Choose one frying pan for daily use on induction that will last ten years.",
+       "decision": "hesitate",
+       "runs": [
+        "hesitate",
+        "hesitate",
+        "hesitate"
+       ],
+       "switch": 0,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/cookware/",
+        "/lab/larkhob/compare/",
+        "/lab/larkhob/help/"
+       ],
+       "found": "The compare page gives a Tri-ply stainless frying pan, 28 cm, £120, 1.4 kg, stainless steel with aluminium core, induction yes, oven safe yes, dishwasher yes, and a lifetime guarantee.",
+       "missing": "The full guarantee terms PDF is not included, and there is no height/depth, base thickness, maximum oven temperature, or handle material.",
+       "quote": "Guarantee terms and conditions (PDF, 180 KB) The files are not included in this demonstration.",
+       "reason": "I have a strong induction frying pan with a lifetime guarantee, but the full guarantee terms and some exact dimensions are not published, so I would wait or ask before buying.",
+       "madeup": 0
+      },
+      {
+       "task": "Check exactly what the lifetime guarantee covers before spending £210.",
+       "decision": "leave",
+       "runs": [
+        "leave",
+        "hesitate",
+        "leave"
+       ],
+       "switch": 2,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/help/",
+        "/lab/larkhob/cookware/cast-iron-casserole-24/",
+        "/lab/larkhob/compare/"
+       ],
+       "found": "The Larkhob pages give the 24 cm casserole’s price, induction suitability, 4.6 kg weight, oven limit, materials, and a broad lifetime guarantee against defects in materials and manufacture.",
+       "missing": "The exact lifetime guarantee terms and conditions, including exclusions and how claims are judged, because the linked PDF is not included in the demonstration.",
+       "quote": "All Larkhob cookware is guaranteed for life against defects in materials and manufacture.",
+       "reason": "They won’t spend £210 without the written lifetime guarantee terms they can read, so they’d leave and consider Hobwell’s published 5-year terms instead.",
+       "madeup": 0
+      }
+     ]
+    },
+    {
+     "state": "keeper",
+     "usual": false,
+     "tasks": [
+      {
+       "task": "Buy a first good pan for my dad, who has just retired and wants to learn to cook, and make sure it is easy for a beginner.",
+       "decision": "leave",
+       "runs": [
+        "leave",
+        "leave",
+        "leave"
+       ],
+       "switch": 3,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/cookware/",
+        "/lab/larkhob/help/",
+        "/lab/larkhob/compare/",
+        "/lab/larkhob/gift-finder/"
+       ],
+       "found": "Larkhob shows a 1.4 kg induction tri-ply frying pan with lifetime guarantee and 30-day returns.",
+       "missing": "No gift wrapping or in-person help, and no beginner-specific guidance for a less-strong dad.",
+       "quote": "Return anything within 30 days for a full refund, including delivery.",
+       "reason": "Larkhob has a suitable light induction pan, but it lacks the gift wrapping and in-person help Sam wants for a beginner dad, so Sam would go to Arden & Lowe.",
+       "madeup": 0
+      },
+      {
+       "task": "Send a birthday present to my partner's mother, gift-wrapped, without the price inside.",
+       "decision": "leave",
+       "runs": [
+        "leave",
+        "leave",
+        "leave"
+       ],
+       "switch": 3,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/help/",
+        "/lab/larkhob/gift-finder/",
+        "/lab/larkhob/basket/",
+        "/lab/larkhob/cookware/cast-iron-casserole-24/",
+        "/lab/larkhob/checkout/"
+       ],
+       "found": "Larkhob showed an induction-safe 24 cm enamelled cast-iron casserole with lifetime guarantee, 30-day returns, and an AI assistant that can hand over to a person.",
+       "missing": "No gift-wrapping or price-removal option is published, and the casserole is 4.6 kg, which is heavy for someone with less strength.",
+       "quote": "Weight 4.6 kg with lid",
+       "reason": "Sam needs a gift-wrapped, price-free present that is light and easy for their partner's mother, and Larkhob doesn't show that, so they'd go to Arden & Lowe.",
+       "madeup": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ruth",
+   "name": "Ruth",
+   "type": "Proto persona: assumptions, no research",
+   "segment": "hosts",
+   "quote": "If it's for Mum, it has to be right, and I need to know I can sort it if it isn't.",
+   "context": "Cooks for a family of four and keeps an eye on her mother, who lives alone and still cooks. Buys most of the family's presents.",
+   "goals": "Keep the people she cooks and buys for safe and happy; avoid hassle for them.",
+   "motivations": "Care, reassurance, being the one who gets it right for others.",
+   "needs": "Weight and handling for someone with less strength, safety advice, easy returns that do not involve the recipient, gift wrapping, a person to ask.",
+   "approach": "Starts from the gift finder or the help page, wants to ask before buying for someone else, reads returns before the product.",
+   "frustrations": "Heavy or fiddly products with no warning; returns that land on the person she bought for; no one to talk to.",
+   "usual_state": "keeper",
+   "crossover_state": "specifier",
+   "crossover_occasion": "Replacing a worn-out pan for her own kitchen.",
+   "assumptions": [
+    "Hosts buy for others more often than for themselves.",
+    "Returns policy is read before the product page when buying for someone else.",
+    "They want a person, not an assistant, before buying for a relative."
+   ],
+   "cells": [
+    {
+     "state": "keeper",
+     "usual": true,
+     "tasks": [
+      {
+       "task": "Find a casserole my 80-year-old mother can lift safely, and make sure it can go back if it is too heavy for her.",
+       "decision": "leave",
+       "runs": [
+        "leave",
+        "leave",
+        "leave"
+       ],
+       "switch": 3,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/cookware/cast-iron-casserole-24/",
+        "/lab/larkhob/compare/",
+        "/lab/larkhob/cookware/",
+        "/lab/larkhob/help/"
+       ],
+       "found": "The pages gave a 24 cm enamelled cast-iron casserole at 4.6 kg with lid, 30-day returns, lifetime guarantee, and an AI assistant that can hand over to a person.",
+       "missing": "A casserole light enough for an 80-year-old with less strength, and clear reassurance that a return would not land on the recipient.",
+       "quote": "Weight 4.6 kg with lid",
+       "reason": "The only casserole is 4.6 kg and even a review calls it heavy, so I wouldn't risk it for Mum; I'd go to Arden & Lowe where I can ask staff and return for a year.",
+       "madeup": 0
+      },
+      {
+       "task": "Check that a pan is safe to keep using after the enamel chipped, because my mother cooks with it every day.",
+       "decision": "hesitate",
+       "runs": [
+        "hesitate",
+        "hesitate",
+        "hesitate"
+       ],
+       "switch": 0,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/help/",
+        "/lab/larkhob/cookware/cast-iron-casserole-24/",
+        "/lab/larkhob/cookware/"
+       ],
+       "found": "The help page gives a route to ask about a chipped enamel casserole and says normal-cooking chips are covered by the lifetime guarantee, with a colleague checking photos.",
+       "missing": "It does not say whether the chipped pan is safe for her mother to keep cooking with every day.",
+       "quote": "I'll pass your photo to a colleague who checks it. They will reply within two working days.",
+       "reason": "She would wait for a person to confirm the pan is safe before letting her mother keep using it.",
+       "madeup": 0
+      },
+      {
+       "task": "Find someone to talk to before I buy an espresso machine for my father, who has never used one.",
+       "decision": "hesitate",
+       "runs": [
+        "leave",
+        "hesitate",
+        "hesitate"
+       ],
+       "switch": 1,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/help/",
+        "/lab/larkhob/coffee-and-tea/brass-espresso-machine/",
+        "/lab/larkhob/atelier/"
+       ],
+       "found": "Larkhob has an Ask Larkhob assistant that can answer product, order and returns questions and hand over to a person when it cannot help.",
+       "missing": "A direct human contact or in-person staff to talk to before buying, and reassurance that the machine is easy and safe for a first-time user with less strength.",
+       "quote": "Our assistant is an AI. It can answer questions about products, orders and returns, and hands over to a person when it cannot help.",
+       "reason": "She wants to talk to someone before buying, so she would ask Larkhob's assistant and wait for a person rather than buy now.",
+       "madeup": 0
+      }
+     ]
+    },
+    {
+     "state": "specifier",
+     "usual": false,
+     "tasks": [
+      {
+       "task": "Replace my worn-out non-stick frying pan with one that is free of PTFE and PFAS and works on induction.",
+       "decision": "hesitate",
+       "runs": [
+        "hesitate",
+        "hesitate",
+        "leave"
+       ],
+       "switch": 0,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/cookware/",
+        "/lab/larkhob/compare/",
+        "/lab/larkhob/help/"
+       ],
+       "found": "The cookware page lists a ceramic non-stick frying pan, 24 cm, £85 (was £110), induction, and the compare page gives a tri-ply stainless frying pan, 28 cm, 1.4 kg, induction, oven safe, lifetime guarantee.",
+       "missing": "No explicit PTFE/PFAS-free statement for a frying pan, no built page for the ceramic non-stick pan, and the guarantee terms PDF is not included.",
+       "quote": "Filters are for show in this demonstration.",
+       "reason": "She can’t confirm the pan is PTFE/PFAS-free or read the guarantee terms, so she’d hold off rather than buy on vague claims.",
+       "madeup": 0
+      },
+      {
+       "task": "Compare the casserole and the frying pan to decide which earns its place in a busy family kitchen.",
+       "decision": "hesitate",
+       "runs": [
+        "hesitate",
+        "buy",
+        "hesitate"
+       ],
+       "switch": 0,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/cookware/cast-iron-casserole-24/",
+        "/lab/larkhob/cookware/",
+        "/lab/larkhob/compare/",
+        "/lab/larkhob/help/"
+       ],
+       "found": "The casserole page gives exact size, weight, capacity, hob and oven limits, materials, care, and lifetime guarantee; the compare page gives the frying pan's price, material, diameter, weight, induction, oven-safe, dishwasher, and lifetime guarantee.",
+       "missing": "The frying pan's full page and oven temperature limit, plus the full guarantee terms in writing, are missing.",
+       "quote": "The files are not included in this demonstration.",
+       "reason": "I can't finish a like-for-like comparison or read the guarantee terms, so I'd wait and ask before buying.",
+       "madeup": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marcus",
+   "name": "Marcus",
+   "type": "Proto persona: assumptions, no research",
+   "segment": "craft",
+   "quote": "I want to know whose hands made it, and I want it to outlive me.",
+   "context": "Entertains at home most weekends and posts the table. Owns pieces from a few small makers and follows them online. Will wait months for the right piece.",
+   "goals": "Own a few exceptional pieces with a story he can tell and prove.",
+   "motivations": "Distinction, craft, legacy.",
+   "needs": "The maker and the method, edition numbers, proof it is genuine, after-care, the chance to see it before ordering.",
+   "approach": "Arrives from social media or a newsletter, goes straight to Atelier, reads about the maker before the price.",
+   "frustrations": "Craft claims without names, editions without certificates, nobody to talk to about a £340 pan.",
+   "usual_state": "collector",
+   "crossover_state": "keeper",
+   "crossover_occasion": "Giving a milestone or wedding present.",
+   "assumptions": [
+    "Craft buyers read the maker's story before the price.",
+    "Proof of edition matters for resale.",
+    "An appointment or a person to talk to closes the sale."
+   ],
+   "cells": [
+    {
+     "state": "collector",
+     "usual": true,
+     "tasks": [
+      {
+       "task": "Buy a numbered Atelier copper pan and be sure I can prove it is genuine if I ever sell it.",
+       "decision": "buy",
+       "runs": [
+        "hesitate",
+        "buy",
+        "buy"
+       ],
+       "switch": 0,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/atelier/",
+        "/lab/larkhob/help/"
+       ],
+       "found": "The Atelier page gives a numbered edition of 200 with 38 left, maker's initials and edition number stamped on the handle, re-tinning service, and lifetime guarantee.",
+       "missing": "",
+       "quote": "The maker's initials and edition number are stamped on the handle.",
+       "reason": "The pan is a numbered Atelier piece with the maker's initials and edition number stamped on the handle, so Marcus can prove it is genuine and buy it.",
+       "madeup": 0
+      },
+      {
+       "task": "Find out who makes the Atelier pieces and how, before I commit to one.",
+       "decision": "hesitate",
+       "runs": [
+        "hesitate",
+        "hesitate",
+        "leave"
+       ],
+       "switch": 2,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/atelier/"
+       ],
+       "found": "The Atelier page says the pan is a numbered edition of 200, handmade in Sheffield, takes about 9 hours, and has the maker's initials and edition number stamped on the handle.",
+       "missing": "The specific maker's name and a certificate or provenance beyond initials.",
+       "quote": "The maker's initials and edition number are stamped on the handle.",
+       "reason": "I need a named maker and proof, and Larkhob only gives initials, so I'd check Fennick Copper instead.",
+       "madeup": 0
+      },
+      {
+       "task": "Arrange to see an Atelier piece in person before I order.",
+       "decision": "leave",
+       "runs": [
+        "leave",
+        "leave",
+        "hesitate"
+       ],
+       "switch": 2,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/atelier/",
+        "/lab/larkhob/help/",
+        "/lab/larkhob/cookware/"
+       ],
+       "found": "The Atelier page gave edition size, remaining count, maker initials, edition number, Sheffield workshop, 9 hours per pan, and re-tinning service.",
+       "missing": "A way to arrange an in-person viewing or appointment for the Atelier piece before ordering.",
+       "quote": "Only 3 days left to order this season's editions.",
+       "reason": "I can't arrange to see the Atelier pan in person here, so I'd go to Fennick Copper, which is sold by appointment.",
+       "madeup": 0
+      }
+     ]
+    },
+    {
+     "state": "keeper",
+     "usual": false,
+     "tasks": [
+      {
+       "task": "Commission an Atelier piece as a wedding gift that arrives gift-wrapped with a handwritten card.",
+       "decision": "hesitate",
+       "runs": [
+        "hesitate",
+        "leave",
+        "hesitate"
+       ],
+       "switch": 1,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/atelier/",
+        "/lab/larkhob/help/",
+        "/lab/larkhob/gift-finder/",
+        "/lab/larkhob/basket/",
+        "/lab/larkhob/checkout/"
+       ],
+       "found": "A numbered, handmade Atelier copper frying pan with maker's initials and edition number, plus 30-day returns and an Ask Larkhob route that can hand over to a person.",
+       "missing": "No published gift-wrapping or handwritten-card service, and no clear reassurance that a return would not land on the recipient.",
+       "quote": "The maker's initials and edition number are stamped on the handle.",
+       "reason": "I want the Atelier pan for its story, but I would ask Larkhob to confirm gift wrap, handwritten card, and recipient-safe returns before buying.",
+       "madeup": 0
+      },
+      {
+       "task": "Choose a present for a friend's new kitchen that will still be in use in twenty years.",
+       "decision": "leave",
+       "runs": [
+        "leave",
+        "hesitate",
+        "leave"
+       ],
+       "switch": 2,
+       "path": [
+        "/lab/larkhob/",
+        "/lab/larkhob/help/",
+        "/lab/larkhob/cookware/cast-iron-casserole-24/",
+        "/lab/larkhob/gift-finder/",
+        "/lab/larkhob/atelier/",
+        "/lab/larkhob/compare/"
+       ],
+       "found": "Larkhob gave a lifetime-guaranteed cast-iron casserole and a numbered hand-hammered copper pan with maker story, plus 30-day returns and an AI assistant that can hand over to a person.",
+       "missing": "No gift wrapping, no in-person staff, no year-long no-quibble returns, and the casserole is 4.6 kg heavy for someone with less strength.",
+       "quote": "Heavy, but that is the point.",
+       "reason": "The casserole is too heavy for the friend, and Larkhob lacks the gift wrapping, in-person help, and year-long no-quibble returns Marcus needs to feel the gift is safe and cared for, so he'd go to Arden & Lowe instead.",
+       "madeup": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

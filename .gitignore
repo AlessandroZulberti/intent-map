@@ -11,3 +11,4 @@ pipeline/reviews/
 data/validation/grammar_reviews/*_run*.json
 data/validation/grammar_reviews_v2/*_run*.json
 pipeline/agent_cache.json
+pipeline/synthetic_cache.json

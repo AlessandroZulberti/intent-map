@@ -88,7 +88,7 @@ def chat(prompt, schema):
     key = os.environ.get("OPENROUTER_API_KEY") or sys.exit("Set OPENROUTER_API_KEY first.")
     body = {"model": MODEL, "temperature": 0, "messages": [{"role": "user", "content": prompt}],
             "response_format": {"type": "json_schema", "json_schema": {"name": "step", "strict": True, "schema": schema}},
-            "provider": {"require_parameters": True, "sort": "throughput"}}
+            "provider": {"require_parameters": True, "sort": "throughput"}, "usage": {"include": True}}
     for wait in (0, 20, 60):
         time.sleep(wait)
         req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=json.dumps(body).encode(),
@@ -100,7 +100,12 @@ def chat(prompt, schema):
         signal.alarm(180)
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
-                return json.load(r)["choices"][0]["message"]["content"]
+                j = json.load(r)
+                u = j.get("usage") or {}
+                SPEND["usd"] += float(u.get("cost") or 0)
+                SPEND["calls"] += 1
+                SPEND["tokens"] += int(u.get("total_tokens") or 0)
+                return j["choices"][0]["message"]["content"]
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
             if e.code == 429:
@@ -113,6 +118,14 @@ def chat(prompt, schema):
         finally:
             signal.alarm(0)
     raise RuntimeError("OpenRouter not answering.")
+
+
+SPEND = {"usd": 0.0, "calls": 0, "tokens": 0}   # what this command cost, as OpenRouter reports it
+
+
+def spend_line():
+    return "Cost of this command: $%.3f (%d calls, %d tokens, as reported by OpenRouter)" % (
+        SPEND["usd"], SPEND["calls"], SPEND["tokens"])
 
 
 SCHEMA = {
@@ -327,6 +340,7 @@ def main():
               open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     c = Counter(r["outcome"] for r in res)
     print("Wrote %s\nOutcomes: %s" % (out, ", ".join("%s %d" % kv for kv in c.most_common())))
+    print(spend_line())
 
 
 if __name__ == "__main__":

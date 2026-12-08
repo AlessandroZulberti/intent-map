@@ -169,6 +169,23 @@ LARKHOB = [
  ("post","C","Is it worth insuring the Atelier set, and do you give a valuation?","W E L S M"),
  ("post","T","Who services a hand-built espresso machine, and will parts still exist in twenty years?","W C L K B"),
 ]
+# New needs raised on the Signal desk (exported from the map as data/new_needs.json). Each needs a category and
+# lens codes before it joins the map, like every need above: add "cat" and "lens" to its entry in that file.
+import json as _json, os as _os
+_NEW = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "data", "new_needs.json")
+FROM_SIGNAL = {}
+if _os.path.exists(_NEW):
+    with open(_NEW, encoding="utf-8") as _f:
+        _new = _json.load(_f)
+    _uncoded = [n["t"] for n in _new if not (n.get("cat") and n.get("lens"))]
+    if _uncoded:
+        raise SystemExit("data/new_needs.json: code these needs first (add \"cat\" and \"lens\", as in LARKHOB):\n  " + "\n  ".join(_uncoded))
+    _have = {t for _, _, t, _ in LARKHOB}
+    for _n in _new:
+        if _n["t"] not in _have:
+            LARKHOB.append((_n["stage"], _n["cat"], _n["t"], _n["lens"]))
+            FROM_SIGNAL[_n["t"]] = _n.get("from", "")
+
 NEEDS = [(st, t) for st, _, t, _ in LARKHOB]
 NEED_LENS = [c for _, _, _, c in LARKHOB]
 CATS = [c for _, c, _, _ in LARKHOB]

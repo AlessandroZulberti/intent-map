@@ -31,7 +31,7 @@ import numpy as np
 from sklearn.cluster import AgglomerativeClustering
 from sklearn.manifold import TSNE
 
-from larkhob_data import CALIB, STEPS, NEEDS, NEED_LENS, STEP_TYPE, CATS, ACC, STEP_QUESTIONS, OVERRIDES
+from larkhob_data import CALIB, STEPS, NEEDS, NEED_LENS, STEP_TYPE, CATS, ACC, STEP_QUESTIONS, OVERRIDES, FROM_SIGNAL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OLLAMA = "http://localhost:11434"
@@ -414,7 +414,7 @@ def main():
                "needs_to_know": v.get("needs_to_know", ""), "step_gives": v.get("step_gives", ""),
                "evidence": v.get("evidence", ""), "flag": v.get("flag", ""),
                "also": frag.get(i, {}).get("also", []), "fragmented": frag.get(i, {}).get("fragmented", False),
-               "by": "model",
+               "by": "model", **({"signal": FROM_SIGNAL[text]} if text in FROM_SIGNAL else {}),
                "shop": shop, "ai": ai, "tier": tier, "dg": dg, "src": src, "cat": CATS[i], "acc": ACC[i]}
         if i in OVERRIDES:
             verdict, title, note = OVERRIDES[i][:3]

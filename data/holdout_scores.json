@@ -1,0 +1,84 @@
+{
+ "marks": {
+  "gap recall": 0.8,
+  "false gaps": 0.2,
+  "kappa": 0.5
+ },
+ "coders": {
+  "AZ": {
+   "needs": 40,
+   "judges": {
+    "deepseek41flash": {
+     "runs": 3,
+     "agreement": 0.525,
+     "kappa": 0.18803418803418812,
+     "gap_recall": 0.875,
+     "false_gaps": 0.46875,
+     "pass": false
+    },
+    "deepseek41flash-sl10": {
+     "runs": 3,
+     "agreement": 0.6,
+     "kappa": 0.2233009708737864,
+     "gap_recall": 0.75,
+     "false_gaps": 0.375,
+     "pass": false
+    },
+    "gptoss120b": {
+     "runs": 3,
+     "agreement": 0.6,
+     "kappa": 0.1666666666666666,
+     "gap_recall": 0.75,
+     "false_gaps": 0.3125,
+     "pass": false
+    },
+    "nemotron": {
+     "runs": 2,
+     "agreement": 0.425,
+     "kappa": 0.0456431535269709,
+     "gap_recall": 0.75,
+     "false_gaps": 0.53125,
+     "pass": false
+    }
+   }
+  },
+  "AZ r2": {
+   "needs": 40,
+   "judges": {
+    "deepseek41flash": {
+     "runs": 3,
+     "agreement": 0.65,
+     "kappa": 0.4274028629856851,
+     "gap_recall": 0.9285714285714286,
+     "false_gaps": 0.34615384615384615,
+     "pass": false
+    },
+    "deepseek41flash-sl10": {
+     "runs": 3,
+     "agreement": 0.675,
+     "kappa": 0.41834451901566,
+     "gap_recall": 0.7857142857142857,
+     "false_gaps": 0.2692307692307692,
+     "pass": false
+    },
+    "gptoss120b": {
+     "runs": 3,
+     "agreement": 0.65,
+     "kappa": 0.33962264150943405,
+     "gap_recall": 0.7142857142857143,
+     "false_gaps": 0.23076923076923078,
+     "pass": false
+    },
+    "nemotron": {
+     "runs": 2,
+     "agreement": 0.55,
+     "kappa": 0.2615384615384616,
+     "gap_recall": 0.8571428571428571,
+     "false_gaps": 0.4230769230769231,
+     "pass": false
+    }
+   }
+  }
+ },
+ "latest": "AZ r2"
+}
