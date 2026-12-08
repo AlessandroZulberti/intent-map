@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DIR = os.path.join(ROOT, "data", "validation", "grammar_reviews")
 GV = sys.argv[sys.argv.index("--gv") + 1] if "--gv" in sys.argv[:-1] else "1"   # --gv 2: score against the runs with the revised sheet
-RUNDIR = DIR + "_v2" if GV == "2" and os.path.isdir(DIR + "_v2") else DIR
+RUNDIR = DIR + "_v" + GV if GV != "1" and os.path.isdir(DIR + "_v" + GV) else DIR
 G = json.load(open(os.path.join(HERE, "grammar.json"), encoding="utf-8"))
 SINGLES = [c["n"] for c in G["singles"]]
 SAMPLE = json.load(open(os.path.join(DIR, "human_sample_ids.json")))["ids"]

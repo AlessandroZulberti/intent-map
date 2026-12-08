@@ -9,6 +9,8 @@ Usage:
   python3 pipeline/grammar_test.py --model openai/gpt-oss-120b --run 1
   python3 pipeline/grammar_test.py --model openai/gpt-oss-120b --run 2
   python3 pipeline/grammar_test.py --dry-run --model test --run 1          # no API calls, random answers
+  python3 pipeline/grammar_test.py --model openai/gpt-oss-120b --run 1 --limit 10   # costed sample
+  (version 3 by default: Edge narrowed, agent evidence added; --gv 2 for the previous sheet)
   python3 pipeline/grammar_test.py --set reviews --model openai/gpt-oss-120b --run 1   # real reviews (run fetch_reviews.py first)
 Then: python3 pipeline/grammar_compare.py
 
@@ -31,7 +33,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SET = sys.argv[sys.argv.index("--set") + 1] if "--set" in sys.argv[:-1] else "larkhob"   # larkhob | reviews
-GV = "2"   # grammar version: 1 = as published 2 December 2026; 2 = with Edge (3 December). Results go to separate folders.
+GV = sys.argv[sys.argv.index("--gv") + 1] if "--gv" in sys.argv[:-1] else "3"   # 1 = as published 2 Dec; 2 = with Edge (3 Dec); 3 = Edge narrowed, agent evidence added (8 Dec). Separate folders.
 VERSION = ("grammar-%s" if SET == "larkhob" else "grammar-%s-reviews") % GV
 OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
 CACHE = os.path.join(HERE, "grammar_cache.json")
@@ -50,7 +52,15 @@ RUN = arg("--run", "1")
 DRY = "--dry-run" in sys.argv
 WORKERS = int(arg("--workers", "4"))
 
-G = json.load(open(os.path.join(HERE, "grammar.json"), encoding="utf-8"))
+G = json.load(open(os.path.join(HERE, "grammar_v3.json" if GV == "3" else "grammar.json"), encoding="utf-8"))
+AGENT = {}
+if GV == "3" and os.path.exists(os.path.join(ROOT, "data", "agent_on_map.json")):
+    AGENT = {t: v["text"] for t, v in json.load(open(os.path.join(ROOT, "data", "agent_on_map.json"), encoding="utf-8"))["needs"].items() if "text" in v}
+AGN = {"answered": "found the full answer on the shop's pages", "partly": "found part of the answer on the shop's pages",
+       "not_published": "did not find the answer anywhere on the shop's pages", "not_sold": "found the shop does not sell this product",
+       "unsupported": "claimed an answer the pages do not support"}
+LIMIT = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv[:-1] else 0
+SPEND = {"usd": 0.0, "calls": 0}
 SINGLES = [c["n"] for c in G["singles"]]
 PAIRS = [p["n"] for p in G["pairs"]]
 SCHEMA = {
@@ -109,6 +119,10 @@ def prompt(n, steps):
         "Reviewer's reason: %s" % n.get("reason", ""),
         "Step the journey is missing: %s" % (n.get("missing") or "not named"),
     ]
+    a = AGENT.get(n["t"])
+    if a:
+        evidence.append("An AI shopping assistant that read the live shop %s%s" % (
+            AGN.get(a["o"], a["o"]), (": \"%s\"" % a["answer"]) if a.get("answer") else "."))
     return (
         "You read gaps in a shop's service with Blueprint Grammar, a diagnostic language that names what kind of "
         "problem a service has. The shop is Larkhob, a fictional kitchen brand selling online.\n\n"
@@ -127,11 +141,14 @@ def call(text):
     key = os.environ.get("OPENROUTER_API_KEY") or sys.exit("Set OPENROUTER_API_KEY first.")
     body = {"model": MODEL, "temperature": 0, "messages": [{"role": "user", "content": text}],
             "response_format": {"type": "json_schema", "json_schema": {"name": "reading", "strict": True, "schema": SCHEMA}},
-            "provider": {"require_parameters": True, "sort": "throughput"}}
+            "provider": {"require_parameters": True, "sort": "throughput"}, "usage": {"include": True}}
     req = urllib.request.Request(OPENROUTER, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json", "Authorization": "Bearer " + key})
     with urllib.request.urlopen(req, timeout=120) as r:
-        msg = json.load(r)["choices"][0]["message"]
+        j = json.load(r)
+        msg = j["choices"][0]["message"]
+        SPEND["usd"] += float((j.get("usage") or {}).get("cost") or 0)
+        SPEND["calls"] += 1
     if not msg.get("content"):
         raise RuntimeError("empty answer")
     return msg["content"]
@@ -197,6 +214,8 @@ def main():
     cache = {} if DRY or not os.path.exists(CACHE) else json.load(open(CACHE, encoding="utf-8"))
     lock = threading.Lock()
     key = lambda n: "%s|%s|run%s||%s" % (VERSION, MODEL, RUN, n["t"])
+    if LIMIT:
+        needs = needs[:LIMIT]
     todo = [n for n in needs if DRY or key(n) not in cache or cache[key(n)].get("error")]
     print(("Reading %d " + ("reviews" if SET == "reviews" else "open needs") + " with %s, run %s (%d already cached)...") % (len(needs), MODEL, RUN, len(needs) - len(todo)))
     results, done = {}, [0]
@@ -242,6 +261,7 @@ def main():
               ensure_ascii=False, indent=1)
     print("Wrote %s (%d needs, %d failed%s)" % (os.path.relpath(path, ROOT), len(rows), failed,
                                                  "; run the same command again to retry them" if failed else ""))
+    print("Cost of this command: $%.3f (%d calls, as reported by OpenRouter)" % (SPEND["usd"], SPEND["calls"]))
 
 
 if __name__ == "__main__":

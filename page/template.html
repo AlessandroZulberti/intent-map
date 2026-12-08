@@ -367,6 +367,7 @@ button.bpstep.dim{opacity:.35}
 ol.thread{list-style:none;margin:12px 0 0;padding:0}ol.thread li{position:relative;padding:0 0 12px 22px}ol.thread li:before{content:"";position:absolute;left:5px;top:14px;bottom:0;border-left:1.5px solid #111}ol.thread li:last-child:before{display:none}ol.thread li.miss:before{border-left-style:dashed;border-color:#888}
 .tdot{position:absolute;left:0;top:3px;width:12px;height:12px;border-radius:50%;background:#111}li.miss .tdot{background:#fff;border:1.5px dashed #888}ol.thread p{margin:2px 0}.tgo{border:0;background:none;padding:0;min-height:0;color:#0047ab;text-decoration:underline;cursor:pointer;font-size:13px}
 @media(max-width:1100px){.cmpgrid{grid-template-columns:minmax(0,1fr)}}
+.prioline{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;border-left:5px solid var(--pink);background:#f4f2f8;padding:8px 12px;margin:0 0 12px;font-size:14px}.prioline i{font-style:normal;color:#57505d}
 .bpside{border-left:1px solid var(--rule);background:var(--deep);overflow:auto;padding:14px 16px;min-height:0}
 .bpside .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .bpside .top span{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
@@ -1061,7 +1062,7 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  const SDN={buy:'would buy',hesitate:'would hesitate',leave:'would leave'};
  const shopTxt=n=>n.synth?'<p class="gr">Synthetic shoppers (invented): '+n.synth.map(x=>esc(x.p)+' as the '+esc(x.s)+' '+SDN[x.d]).join('; ')+'</p>':'';
  const GDEF=D.gdef||{};
- const gramTxt=n=>!n.gram?'':n.gram.c.length?'<p class="gr">Kind of failure: <b>'+esc(n.gram.c.join(' + '))+'</b>'+(n.gram.c.some(c=>GDEF[c])?': '+esc(n.gram.c.map(c=>GDEF[c]||'').filter(Boolean).join('; ')):'')+(n.gram.c.includes('Edge')?' <span class="small">(Edge is named on {{GRAMMAR_EDGE}} agreed readings, so it is acting as a catch-all; read with care.)</span>':'')+'</p>':n.gram.a==='no'?'<p class="gr">Kind of failure: the grammar does not apply</p>':'<p class="gr">Kind of failure: the judges disagree</p>';
+ const gramTxt=n=>!n.gram?'':n.gram.c.length?'<p class="gr">Kind of failure: <b>'+esc(n.gram.c.join(' + '))+'</b>'+(n.gram.c.some(c=>GDEF[c])?': '+esc(n.gram.c.map(c=>GDEF[c]||'').filter(Boolean).join('; ')):'')+'</p>':n.gram.a==='no'?'<p class="gr">Kind of failure: the grammar does not apply</p>':'<p class="gr">Kind of failure: the judges disagree</p>';
  const S2=D.steps.map((s,i)=>({s,i,needs:[]}));D.needs.forEach(n=>{if(S2[n.step])S2[n.step].needs.push(n)});
  const cnt=a=>{const c={answers:0,partly:0,none:0};a.forEach(n=>c[vOf(n)]++);return c};
  const ok=n=>!st.q||(typeof matchQ==='function'?matchQ(D.needs.indexOf(n),st.q):n.t.toLowerCase().includes(st.q));
@@ -1109,13 +1110,14 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
    row(!!n.agent,'Agent shopper',ag,n.agent?tlink('agent/needs','See the pages it read'):'')+
    row(!!n.gram,'Blueprint Grammar',gram,tlink('grammar/results','Read the grammar'))+
    row(!!n.synth,'Synthetic shoppers (invented)',sy,n.synth?tlink('shoppers/tasks','See their tasks'):'')+
-   row(true,'Next step',nx)+'</ol>'};
+   row(true,'Next step',(n.prio?'<p><b>Priority '+n.prio[0]+' of '+n.prio[2]+'</b>, worth about £'+Math.round(n.prio[1]).toLocaleString('en-GB')+' a month.</p>':'')+nx,n.prio?tlink('first/top','See the priorities'):'')+'</ol>'};
  const drawCmp=()=>{const el=document.getElementById('bpcmp');if(!el||el.hidden)return;el.innerHTML=cmpHtml();
   if(csel!=null&&D.needs[csel]){side.innerHTML=threadHtml(D.needs[csel]);side.hidden=false;box.classList.add('open')}};
  document.getElementById('bp2d').addEventListener('click',e=>{const q=e.target.closest('[data-cn]');if(q){csel=+q.dataset.cn;drawCmp();return}
   const g=e.target.closest('[data-go]');if(g){try{parent.postMessage({roomsGo:g.dataset.go,need:''},PMO)}catch(x){}return}
   if(e.target.closest('#bpside .x')&&csel!=null&&!document.getElementById('bpcmp').hidden){csel=null;side.hidden=true;box.classList.remove('open');drawCmp()}});
- main.innerHTML=bar()+'<div id="bpnew"></div><div class="bpcols" id="bpcols"></div><p class="bphint">Choose a step to read its needs and the judge\'s reasons. Compare sources shows the judge, the agent and the grammar side by side.</p>';draw2();
+ const prioBar=()=>D.prio_top&&D.prio_top.length?'<div class="prioline"><b>Do first:</b> '+D.prio_top.map((r,i)=>'<span>'+(i+1)+'. '+esc(r.do||r.t)+' <i>£'+Math.round(r.v).toLocaleString('en-GB')+'/month</i></span>').join('')+'<button type="button" class="tgo" data-go="first/top">All priorities ›</button></div>':'';
+ main.innerHTML=prioBar()+bar()+'<div id="bpnew"></div><div class="bpcols" id="bpcols"></div><p class="bphint">Choose a step to read its needs and the judge\'s reasons. Compare sources shows the judge, the agent and the grammar side by side.</p>';draw2();
  main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.st){st.stages[b.dataset.st]=st.stages[b.dataset.st]?0:1;if(!Object.values(st.stages).some(Boolean))st.stages[b.dataset.st]=1;b.setAttribute('aria-pressed',!!st.stages[b.dataset.st]);draw2();return}
   if(b.hasAttribute('data-gaps')){st.gaps=!st.gaps;b.setAttribute('aria-pressed',st.gaps);draw2();return}

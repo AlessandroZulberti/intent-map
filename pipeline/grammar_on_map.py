@@ -13,7 +13,9 @@ import collections, glob, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 runs = collections.defaultdict(list)
-GDIR = os.path.join(ROOT, "data", "validation", "grammar_v2")
+GDIR = os.path.join(ROOT, "data", "validation", "grammar_v3")
+if not os.path.isdir(GDIR) or not [f for f in os.listdir(GDIR) if f.endswith(".json") and not f.startswith("dry_")]:
+    GDIR = os.path.join(ROOT, "data", "validation", "grammar_v2")
 if not glob.glob(os.path.join(GDIR, "*_run[123].json")):
     GDIR = os.path.join(ROOT, "data", "validation", "grammar")
 for f in sorted(glob.glob(os.path.join(GDIR, "*_run[123].json"))):

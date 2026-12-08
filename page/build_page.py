@@ -83,6 +83,14 @@ if os.path.exists(sp) and os.path.exists(nsp):
             for t in c["tasks"]:
                 if tn.get(t["task"]) in texts:
                     texts[tn[t["task"]]].setdefault("synth", []).append({"p": pe["name"], "s": c["state"], "d": t["decision"]})
+# Priority from the value ranking (pipeline/roi.py), for the thread and the banner
+rp = os.path.join(root, "data", "roi.json")
+if os.path.exists(rp):
+    roi = read_json(rp)
+    for r in roi["needs"]:
+        if r["t"] in texts:
+            texts[r["t"]]["prio"] = [r["rank"], r["value"][1], len(roi["needs"])]
+    d["prio_top"] = [{"t": r["t"], "v": r["value"][1], "do": r["missing"]} for r in roi["needs"][:3]]
 d["frameworks"] = []
 for path in fws:
     f = read_json(path)
@@ -139,7 +147,9 @@ for path in fws:
 if dashboard:
     d["dashboard"] = True
 # Blueprint Grammar definitions, in the framework's own words, for the "kind of failure" line
-gj = os.path.join(root, "pipeline", "grammar.json")
+gj = os.path.join(root, "pipeline", "grammar_v3.json")   # the sheet the map's readings were made with
+if not os.path.exists(gj):
+    gj = os.path.join(root, "pipeline", "grammar.json")
 if os.path.exists(gj):
     d["gdef"] = {c["n"]: c["d"] for c in read_json(gj).get("singles", [])}
 with open(os.path.join(here, "template.html"), encoding="utf-8") as f:
