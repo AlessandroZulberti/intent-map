@@ -442,29 +442,6 @@ table.cx .cx-step th button>:not(.cx-arr){grid-column:2}.cx-step b{font-weight:6
   <div class="evrow" id="evrow"></div>
  </div>
  <div class="bp2d" id="bp2d"><div class="bpmain" id="bpmain"></div><div class="bpmain" id="bpcmp" hidden></div><aside class="bpside" id="bpside" aria-label="Chosen step" hidden></aside></div>
- <div class="stage" hidden>
-  <div class="fig" id="fig">
-   <a class="skip" href="#tb">Skip the map: every need is in the table</a>
-   <canvas id="cv" tabindex="0" role="img" aria-describedby="cvhelp"></canvas>
-  </div>
-  <div class="side">
-   <div class="ctrls" role="group" aria-label="Arrangement">
-    <button type="button" id="bBlue" aria-pressed="true">As a blueprint</button>
-    <button type="button" id="bMean" aria-pressed="false">By meaning</button>
-    <button type="button" id="bSpin" aria-pressed="true">Rotate</button>
-    <button type="button" id="bReset">Reset view</button>
-   </div>
-   <div class="ctrls" role="group" aria-label="Layers">
-    <button type="button" id="bNeeds" aria-pressed="true">Needs</button>
-    <button type="button" id="bSteps" aria-pressed="true">Steps</button>
-    <button type="button" id="bGap" class="gapbtn" aria-pressed="false">Gaps only</button>
-   </div>
-   <div class="tools" style="margin:0"><label for="cby" class="hint">Colour by</label><select id="cby"><option value="stage">Journey stage</option><option value="cat">Product category</option><option value="acc">Accessibility layer</option><option value="shop">NN/g shopper type</option><option value="ai">NN/g AI conversation type</option><option value="tier">Price tier</option><option value="dg">Agent delegation</option><option value="src">Where the answer lives</option></select></div>
-   <div class="key" id="key" role="group" aria-label="Filter the map"></div>
-   <details class="howto"><summary>How to use the map</summary><p class="hint" id="cvhelp">As a blueprint, turn the map sideways to see depth. By meaning, points close together say similar things. Drag to turn the map, or focus it and use the arrow keys. Select a point to see where it lands. Every point is also in the table below.</p></details>
-   <div class="detail" id="detail" aria-live="polite"></div>
-  </div>
- </div>
  </div>
 </section>
 
@@ -571,7 +548,7 @@ table.cx .cx-step th button>:not(.cx-arr){grid-column:2}.cx-step b{font-weight:6
 <details class="psec acc fold"><summary><h2 id="m">How the map is made</h2></summary>
  <div class="wrap">
   <div class="method">
-   <div><h3>Two layers</h3><p>113 customer needs written for Larkhob across its four categories, in the way people ask: with constraints, context and doubt. 43 blueprint steps across pre-, during- and post-purchase, worded as a shopper would say them.</p></div>
+   <div><h3>Two layers</h3><p>113 customer needs written for Larkhob across its product categories, in the way people ask: with constraints, context and doubt. 43 blueprint steps across pre-, during- and post-purchase, worded as a shopper would say them.</p></div>
    <div><h3>One space</h3><p>Each text is turned into a 768-number embedding with EmbeddingGemma, Google&rsquo;s open embedding model, run locally through Ollama: no data leaves the machine and nothing is paid for. Closeness is cosine similarity. The 3D layout comes from t-SNE, which keeps neighbours together but bends long distances, so read clusters, not exact positions.</p></div>
    <div><h3>What counts as unanswered</h3><p>Closeness alone measures resemblance, not whether a step answers a need, so each need is judged twice. EmbeddingGemma shortlists the five steps nearest to it, with each step described by the questions it is there to answer. Then a language model reads the need and the shortlist and decides: a step answers it, a step partly answers it, or none does. It gives a one-line reason and, where nothing fits, names the step the journey is missing. Both are the model&rsquo;s judgement, shown as such; a researcher can override any call. This version uses Nemotron 3.5 Super VL, a large open model from NVIDIA, through OpenRouter: Gemma 3, the small model run locally for the first version, missed half the gaps in testing.</p></div>
    <div><h3>NN/g lenses</h3><p>Shopper types come from <a href="https://www.nngroup.com/articles/ecommerce-shoppers/">NN/g&rsquo;s five types of ecommerce shoppers</a>: product-focused, browsers, researchers, bargain hunters and one-time shoppers. They describe a shopping visit, so a sixth, Owner, is added for people caring for something they already have and value. Conversation types come from <a href="https://www.nngroup.com/articles/AI-conversation-types/">NN/g&rsquo;s six types of conversations with generative AI</a>: search query, funneling, exploring, chiseling, expanding and pinpointing. The coding of each need is a researcher&rsquo;s judgement, not NN/g&rsquo;s, and a second coder would test it.</p></div>
@@ -579,7 +556,7 @@ table.cx .cx-step th button>:not(.cx-arr){grid-column:2}.cx-step b{font-weight:6
    <div><h3>Accessibility layers</h3><p>Access needs are coded in three layers: digital (the website, checkout and documents online), product (the item itself, its controls and instructions), and service and place (the shop, delivery, customer service and information in other formats). Everything else is coded as not about access, for comparison. This is a researcher&rsquo;s coding.</p></div>
    <div><h3>Levels, owners and actions</h3><p>Every unanswered need gets a level, an owner and a first action, by fixed rules shown with the action list. Access needs and needs an agent would act on are critical; answers that live outside the brand are high; the rest are medium. Owners follow the lane: digital access to the web team, product access to product design, service access to customer experience, outside answers to content and partnerships. The levels come from coding, not from volume, and a company should weight them with its own data.</p></div>
    <div><h3>Where the answer lives</h3><p>Each need is also coded by where a good answer comes from: the brand&rsquo;s own pages, outside sources such as reviews, specialists and regulators, or both. An AI assistant goes wherever the best answer is, so needs answered outside the brand are where the brand stops being the authority on its own product. This is a researcher&rsquo;s coding too.</p></div>
-   <div><h3>About Larkhob</h3><p>Larkhob is a fictional kitchen brand, made up to show the method. Its Atelier line of numbered limited editions and made-to-order pieces gives the example its luxury needs; the journey steps were left as a premium shop would draw them. Its four categories, the journey steps and every customer need on this page are written for the example, not collected from real customers or taken from any company. Any resemblance to an existing brand, product or business is unintended. If you believe the name or content matches an existing brand, please <a href="https://alessandrozulberti.com/contact/">get in touch</a> and it will be changed.</p></div>
+   <div><h3>About Larkhob</h3><p>Larkhob is a fictional kitchen brand, made up to show the method. Its Atelier line of numbered limited editions and made-to-order pieces gives the example its luxury needs; the journey steps were left as a premium shop would draw them. Its categories, the journey steps and every customer need on this page are written for the example, not collected from real customers or taken from any company. Any resemblance to an existing brand, product or business is unintended. If you believe the name or content matches an existing brand, please <a href="https://alessandrozulberti.com/contact/">get in touch</a> and it will be changed.</p></div>
    <div><h3>Next version</h3><p>Swap the written needs for real queries, from E-GEO or anonymised site search, and the steps for a real blueprint. E-GEO's query text comes from Reddit and carries Reddit's terms, so publish clusters and counts rather than the queries themselves.</p></div>
   </div>
  </div>
@@ -599,7 +576,7 @@ table.cx .cx-step th button>:not(.cx-arr){grid-column:2}.cx-step b{font-weight:6
      <dt>Examples</dt><dd>Three worked cases from other shops, a rug, a bike and a sofa, showing answers, partly and none.</dd>
     </dl>
     <div class="calsum" id="calSum" role="status" aria-live="polite"></div>
-    <div class="tools"><button type="button" id="calCopy">Copy overrides</button><button type="button" id="calReset">Clear my answers</button><span class="hint" id="calMsg" role="status"></span></div>
+    <div class="tools keep"><button type="button" id="calCopy">Copy my verdicts</button><button type="button" id="calReset">Clear my answers</button><span class="hint" id="calMsg" role="status"></span></div>
    </div>
   </div>
  </div>
@@ -727,29 +704,7 @@ Object.keys(SHOP).forEach((k,i)=>SHOP[k].c=PAL[i]);Object.keys(AI).forEach((k,i)
 const LENS={shop:SHOP,ai:AI,tier:TIER,dg:DG,src:SRC,cat:CAT,acc:ACC};
 {const FPAL=['#8fd3ff','#c7b5ff','#e9d8b4','#6fe0c8','#ff9b71','#ffffff','#f7a8d8','#a8e06f','#ffd166'],sel=document.getElementById('cby');
  (D.frameworks||[]).forEach(f=>{Object.keys(f.codes).forEach((k,i)=>f.codes[k].c=FPAL[i%FPAL.length]);LENS[f.key]=f.codes;});}
-let mode='stage';
-function colourOf(q){if(mode==='stage')return C[q.o.stage];if(q.k==='step')return mode==='shop'&&q.o.shop?SHOP[q.o.shop].c:'#5d7a99';return (LENS[mode][q.o[mode]]||{c:'#5d7a99'}).c}
-const on=new Set();
-function valOf(q){if(mode==='stage')return q.o.stage;return q.k==='need'?q.o[mode]:null}
-function keyHTML(){const it=mode==='stage'?Object.keys(SL).map(k=>[k,C[k],SL[k]]):Object.entries(LENS[mode]).map(([k,o])=>[k,o.c,o.n]);return '<span class="lab">Filter</span>'+it.map(([k,c,n])=>'<button type="button" data-k="'+esc(k)+'" aria-pressed="'+on.has(k)+'"><i style="background:'+c+'"></i>'+esc(n)+'</button>').join('')+'<button type="button" data-t="open" aria-pressed="'+gapOnly+'"><i style="background:transparent;box-shadow:0 0 0 2px var(--pink)"></i>Only not fully answered</button><button type="button" data-t="step" aria-pressed="'+(!show.need)+'">Only journey steps</button>'+((on.size||gapOnly||!show.need)?'<button type="button" data-t="all" class="clear">Show everything</button>':'')}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pts=[];
-D.needs.forEach((n,i)=>pts.push({k:'need',i,p:n.p,c:C[n.stage],o:n}));
-D.steps.forEach((s,i)=>pts.push({k:'step',i,p:s.p,c:C[s.stage],o:s}));
-{
- const order={pre:0,during:1,post:2};
- const ranked=D.steps.map((s,i)=>i).sort((a,b)=>order[D.steps[a].stage]-order[D.steps[b].stage]||a-b);
- const sx=[];ranked.forEach((j,r)=>sx[j]=-.7+1.72*(r+.5)/ranked.length);
- const LY={B:-.12,M:.3,X:.78};
- const sims=D.needs.map(n=>n.sim),mx=Math.max(...sims),mn=Math.min(...sims);
- let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647-.5;
- pts.forEach(q=>{
-  if(q.k==='step')q.b=[sx[q.i],-.72,0];
-  else if(q.k==='need')q.b=[sx[q.o.step]+rnd()*.05,LY[q.o.src]+rnd()*.12,-((mx-q.o.sim)/(mx-mn))*.85];
- });
- pts.forEach(q=>q.b=sc(q.b));
- window.__bp={sx,ranked};
-}
 const ACT=D.needs.map((n,i)=>{if(!n.gap&&!n.partly)return null;
  const acc=n.acc&&n.acc!=='N';let lv=(acc||n.dg==='A')?'Critical':(n.src==='X'||n.src==='M')?'High':'Medium';if(n.partly)lv=lv==='Critical'?'High':'Medium';
  let ow,ac;
@@ -777,103 +732,10 @@ document.getElementById('figs').innerHTML=[
  [gaps.length+' of '+D.needs.length,'needs no step fully answers'],
  [ACT.filter(a=>a.lv==='Critical').length+'',(EMBED?'critical gaps, each with an owner and an action in <a href="#" data-go="first/all">Priorities</a>':'critical gaps, each with an owner and an action <a href="#act">below</a>')]
 ].map(([b,s])=>'<div class="fig1"><b>'+esc(b)+'</b><span>'+s+'</span></div>').join('');
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-cv.setAttribute('aria-label','3D map of '+D.needs.length+' shopper needs, '+D.steps.length+' journey steps. As a blueprint, journey stage runs across, who answers runs down, and depth shows how poorly each need is answered. The table below lists every need.');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let arr=1,arrT=1,yaw=.14,pitch=-.12,spin=!reduce,show={need:true,step:true},gapOnly=false,sel=null,hover=null,proj=[],W=0,H=0,dpr=1;
-const bSpin=document.getElementById('bSpin');bSpin.setAttribute('aria-pressed',String(spin));
-function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);fit();draw()}
-function pos(q){if(arr===0&&arrT===0)return q.p;if(arrT===1)return q.b;const t=arrT;return[0,1,2].map(i=>q.p[i]*(1-t)+q.b[i]*t)}
-let FS=1,FX=0,FY=0;
-function raw(p){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);let x=p[0]*cy-p[2]*sy,z=p[0]*sy+p[2]*cy;let y=p[1]*cp-z*sp;z=p[1]*sp+z*cp;const f=3.2/(3.2+z);return[x*f,y*f,z,f]}
-function project(p){const r=raw(p);return[FX+r[0]*FS,FY+r[1]*FS,r[2],r[3]]}
-function fit(){if(!W||!H)return;const ps=pts.map(q=>pos(q));if(arrT>.5)[[-.76,-1.1,0],[1.04,-1.1,0],[-.74,.95,0],[-.74,.95,-.9],[1.04,.95,0]].forEach(c=>ps.push(sc(c)));
- let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;ps.forEach(p=>{const r=raw(p);x0=Math.min(x0,r[0]);x1=Math.max(x1,r[0]);y0=Math.min(y0,r[1]);y1=Math.max(y1,r[1])});
- const pl=arrT>.5?(W<700?110:180):24,pr=W<700?40:120,pt=36,pb=34,aw=Math.max(60,W-pl-pr),ah=Math.max(60,H-pt-pb);
- FS=Math.min(aw/(x1-x0||1),ah/(y1-y0||1));FX=pl+(aw-(x1-x0)*FS)/2-x0*FS;FY=pt+(ah-(y1-y0)*FS)/2-y0*FS}
-function visible(q){if(!show[q.k])return false;{const v=valOf(q);if(on.size&&v!==null&&v!==undefined&&!on.has(v))return false}if(gapOnly&&q.k==='need'&&!q.o.open)return false;return true}
-function linkOf(q){if(!q)return null;if(q.k==='need'&&!q.o.gap)return pts[D.needs.length+q.o.step];return null}
-function draw(){
- ctx.clearRect(0,0,W,H);
- if(arrT>.5)guides();
- proj=pts.map(q=>({q,v:project(pos(q))})).filter(e=>visible(e.q)).sort((a,b)=>b.v[2]-a.v[2]);
- const act=sel||hover,lk=linkOf(act);
- if(act){
-  const a=project(pos(act));
-  const ND=D.needs.length,alsoOf=n=>n.also||[];
-  const targets=act.k==='step'?D.needs.map((n,i)=>n.step===act.i?pts[i]:null).filter(Boolean):(lk?[lk]:[]);
-  const extra=act.k==='step'?D.needs.map((n,i)=>alsoOf(n).includes(act.i)?pts[i]:null).filter(Boolean):alsoOf(act.o).map(j=>pts[ND+j]);
-  ctx.lineWidth=1.5;
-  targets.forEach(t=>{const b=project(pos(t));const dash=(act.k==='need'&&act.o.gap)||(t.k==='need'&&t.o.gap);ctx.setLineDash(dash?[5,5]:[]);ctx.strokeStyle=(act.k==='need'&&act.o.gap)||(t.k==='need'&&t.o.gap)?C.pink:C.soft;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()});
-  extra.filter(visible).forEach(t=>{const b=project(pos(t));ctx.setLineDash([2,4]);ctx.strokeStyle=C.pre;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()});ctx.setLineDash([]);
- }
- for(const {q,v} of proj){
-  const [x,y,z,f]=v,al=Math.max(.55,Math.min(1,.85-z*.3)),on=q===act||q===lk||(act&&act.k==='need'&&q.k==='step'&&(act.o.also||[]).includes(q.i));
-  ctx.globalAlpha=act&&!on&&!(act.k==='step'&&q.k==='need'&&q.o.step===act.i)?al*.45:al;
-  const qc=colourOf(q);ctx.fillStyle=qc;ctx.strokeStyle=qc;
-  if(q.k==='need'){const r=(q.o.open?5:4.2)*f;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();if(q.o.open){if(q.o.partly)ctx.setLineDash([3,3]);ctx.lineWidth=1.8;ctx.strokeStyle=C.pink;ctx.beginPath();ctx.arc(x,y,r+3.5,0,7);ctx.stroke();ctx.setLineDash([])}}
-  else if(q.k==='step'){ctx.beginPath();ctx.arc(x,y,3.2*f,0,7);ctx.fill()}
-  else{const r=6.5*f;ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath();ctx.fill()}
-  if(on){ctx.globalAlpha=1;ctx.lineWidth=2;ctx.strokeStyle=C.ink;ctx.beginPath();ctx.arc(x,y,11*f,0,7);ctx.stroke()}
- }
- ctx.globalAlpha=1;ctx.font='13px "Hanken Grotesk",system-ui,sans-serif';ctx.lineJoin='round';
- const boxes=[];const label=(txt,x,y,force,col)=>{const w=ctx.measureText(txt).width;const al=ctx.textAlign;let lx=al==='right'?x-w:al==='center'?x-w/2:x;const nx=Math.max(6,Math.min(W-w-6,lx));x+=nx-lx;lx=nx;const bx=[lx-2,y-12,w+4,17];if(!force&&boxes.some(b=>bx[0]<b[0]+b[2]&&b[0]<bx[0]+bx[2]&&bx[1]<b[1]+b[3]&&b[1]<bx[1]+bx[3]))return;boxes.push(bx);ctx.lineWidth=4;ctx.strokeStyle=C.bg;ctx.strokeText(txt,x,y);ctx.fillStyle=col||C.ink;ctx.fillText(txt,x,y)};
- bpLabels(label);meanNote(label);
-  [act,lk].forEach(q=>{if(q&&visible(q)){const _f=1;const v=project(pos(q));const t=q.k==='need'?(q.o.t.length>46?q.o.t.slice(0,44)+'…':q.o.t):q.o.t;const tw=ctx.measureText(t).width;const lx=Math.max(6,Math.min(W-tw-6,v[0]+14+tw>W-8?v[0]-14-tw:v[0]+14));label(t,lx,v[1]+4,true)}});
- if(act&&act.k==='step'){D.needs.forEach((n,i)=>{if(n.step!==act.i)return;const q=pts[i];if(!visible(q))return;const v=project(pos(q));const t=n.t.length>38?n.t.slice(0,36)+'…':n.t;label(t,v[0]+10,v[1]+4,false,C.soft)})}
- if(show.step&&W>=520)for(const {q,v} of proj){if(q.k==='step'&&v[2]<-.15&&q!==act&&q!==lk)label(q.o.t,v[0]+10,v[1]+4)}
-}
-function guides(){
- const ln=(a,b,col,w,dash)=>{const p=project(sc(a)),q=project(sc(b));ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.setLineDash([])};
- ctx.globalAlpha=(arrT-.5)*2;
- [[-.45,'#3a5f86',1,[4,5]],[.08,'#3a5f86',1,[4,5]],[.55,C.pink,1.6,null]].forEach(([y,c,w,d])=>ln([-.76,y,0],[1.04,y,0],c,w,d));
- const {sx,ranked}=window.__bp;const st=ranked.map(j=>D.steps[j].stage);
- const arw=(a,b)=>{ln(a,b,C.soft,1.4);const p=project(sc(a)),q=project(sc(b)),an=Math.atan2(q[1]-p[1],q[0]-p[0]);ctx.fillStyle=C.soft;ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q[0]-9*Math.cos(an-.4),q[1]-9*Math.sin(an-.4));ctx.lineTo(q[0]-9*Math.cos(an+.4),q[1]-9*Math.sin(an+.4));ctx.fill()};
- arw([-.74,-1.1,0],[1.04,-1.1,0]);arw([-.74,-1.1,0],[-.74,.95,0]);arw([-.74,.95,0],[-.74,.95,-.9]);
- for(let r=1;r<ranked.length;r++)if(st[r]!==st[r-1]){const x=(sx[ranked[r]]+sx[ranked[r-1]])/2;ln([x,-.95,0],[x,1.1,0],'#3a5f86',1,[2,4])}
- ctx.globalAlpha=1;
-}
-function bpLabels(lab){
- if(arrT<.9||W<420)return;
- const l=(txt,p,al,col)=>{const v=project(sc(p));ctx.textAlign=al;lab(txt,v[0],v[1],true,col);ctx.textAlign='left'};
- const {sx,ranked}=window.__bp;const names={pre:'Pre-purchase',during:'During',post:'Post-purchase'};
- ['pre','during','post'].forEach(s=>{const xs=ranked.filter(j=>D.steps[j].stage===s).map(j=>sx[j]);l(names[s],[(Math.min(...xs)+Math.max(...xs))/2,-.95,0],'center')});
- l('Line of authority',[1.04,.52,0],'right',C.pink);
- l('Time: journey stage',[1.04,-1.16,0],'right',C.ink);
- l('Who answers',[-.8,-1.08,0],'right',C.ink);
- l('Depth: the further forward, the less answered',[-.7,.95,-.9],'left',C.ink);
- [['Journey steps',-.72],['Answered by the brand',-.12],['Brand and outside',.3],['Answered outside the brand',.78]].forEach(([n,y])=>l(n,[-.8,y+.03,0],'right',C.soft));
-}
-function meanNote(lab){if(arrT>.1)return;ctx.textAlign='left';lab('By meaning: position has no axes. Distance between points is what counts.',14,22,true,C.soft)}
-function pick(mx,my){let best=null,bd=18;for(const {q,v} of proj){const d=Math.hypot(v[0]-mx,v[1]-my);if(d<bd){bd=d;best=q}}return best}
 function stageDot(s){return '<span class="dot" style="background:'+C[s]+'"></span>'}
-function detail(){
- const el=document.getElementById('detail'),q=sel;
- if(!q){el.innerHTML='<div class="kind">Nothing selected</div><p class="hint">Select a point, or a row in the lists below.</p>';return}
- if(q.k==='need'){const n=q.o,s=D.steps[n.step];
-  el.innerHTML='<div class="kind">'+stageDot(n.stage)+'Shopper need, '+esc(SL[n.stage].toLowerCase())+'</div><q>'+esc(n.t)+'</q><dl><dt>Journey step</dt><dd>'+(n.gap?'<b>No step answers this</b>':(n.partly?'Partly: ':'')+stageDot(s.stage)+esc(s.t))+'</dd>'+((n.also||[]).length?'<dt>'+(n.fragmented?'Answered only by joining':'Also helps')+'</dt><dd>'+n.also.map(j=>stageDot(D.steps[j].stage)+esc(D.steps[j].t)).join('<br>')+(n.fragmented?' <span class="flag">Split across steps</span>':'')+'</dd>':'')+(n.missing?'<dt>Missing step</dt><dd>'+esc(n.missing)+'</dd>':'')+(n.needs_to_know?'<dt>Needs to know</dt><dd>'+esc(n.needs_to_know)+'</dd>':'')+(n.reason?'<dt>'+(n.by==='researcher'?'Researcher':'Model')+'</dt><dd>'+esc(n.reason)+'</dd>':'')+'<dt>Closeness</dt><dd>'+n.sim.toFixed(2)+(n.gap?' <span class="flag">Unanswered</span>':n.partly?' <span class="flag">Partly answered</span>':'')+'</dd></dl><details><summary>Coding: category, shopper type, AI, tier, where the answer lives</summary><dl><dt>Category</dt><dd>'+esc(CAT[n.cat].n)+'</dd><dt>Access</dt><dd>'+esc(ACC[n.acc].n)+'</dd><dt>Shopper type</dt><dd>'+esc(SHOP[n.shop].n)+'</dd><dt>With an AI</dt><dd>'+esc(AI[n.ai].n)+', '+esc(AI[n.ai].d)+'</dd><dt>Tier</dt><dd>'+esc(TIER[n.tier].n)+'</dd><dt>Agent</dt><dd>'+esc(DG[n.dg].n)+'</dd><dt>Answer lives</dt><dd>'+esc(SRC[n.src].n)+'</dd>'+(D.frameworks||[]).map(f=>n[f.key]&&f.codes[n[f.key]]?'<dt>'+esc(f.name)+'</dt><dd>'+esc(f.codes[n[f.key]].n)+'</dd>':'').join('')+'</dl></details>'}
- else if(q.k==='step'){const s=q.o;
-  el.innerHTML='<div class="kind">'+stageDot(s.stage)+'Journey step, '+esc(SL[s.stage].toLowerCase())+'</div><q>'+esc(s.t)+'</q><p class="hint">'+esc(s.d)+'</p><dl><dt>Closest match for</dt><dd>'+s.n+(s.n===1?' need':' needs')+'</dd><dt>Built for</dt><dd>'+(s.shop?esc(SHOP[s.shop].n):'Owners, after purchase')+'</dd></dl>'+(()=>{const ns=D.needs.map((n,i)=>[n,i]).filter(([n])=>n.step===q.i);return ns.length?'<p class="hint">Needs linked to this step. Select one to see it.</p><ul class="linked">'+ns.map(([n,i])=>'<li><button type="button" class="lk" data-i="'+i+'">'+(n.open?'<span class="flag">'+(n.gap?'Unanswered':'Partly')+'</span> ':'')+esc(n.t)+'</button></li>').join('')+'</ul>':''})()}
-}
-document.getElementById('detail').addEventListener('click',e=>{const b=e.target.closest('button.lk');if(b)select(pts[+b.dataset.i])});
-function select(q){if(q&&typeof stopSpin==='function')stopSpin();sel=q;detail();draw();renderRows()}
-function selectNeed(i){select(pts[i]);document.getElementById('fig').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
-let drag=null;
-function stopSpin(){if(spin){spin=false;bSpin.setAttribute('aria-pressed','false')}}
-cv.addEventListener('pointerdown',e=>{stopSpin();drag={x:e.clientX,y:e.clientY,y0:yaw,p0:pitch,moved:false};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
-cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;yaw=drag.y0+dx*.008;pitch=Math.max(-1.4,Math.min(1.4,drag.p0+dy*.008));draw()}else{const h=pick(e.clientX-r.left,e.clientY-r.top);if(h!==hover){hover=h;draw()}}});
-cv.addEventListener('pointerup',e=>{const r=cv.getBoundingClientRect();if(drag&&!drag.moved)select(pick(e.clientX-r.left,e.clientY-r.top));drag=null;cv.style.cursor='grab'});
-cv.addEventListener('pointerleave',()=>{if(hover){hover=null;draw()}});
-cv.addEventListener('keydown',e=>{stopSpin();const m={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(m){e.preventDefault();yaw+=m[0];pitch=Math.max(-1.4,Math.min(1.4,pitch+m[1]));draw()}else if(e.key==='Escape')select(null)});
-const tog=(id,fn)=>{const b=document.getElementById(id);b.addEventListener('click',()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(v));fn(v);draw()})};
-tog('bNeeds',v=>{show.need=v;keyEl.innerHTML=keyHTML()});tog('bSteps',v=>{show.step=v;keyEl.innerHTML=keyHTML()});tog('bGap',v=>{gapOnly=v;keyEl.innerHTML=keyHTML()});tog('bSpin',v=>spin=v);
-document.getElementById('bReset').addEventListener('click',()=>{yaw=arr?.14:.6;pitch=arr?-.12:-.35;fit();select(null)});
-const bB=document.getElementById('bBlue'),bM=document.getElementById('bMean');
-function setArr(v){if(v===arr)return;arr=v;bB.setAttribute('aria-pressed',String(!!v));bM.setAttribute('aria-pressed',String(!v));
- if(reduce){arrT=v;fit();draw();return}const t0=performance.now(),from=arrT;
- const step=t=>{const k=Math.min(1,(t-t0)/700),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;arrT=from+(v-from)*e;fit();draw();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-bB.addEventListener('click',()=>setArr(1));bM.addEventListener('click',()=>setArr(0));
-/* 3D depth view retired (Wilke, ch. 26): no animation loop runs. */
+let sel=null;   /* the 3D view is gone: a chosen need opens on the blueprint */
+function selectNeed(i){const n=D.needs[i];if(!n)return;if(EMBED){try{parent.postMessage({roomsGo:'map/map',need:n.t},PMO)}catch(e){}return}const b=document.getElementById('tab-map');if(b)b.click();if(window.__show2d)window.__show2d(n.t)}
 const item=(n,i,sub)=>'<li><button type="button" data-n="'+i+'">'+esc(n.t)+'<small>'+sub+'</small></button></li>';
 document.getElementById('lGap').innerHTML=gaps.slice(0,8).map(([n,i])=>item(n,i,esc(SL[n.stage])+'. '+esc(stepTxt(n)))).join('');
 document.getElementById('lDrift').innerHTML=drift.slice(0,8).map(([n,i])=>item(n,i,'Closest step “'+esc(D.steps[n.step].t)+'”')).join('');
@@ -1055,21 +917,12 @@ el.innerHTML=note+'<div class="tsum"><div><b>'+ag('src','src_r')+' of '+T.rows.l
   sum.innerHTML=done.length?'<b>'+ag+' of '+done.length+'</b>coded needs where you agree with the model'+(done.length<C2.length?' ('+(C2.length-done.length)+' still to code)':''):'<span class="hint">Code a need to start the tally.</span>'};
  paint();summ();
  const msg=document.getElementById('calMsg');
- document.getElementById('calCopy').addEventListener('click',()=>{const lines=C2.filter(i=>A[i]&&A[i].v&&A[i].v!==D.needs[i].verdict).map(i=>{const n=D.needs[i];return ' '+i+': ("'+A[i].v+'", "'+(A[i].v==='none'?'':D.steps[n.step].t)+'", "'+String(A[i].note||'Researcher call').replace(/"/g,"'")+'"),  # '+n.t.slice(0,50).replace(/\n/g,' ')});
-  const txt='OVERRIDES = {\n'+lines.join('\n')+'\n}';
-  const ok=()=>{msg.textContent=lines.length?'Copied '+lines.length+' override'+(lines.length===1?'':'s')+'. Paste into larkhob_data.py.':'No disagreements to copy.'};
+ document.getElementById('calCopy').addEventListener('click',()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const lines=C2.filter(i=>A[i]&&A[i].v&&A[i].v!==D.needs[i].verdict).map(i=>{const n=D.needs[i];return [q(n.t),A[i].v,q(A[i].v==='none'?'':D.steps[n.step].t),q(A[i].note||'Researcher call')].join(',')});
+  const txt='need,fixed_verdict,fixed_step,fixed_note\n'+lines.join('\n');
+  const ok=()=>{msg.textContent=lines.length?'Copied '+lines.length+' verdict'+(lines.length===1?'':'s')+'. In data/input/needs.csv, copy each into the fixed_verdict, fixed_step and fixed_note columns of that need, then rerun the map.':'No disagreements to copy.'};
   try{navigator.clipboard.writeText(txt).then(ok,()=>{msg.textContent='Copy is blocked here.'})}catch(e){msg.textContent='Copy is blocked here.'}});
  document.getElementById('calReset').addEventListener('click',()=>{A={};save();paint();summ();msg.textContent='Cleared.'});}
-const keyEl=document.getElementById('key');keyEl.innerHTML=keyHTML();
-document.getElementById('cby').addEventListener('input',e=>{mode=e.target.value;on.clear();keyEl.innerHTML=keyHTML();draw()});
-keyEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.k){const k=b.dataset.k;if(on.has(k))on.delete(k);else on.add(k)}
- else if(b.dataset.t==='open'){gapOnly=!gapOnly;document.getElementById('bGap').setAttribute('aria-pressed',String(gapOnly))}
- else if(b.dataset.t==='step'){show.need=!show.need;show.step=true;document.getElementById('bNeeds').setAttribute('aria-pressed',String(show.need));document.getElementById('bSteps').setAttribute('aria-pressed','true')}
- else if(b.dataset.t==='all'){on.clear();gapOnly=false;show.need=true;show.step=true;['bNeeds','bSteps'].forEach(id=>document.getElementById(id).setAttribute('aria-pressed','true'));document.getElementById('bGap').setAttribute('aria-pressed','false')}
- if(sel&&!visible(sel)){sel=null;detail()}
- const sk=b.dataset.k?'[data-k="'+b.dataset.k+'"]':'[data-t="'+b.dataset.t+'"]';keyEl.innerHTML=keyHTML();const nb=keyEl.querySelector(sk)||keyEl.querySelector('button');if(nb)nb.focus();draw()});
-const ro=new ResizeObserver(size);ro.observe(cv);
 const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){return true}})();if(fr){try{parent.postMessage({intentMapScroll:Math.round(el.getBoundingClientRect().top+window.scrollY)},PMO)}catch(e){}}else el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
 {const tabs=[...document.querySelectorAll('[role=tab]')],panels=tabs.map(x=>document.getElementById(x.getAttribute('aria-controls')));
  const show=(i,focus,push)=>{tabs.forEach((x,k)=>{const on=k===i;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;panels[k].hidden=!on});
@@ -1187,11 +1040,12 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  const view=cmp=>{const c=document.getElementById('bpcmp');v2.setAttribute('aria-pressed',String(!cmp));v3.setAttribute('aria-pressed',String(cmp));main.hidden=cmp;c.hidden=!cmp;st.sel=null;csel=null;side.hidden=true;box.classList.remove('open');if(cmp)drawCmp();else draw2()};
  v2.addEventListener('click',()=>view(false));v3.addEventListener('click',()=>view(true));
  // from the Signal desk: confirmed needs are marked, and a signal can open its need here
+ const show2d=t=>{const n=D.needs.find(x=>x.t===t);if(!n)return;view(false);st.stages[n.stage]=1;st.gaps=false;st.q='';st.sel=n.step;st.hl=n.t;draw2();
+   const b=main.querySelector('[data-s="'+n.step+'"]');if(b){b.setAttribute('aria-pressed','true');b.scrollIntoView({block:'center'})}const h=side.querySelector('li.hl');if(h)h.scrollIntoView({block:'nearest'})};window.__show2d=show2d;
  window.addEventListener('message',e=>{if(e.source!==parent)return;const d=e.data||{};
   if(d.roomsConfirmed){CONFS=new Set(d.roomsConfirmed);draw2()}
   if(d.roomsNew){NEWS=d.roomsNew||[];drawNew()}
-  if(d.roomsNeed){const n=D.needs.find(x=>x.t===d.roomsNeed);if(!n)return;view(false);st.stages[n.stage]=1;st.gaps=false;st.q='';st.sel=n.step;st.hl=n.t;draw2();
-   const b=main.querySelector('[data-s="'+n.step+'"]');if(b){b.setAttribute('aria-pressed','true');b.scrollIntoView({block:'center'})}const h=side.querySelector('li.hl');if(h)h.scrollIntoView({block:'nearest'})}});
+  if(d.roomsNeed)show2d(d.roomsNeed)});
 }
 // Inside the lab shell: each tab gets the same left sub panel: view, filters, sections, open or close all
 // Missing steps inside the shell: the list in the sub panel, one step at a time in the content
@@ -1221,8 +1075,7 @@ if(EMBED){
    w.addEventListener('click',e=>{const b=e.target.closest('[data-fw]');if(!b)return;mode=b.dataset.fw;w.querySelectorAll('[data-fw]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply()});
    new MutationObserver(apply).observe(body,{childList:true});grp('Show',[w])}
   // depth view: its controls live in the sub panel too; the right of the map keeps only the chosen point
-  if(p.contains(document.getElementById('cv'))){const g=grp('Depth view',[...p.querySelectorAll('.stage .ctrls, .stage .tools, #key, .stage details.howto')],'g3d');if(g)g.hidden=true;}
-  grp(p.id==='dp-how'?'Tools':'Filter',[...p.querySelectorAll('.bpbar, .tools, #fwBar:not([hidden]), #qcount')].filter(notIn3d),p.contains(document.getElementById('cv'))?'g2d':null);
+  grp(p.id==='dp-how'?'Tools':'Filter',[...p.querySelectorAll('.bpbar, .tools:not(.keep), #fwBar:not([hidden]), #qcount')].filter(notIn3d));
   const vis=h=>{const x=h.closest('[hidden]');return !x||x===p};
   const heads=[...p.querySelectorAll('h2, details > summary > h3, #fwBody h3')].filter(h=>notIn3d(h)&&h.textContent.trim()&&vis(h));
   if(false&&heads.length){const ul=document.createElement('ul');heads.forEach(hd=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.textContent=hd.textContent.trim();
@@ -1237,7 +1090,7 @@ if(EMBED){
 }
 // Inside the lab shell: hand the action list to the shell's worklist
 if(EMBED){const sendAct=()=>{try{parent.postMessage({rooms:'actions',rows:ACT.map(x=>({lv:x.lv,t:x.n.t,ow:x.ow,ac:x.ac,why:x.why,ms:x.n.missing||'',st:x.n.stage,ch:chanOf(x.n),g:x.n.gram?(x.n.gram.c.length?x.n.gram.c.join(' + '):x.n.gram.a==='no'?'Does not apply':'Judges disagree'):''}))},PMO)}catch(e){}};sendAct();window.addEventListener('message',e=>{if((e.data||{}).roomsHello)sendAct()})}
-sel=pts[gaps[0][1]];detail();renderRows();size();
+renderRows();
 }
 </script>
 </body>
