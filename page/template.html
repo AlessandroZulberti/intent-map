@@ -388,6 +388,20 @@ ol.thread{list-style:none;margin:12px 0 0;padding:0}ol.thread li{position:relati
 .bpnewbox ul{list-style:none;margin:8px 0;padding:0}.bpnewbox li{padding:6px 0;border-top:1px solid var(--rule)}.bpnewbox li .gr{display:block}
 .bpnewbox .x{min-height:26px;min-width:26px;padding:0 6px;float:right}#expnew{min-height:32px;padding:4px 10px;font-size:13px}
 .bphint{font-size:13px;color:var(--soft);margin:10px 0 0}
+.dash.nohead{grid-template-rows:minmax(0,1fr)}
+.resultband{padding:16px max(2vw,16px) 24px}.resultband .dhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;margin:0 0 8px}
+.resultband h1{font-size:clamp(26px,2.3vw,36px);margin:0 0 6px;max-width:none}.resultband .dtitle .lede{font-size:15px;margin:0 0 4px;max-width:80ch}.resultband .brand{font-size:13px;margin:0;padding:0;border:0;color:var(--soft)}
+.resultband .figs{grid-template-columns:repeat(3,minmax(140px,190px));gap:20px}
+@media(max-width:900px){.resultband .dhead{grid-template-columns:minmax(0,1fr)}}
+.cx-sort{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.cx-sort .lab{font-size:12px;color:var(--soft);font-weight:600;margin-right:4px}
+.cx-sort button{min-height:30px;padding:3px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);cursor:pointer;font-size:13px}.cx-sort button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+table.cx{border-collapse:collapse;width:100%;font-size:13px;margin:0;table-layout:fixed;min-width:760px}table.cx col.c1{width:32%}table.cx col.c5{width:8%}table.cx col.c6{width:11%}table.cx th,table.cx td{text-align:left;vertical-align:top;padding:7px 10px 7px 6px;border-bottom:1px solid var(--rule)}
+table.cx thead th{font-size:12px;font-weight:600;border-bottom:1px solid var(--ink);position:sticky;top:0;background:var(--bg)}table.cx thead .gr{display:block;font-weight:400}table.cx .num{text-align:right;font-variant-numeric:tabular-nums}
+table.cx th button{display:grid;grid-template-columns:14px minmax(0,1fr);gap:0 6px;width:100%;text-align:left;border:0;background:none;padding:0;min-height:0;cursor:pointer;font:inherit;color:inherit}
+table.cx .cx-step th button>:not(.cx-arr){grid-column:2}.cx-step b{font-weight:600;font-size:13.5px}.cx-step .no{font-size:11px;color:var(--soft)}
+.cx-dis>th{box-shadow:inset 3px 0 0 var(--pink)}.cx-no{color:var(--pink);font-weight:600}
+.cx-t{display:block}table.cx .sq{cursor:default;margin-right:5px;vertical-align:-1px}
+.cx-need>th{padding-left:26px;font-weight:400}table.cx .cx-need>th button{display:block;color:var(--pre);text-decoration:underline}.cx-need.on{background:var(--deep)}.cx-need td,.cx-need th{border-bottom-color:#ece8f3}
 @media(max-width:1100px){.bpcols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.bp2d.open{grid-template-columns:minmax(0,1fr)}.bpside{border-left:0;border-top:1px solid var(--rule)}.dsubs{display:none}}
 .dpanel .dash{height:100%}
@@ -618,13 +632,19 @@ if(D.dashboard){document.documentElement.classList.add('dashboard');
 {
  // One section per tab in a left-hand rail, so the dashboard fits one screen instead of a long scroll
  const main=document.querySelector('main'),inner=document.querySelector('.tabsband');
- const parts=[['map','The map',document.querySelector('section.dash')],
+ // Result first: the headline finding and the three things the map shows; the map is the tool tab after it
+ let resultEl=null;
+ if(!D.dashboard){const dh=document.querySelector('.dash .dhead'),pf=document.getElementById('panel-findings');
+  if(dh&&pf){resultEl=document.createElement('section');resultEl.className='band resultband';resultEl.setAttribute('aria-labelledby','t');
+   resultEl.append(dh);['role','aria-labelledby','tabindex','hidden'].forEach(a=>pf.removeAttribute(a));resultEl.append(pf);
+   document.querySelector('section.dash').classList.add('nohead');document.querySelector('section.dash').setAttribute('aria-label','The map')}}
+ const parts=[['result','Result',resultEl],['map','The map',document.querySelector('section.dash')],
   ['frameworks','Frameworks',(D.frameworks||[]).length?document.getElementById('fwApplied'):null],
   ['actions','What to do',document.querySelector('section.actband')],
   ['missing','Missing steps',document.querySelector('section.msband')],
-  ['findings','Why it happens',document.getElementById('panel-findings')],
+  ['findings','Why it happens',resultEl?null:document.getElementById('panel-findings')],
   ['needs','Every need',document.getElementById('panel-needs')],
-  ['how','How it was made',D.dashboard?null:document.getElementById('panel-how')]].filter(x=>x[2]);
+  ['how','Method',D.dashboard?null:document.getElementById('panel-how')]].filter(x=>x[2]);
  inner.querySelector('[role=tablist]').remove();
  const shell=document.createElement('div'),nav=document.createElement('nav'),list=document.createElement('div'),body=document.createElement('div');
  shell.className='dshell';nav.className='drail';nav.setAttribute('aria-label','Dashboard');body.className='dbody';
@@ -1088,16 +1108,32 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
   '<p>'+c.answers+' answered · '+c.partly+' partly · '+c.none+' unanswered</p><ul>'+(ns.length?ns.map(n=>'<li'+(st.hl===n.t?' class="hl"':'')+'><i class="mk '+vOf(n)+'" role="img" aria-label="'+VN[vOf(n)]+'"></i><div><b>'+esc(n.t)+'</b>'+(CONFS.has(n.t)?'<span class="sig">Confirmed by a signal</span>':'')+'<p>'+VN[vOf(n)]+'</p>'+gramTxt(n)+agentTxt(n)+shopTxt(n)+(n.reason?'<details><summary>Judge\'s reason</summary><p>'+esc(n.reason)+'</p></details>':'')+'</div></li>').join(''):'<li><span></span><p>'+(x.needs.length?'No needs match the search.':'No needs land on this step.')+'</p></li>')+'</ul>'+
   (()=>{const al=D.needs.filter(n=>(n.also||[]).includes(x.i)&&ok(n));return al.length?'<h4 class="also">Also touches '+al.length+' need'+(al.length>1?'s':'')+' whose main step is elsewhere</h4><ul>'+al.map(n=>'<li><i class="mk '+vOf(n)+'" role="img" aria-label="'+VN[vOf(n)]+'"></i><div><b>'+esc(n.t)+'</b><p>Main step: '+esc((D.steps[n.step]||{}).t||'none')+'</p></div></li>').join('')+'</ul>':''})()+
   '<p style="margin-top:10px"><span class="ev" title="{{HOLDOUT_RESULT}}.">Verdicts: tested, {{HOLDOUT_SHORT}}</span> <span class="ev none" title="Majority of three runs per judge; shown when two or more of three model judges agree. No condition has passed the coding test.">Kind of failure: model reading, not yet tested</span></p>'};
- /* ---------- Compare sources (small multiples) and the thread of one need ---------- */
+ /* ---------- Compare sources: one aligned matrix. A row per step, read across the sources; open a step for its needs ---------- */
+ const AGV={answered:'answers',partly:'partly',not_published:'none',not_sold:'ns',unsupported:'mu'};
  const SRC=[
-  {k:'judge',name:'The judge',q:'Does a journey step answer the need?',val:n=>vOf(n),key:[['answers','Answered'],['partly','Partly'],['none','Gap']]},
-  {k:'agent',name:'Agent shopper',q:'Is the answer on the live pages?',val:n=>n.agent?({answered:'answers',partly:'partly',not_published:'none',not_sold:'ns',unsupported:'mu'})[n.agent]:'na',key:[['answers','Found'],['partly','Partly'],['none','Not published'],['ns','Not sold'],['na','Not tested']]},
-  {k:'gram',name:'Blueprint Grammar',q:'What kind of failure is the gap?',val:n=>!n.gram?'na':n.gram.c.length?(n.gram.c.includes('Edge')?'edge':'cond'):(n.gram.m&&n.gram.m.length)?'sil':n.gram.a==='split'?'split':'nil',key:[['cond','A structural condition'],['edge','Edge: must go elsewhere'],['sil','Silence (measured)'],['split','Judges disagree'],['nil','No condition'],['na','Not read']]}
+  {k:'judge',name:'The judge',q:'Does a journey step answer it?',val:n=>vOf(n),key:{answers:'Answered',partly:'Partly',none:'Gap'}},
+  {k:'agent',name:'Agent shopper',q:'Is the answer on the live pages?',val:n=>n.agent?AGV[n.agent]:'na',key:{answers:'Found',partly:'Partly found',none:'Not published',ns:'Not sold',mu:'Made up',na:'Not tested'}},
+  {k:'gram',name:'Blueprint Grammar',q:'What kind of failure?',val:n=>!n.gram?'na':n.gram.c.length?(n.gram.c.includes('Edge')?'edge':'cond'):(n.gram.m&&n.gram.m.length)?'sil':n.gram.a==='split'?'split':'nil',key:{cond:'Structural',edge:'Edge',sil:'Silence (measured)',split:'Judges disagree',nil:'No condition',na:'Not read'}}
  ];
  const disagree=n=>{const a=n.agent;if(!a)return false;const j=vOf(n);return (j==='answers'&&(a==='not_published'||a==='not_sold'))||(j==='none'&&a==='answered')};
- let csel=null;
- const cmpHtml=()=>{const cols=STG.filter(([k])=>st.stages[k]);
-  return '<p class="bphint">The same blueprint three times, one square per need, each step in the same place. Squares with a ring are needs where the judge and the agent disagree. Choose a square to follow that need through every room.</p><div class="cmpgrid">'+SRC.map(src=>'<section class="cmp" aria-label="'+esc(src.name)+'"><h3>'+esc(src.name)+'</h3><p class="gr">'+esc(src.q)+'</p><div class="cmpcols">'+cols.map(([k,name])=>'<div><span class="gr">'+esc(name)+'</span>'+S2.filter(x=>x.s.stage===k).map(x=>{const ns=x.needs.filter(ok);if(!ns.length)return '';return '<div class="cmprow" title="'+esc(x.s.t)+'">'+ns.map(n=>{const i=D.needs.indexOf(n);return '<button type="button" class="sq c-'+src.val(n)+(disagree(n)?' dis':'')+(csel===i?' on':'')+'" data-cn="'+i+'" aria-label="'+esc(n.t)+': '+esc((src.key.find(z=>z[0]===src.val(n))||['',''])[1])+'"></button>'}).join('')+'</div>'}).join('')+'</div>').join('')+'</div><p class="cmpkey">'+src.key.map(([c,l])=>'<span><i class="sq c-'+c+'"></i>'+l+'</span>').join('')+'</p></section>').join('')+'</div>'};
+ let csel=null,csort='dis';const cexp=new Set();
+ const gramName=n=>{const v=SRC[2].val(n);return (v==='cond'||v==='edge')?n.gram.c.join(' + '):SRC[2].key[v]};
+ const tally=(ns,src)=>{const c={};ns.forEach(n=>{const v=src.val(n);c[v]=(c[v]||0)+1});
+  return Object.keys(src.key).filter(k=>c[k]).map(k=>'<span class="cx-t"><i class="sq c-'+k+'" aria-hidden="true"></i>'+c[k]+' '+esc(src.key[k].toLowerCase())+'</span>').join('')};
+ const cmpRows=()=>{const xs=S2.filter(x=>st.stages[x.s.stage]).map(x=>({x,ns:x.needs.filter(ok)})).filter(r=>r.ns.length);
+  xs.forEach(r=>{r.dis=r.ns.filter(disagree).length;r.pr=Math.min(...r.ns.map(n=>n.prio?n.prio[0]:1e9))});
+  if(csort==='dis')xs.sort((a,b)=>b.dis-a.dis||a.x.i-b.x.i);else if(csort==='prio')xs.sort((a,b)=>a.pr-b.pr||a.x.i-b.x.i);
+  return xs};
+ const cmpHtml=()=>{const rows=cmpRows(),nd=rows.reduce((a,r)=>a+r.dis,0),ns=rows.filter(r=>r.dis).length;
+  return '<p class="bphint">One row per journey step, read across: what the judge says, what the agent shopper found on the live pages, the kind of failure, and where the step ranks. The judge and the agent disagree on <b>'+nd+' needs</b> in '+ns+' steps. Open a step to see its needs; choose a need to follow it through every room.</p>'+
+  '<div class="cx-sort" role="group" aria-label="Order the rows"><span class="lab">Order</span>'+[['dis','Disagreements first'],['prio','Priority'],['step','Journey order']].map(([k,l])=>'<button type="button" data-csort="'+k+'" aria-pressed="'+(csort===k)+'">'+l+'</button>').join('')+'</div>'+
+  '<div class="scroll"><table class="cx"><colgroup><col class="c1"><col><col><col><col class="c5"><col class="c6"></colgroup><thead><tr><th scope="col">Step</th>'+SRC.map(x=>'<th scope="col">'+esc(x.name)+'<span class="gr">'+esc(x.q)+'</span></th>').join('')+'<th scope="col" class="num">Priority<span class="gr">best rank</span></th><th scope="col">Sources agree?</th></tr></thead>'+
+  rows.map(r=>{const o=cexp.has(r.x.i);
+   return '<tbody><tr class="cx-step'+(r.dis?' cx-dis':'')+'"><th scope="row"><button type="button" data-cx="'+r.x.i+'" aria-expanded="'+o+'"><span class="cx-arr" aria-hidden="true">'+(o?'▾':'▸')+'</span><span class="no">Step '+(r.x.i+1)+' · '+esc(SL[r.x.s.stage])+'</span><b>'+esc(r.x.s.t)+'</b><span class="gr">'+r.ns.length+' need'+(r.ns.length>1?'s':'')+'</span></button></th>'+
+   SRC.map(x=>'<td>'+tally(r.ns,x)+'</td>').join('')+'<td class="num">'+(r.pr<1e9?'#'+r.pr:'<span class="gr">not ranked</span>')+'</td><td>'+(r.dis?'<span class="cx-no">'+r.dis+' disagree</span>':'Yes')+'</td></tr>'+
+   (o?r.ns.map(n=>{const i=D.needs.indexOf(n);return '<tr class="cx-need'+(csel===i?' on':'')+'"><th scope="row"><button type="button" data-cn="'+i+'" aria-pressed="'+(csel===i)+'">'+esc(n.t)+'</button></th>'+
+    SRC.map(x=>{const v=x.val(n);return '<td><i class="sq c-'+v+'" aria-hidden="true"></i>'+esc(x.k==='gram'?gramName(n):x.key[v])+'</td>'}).join('')+
+    '<td class="num">'+(n.prio?'#'+n.prio[0]:'<span class="gr">not ranked</span>')+'</td><td>'+(disagree(n)?'<span class="cx-no">No</span>':n.agent?'Yes':'<span class="gr">Agent not run</span>')+'</td></tr>'}).join(''):'')+'</tbody>'}).join('')+'</table></div>'};
  const tlink=(room,label)=>'<button type="button" class="tgo" data-go="'+room+'">'+label+' ›</button>';
  const threadHtml=n=>{const S0=D.steps[n.step]||{t:''},row=(ok2,room,body,go)=>'<li class="'+(ok2?'':'miss')+'"><span class="tdot"></span><p class="gr">'+room+'</p>'+body+(go||'')+'</li>';
   const sig=CONFS.has(n.t)?'<p>Confirmed by a signal on the Signal desk.</p>':n.signal?'<p>Raised by the signal “'+esc(n.signal)+'”.</p>':'<p class="gr">No signal yet. Nothing in the signals points to this need.</p>';
@@ -1114,11 +1150,14 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
    row(true,'Next step',(n.prio?'<p><b>Priority '+n.prio[0]+' of '+n.prio[2]+'</b>, worth about £'+Math.round(n.prio[1]).toLocaleString('en-GB')+' a month.</p>':'')+nx,n.prio?tlink('first/top','See the priorities'):'')+'</ol>'};
  const drawCmp=()=>{const el=document.getElementById('bpcmp');if(!el||el.hidden)return;el.innerHTML=cmpHtml();
   if(csel!=null&&D.needs[csel]){side.innerHTML=threadHtml(D.needs[csel]);side.hidden=false;box.classList.add('open')}};
- document.getElementById('bp2d').addEventListener('click',e=>{const q=e.target.closest('[data-cn]');if(q){csel=+q.dataset.cn;drawCmp();return}
+ document.getElementById('bp2d').addEventListener('click',e=>{const fx=sel=>{const b=document.querySelector('#bpcmp '+sel);if(b)b.focus()};
+  const xb=e.target.closest('[data-cx]');if(xb){const i=+xb.dataset.cx;if(cexp.has(i))cexp.delete(i);else cexp.add(i);drawCmp();fx('[data-cx="'+i+'"]');return}
+  const sb=e.target.closest('[data-csort]');if(sb){csort=sb.dataset.csort;drawCmp();fx('[data-csort="'+csort+'"]');return}
+  const q=e.target.closest('[data-cn]');if(q){csel=+q.dataset.cn;drawCmp();fx('[data-cn="'+csel+'"]');return}
   const g=e.target.closest('[data-go]');if(g){try{parent.postMessage({roomsGo:g.dataset.go,need:''},PMO)}catch(x){}return}
   if(e.target.closest('#bpside .x')&&csel!=null&&!document.getElementById('bpcmp').hidden){csel=null;side.hidden=true;box.classList.remove('open');drawCmp()}});
  const prioBar=()=>D.prio_top&&D.prio_top.length?'<div class="prioline"><b>Do first:</b> '+D.prio_top.map((r,i)=>'<span>'+(i+1)+'. '+esc(r.do||r.t)+' <i>£'+Math.round(r.v).toLocaleString('en-GB')+'/month</i></span>').join('')+'<button type="button" class="tgo" data-go="first/top">All priorities ›</button></div>':'';
- main.innerHTML=prioBar()+bar()+'<div id="bpnew"></div><div class="bpcols" id="bpcols"></div><p class="bphint">Choose a step to read its needs and the judge\'s reasons. Compare sources shows the judge, the agent and the grammar side by side.</p>';draw2();
+ main.innerHTML=prioBar()+bar()+'<div id="bpnew"></div><div class="bpcols" id="bpcols"></div><p class="bphint">Choose a step to read its needs and the judge\'s reasons. Compare sources reads the judge, the agent shopper and the grammar across one table.</p>';draw2();
  main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.st){st.stages[b.dataset.st]=st.stages[b.dataset.st]?0:1;if(!Object.values(st.stages).some(Boolean))st.stages[b.dataset.st]=1;b.setAttribute('aria-pressed',!!st.stages[b.dataset.st]);draw2();return}
   if(b.hasAttribute('data-gaps')){st.gaps=!st.gaps;b.setAttribute('aria-pressed',st.gaps);draw2();return}
