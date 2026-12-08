@@ -1,0 +1,753 @@
+[
+ {
+  "id": "grinder",
+  "title": "“quiet grinder” keeps returning nothing",
+  "sources": [
+   "Internal search",
+   "Zero-result queries",
+   "Support contacts"
+  ],
+  "trace": [
+   {
+    "k": "Internal search",
+    "t": "“quiet grinder”, “grinder decibels” and “grinder noise”: 64 searches in four weeks, up from 9. All three return zero results."
+   },
+   {
+    "k": "Support contacts",
+    "t": "Five emails in a fortnight asking how loud the burr grinder is. Two mention flats or early mornings."
+   },
+   {
+    "k": "Analytics",
+    "t": "Burr grinder product page: add-to-basket rate flat at 3.1%."
+   }
+  ],
+  "triage": {
+   "ask": "Before reading anything into it, check what else could explain it.",
+   "checks": [
+    [
+     "Timing",
+     "The rise starts in week 1 and keeps climbing. No campaign or press mention that week."
+    ],
+    [
+     "Segment",
+     "Mostly mobile, mostly evening and early morning, all regions."
+    ],
+    [
+     "Instrumentation",
+     "Search logging unchanged since March."
+    ],
+    [
+     "Releases",
+     "Nothing shipped to search or the product page this month."
+    ]
+   ],
+   "q": "What do you do with it?",
+   "opts": [
+    {
+     "t": "Act now: a new question is growing and the shop has no answer for it.",
+     "ok": true,
+     "fb": "Three sources point the same way and the checks rule out a tracking or release artefact. It is worth interpreting now."
+    },
+    {
+     "t": "Wait: add-to-basket is flat, so nothing is wrong.",
+     "fb": "A flat conversion rate is not proof of no harm. The people who give up after a zero-result search never reach the basket, so the metric that would show the loss cannot see them.",
+     "mis": "Absence of a drop is not absence of a problem"
+    },
+    {
+     "t": "Ignore it: 64 searches is too few to matter.",
+     "fb": "Volume is low, but it grew sevenfold with no release or campaign behind it, and support hears the same question. Small and growing is the profile of a real weak signal.",
+     "mis": "Dismissing a weak signal for its size"
+    }
+   ]
+  },
+  "interpret": {
+   "q": "Which reading do you take forward?",
+   "opts": [
+    {
+     "t": "Shoppers need the noise level before buying, and nothing on the site gives it.",
+     "ok": true,
+     "fb": "This reading accounts for all three sources: the searches, the emails, and the context in them (flats, early mornings)."
+    },
+    {
+     "t": "The search engine is broken for appliance terms.",
+     "fb": "Other appliance searches return results. This reading explains one source and ignores the support emails.",
+     "mis": "Explaining one source and ignoring the others"
+    },
+    {
+     "t": "Customers are complaining that the grinder is too loud.",
+     "fb": "Nobody who wrote in owns the grinder yet. Reading a pre-purchase question as a product complaint sends the work to the wrong team.",
+     "mis": "Reading the question as a complaint"
+    }
+   ]
+  },
+  "probe": {
+   "q": "Which probe tests your reading best?",
+   "opts": [
+    {
+     "t": "Check the zero-result path: do these searchers leave the site, or find the grinder page another way?",
+     "ok": true,
+     "fb": "It can disprove the reading. If most searchers still reach the product page and buy, the missing figure matters less than it seems. Here, 70% left within the session."
+    },
+    {
+     "t": "Ask the support team whether noise questions sound familiar.",
+     "fb": "They will say yes; it is where one of the signals came from. Agreement between sources that share an origin is not confirmation.",
+     "mis": "Treating agreement as proof"
+    },
+    {
+     "t": "Run a survey asking shoppers whether noise matters to them.",
+     "fb": "Slow, and leading. Most people say yes to whether a property matters. The behaviour you already have is the better test."
+    }
+   ]
+  },
+  "decide": {
+   "q": "What is the move?",
+   "opts": [
+    {
+     "t": "Publish the measured noise level on the product page and in its structured data, and map the search terms to it.",
+     "ok": true,
+     "fb": "A specific, proportionate move. Structured data matters too: an AI assistant asked the same question will look for the figure there."
+    },
+    {
+     "t": "Redesign the coffee category to lead with specifications.",
+     "fb": "Far bigger than the evidence. One missing figure does not justify a category redesign.",
+     "mis": "Overreaction"
+    },
+    {
+     "t": "Escalate to the product team to make a quieter grinder.",
+     "fb": "There is no evidence the grinder is too loud, only that shoppers cannot find out how loud it is."
+    }
+   ]
+  },
+  "loop": "Watch the three search terms: they should start returning the product page within a week. Keep “zero-result queries for appliance properties” as a standing signal, because the next missing figure will show up there first.",
+  "map": {
+   "need": "How loud is the grinder at six in the morning in a small flat?",
+   "where": "Pre-purchase. No step answers it. Missing step: Check noise levels."
+  }
+ },
+ {
+  "id": "bpa",
+  "title": "Blender searches for “BPA”, and an agent order returned",
+  "sources": [
+   "Zero-result queries",
+   "Support contacts",
+   "Returns"
+  ],
+  "trace": [
+   {
+    "k": "Zero-result queries",
+    "t": "“BPA free blender”, “blender jug plastic”: 31 searches this month, zero results."
+   },
+   {
+    "k": "Returns",
+    "t": "One blender returned unopened. Reason given: “assistant ordered the wrong one, needed BPA-free”."
+   },
+   {
+    "k": "Support contacts",
+    "t": "Two chats asking what the blender jug is made of."
+   }
+  ],
+  "triage": {
+   "ask": "Check before you decide what this is worth.",
+   "checks": [
+    [
+     "Timing",
+     "Steady for three months, not a spike."
+    ],
+    [
+     "Segment",
+     "Searches spread across devices; the return came from an order placed through an AI assistant."
+    ],
+    [
+     "Instrumentation",
+     "No changes."
+    ],
+    [
+     "Releases",
+     "None."
+    ]
+   ],
+   "q": "What do you do with it?",
+   "opts": [
+    {
+     "t": "Act now: the missing fact is already causing a wrong order.",
+     "ok": true,
+     "fb": "The return shows the gap has a cost, and the agent order shows who pays it: an assistant filled the blank with a guess."
+    },
+    {
+     "t": "Later: one return is an anecdote.",
+     "fb": "On its own, yes. But it sits next to three months of steady searches and support questions about the same fact.",
+     "mis": "Judging each source alone"
+    },
+    {
+     "t": "Ignore it: the return was the assistant's mistake, not ours.",
+     "fb": "The assistant could only choose with the facts the shop published. A blank field is the shop's to fill.",
+     "mis": "Blaming the agent"
+    }
+   ]
+  },
+  "interpret": {
+   "q": "Which reading do you take forward?",
+   "opts": [
+    {
+     "t": "The jug material is missing from the product data, so people and assistants cannot check it.",
+     "ok": true,
+     "fb": "It explains the searches, the chats and the agent's wrong order with one cause."
+    },
+    {
+     "t": "Shoppers distrust plastic blenders in general.",
+     "fb": "Broader than the evidence. Nobody asked for glass; they asked what this jug is made of."
+    },
+    {
+     "t": "The assistant platform is unreliable.",
+     "fb": "It may be, but the other two sources involve no assistant at all.",
+     "mis": "Explaining one source and ignoring the others"
+    }
+   ]
+  },
+  "probe": {
+   "q": "Which probe tests your reading best?",
+   "opts": [
+    {
+     "t": "Ask an AI assistant to buy a BPA-free blender from Larkhob and see what it can verify.",
+     "ok": true,
+     "fb": "A direct test that can fail: if the assistant finds the material, the reading is wrong. It cannot: the field is empty in the product feed."
+    },
+    {
+     "t": "Count how many blenders sold this month.",
+     "fb": "Sales volume does not say whether the material is findable."
+    }
+   ]
+  },
+  "decide": {
+   "q": "What is the move?",
+   "opts": [
+    {
+     "t": "Add the jug material and BPA status to the page, the product feed and the structured data, then retest with the assistant.",
+     "ok": true,
+     "fb": "Fixes the gap for people and agents at once, and the retest closes the loop."
+    },
+    {
+     "t": "Add a line to the FAQ page.",
+     "fb": "People might find it; an agent reading the product data will not. The fact has to live where the product lives.",
+     "mis": "Fixing it for people only"
+    }
+   ]
+  },
+  "loop": "Re-run the assistant purchase monthly. Track returns whose reason mentions an assistant: it is a new kind of signal, and it will grow.",
+  "map": {
+   "need": "Is the blender jug BPA-free?",
+   "where": "Pre-purchase. No step answers it. Missing step: Check BPA-free status. Critical: an agent would act on it anyway."
+  }
+ },
+ {
+  "id": "error",
+  "title": "Mobile checkout exits up at the details step",
+  "sources": [
+   "Analytics",
+   "Session recordings",
+   "Support contacts"
+  ],
+  "trace": [
+   {
+    "k": "Analytics",
+    "t": "Mobile exits at “Your details” up from 18% to 24% over three weeks. Desktop unchanged."
+   },
+   {
+    "k": "Session recordings",
+    "t": "Several sessions show the Continue button pressed three or four times, then the tab closed."
+   },
+   {
+    "k": "Support contacts",
+    "t": "“It says something is wrong but not what.” Two contacts mention voice control."
+   }
+  ],
+  "triage": {
+   "ask": "Check before you decide what this is worth.",
+   "checks": [
+    [
+     "Timing",
+     "Starts the week the new address lookup shipped."
+    ],
+    [
+     "Segment",
+     "Mobile only. Concentrated among people using larger text sizes and voice control."
+    ],
+    [
+     "Instrumentation",
+     "Unchanged."
+    ],
+    [
+     "Releases",
+     "Address lookup released three weeks ago."
+    ]
+   ],
+   "q": "What do you do with it?",
+   "opts": [
+    {
+     "t": "Act now, and look closely at the release.",
+     "ok": true,
+     "fb": "A real rise with a plausible cause in the same week. The segment detail matters: it points to an access barrier, not a general dip."
+    },
+    {
+     "t": "Roll back the address lookup immediately.",
+     "fb": "Premature. The timing is suggestive, but you have not yet read the sources together. The release may be the cause or a coincidence.",
+     "mis": "Blaming the latest release before evidence narrows"
+    }
+   ]
+  },
+  "interpret": {
+   "q": "Which reading do you take forward?",
+   "opts": [
+    {
+     "t": "Errors on the details form are not tied to a field, so people who cannot see the whole form, or who use voice control, cannot find what to fix.",
+     "ok": true,
+     "fb": "It explains the repeated presses, the support wording and the segment."
+    },
+    {
+     "t": "Mobile shoppers are less committed and abandon more.",
+     "fb": "That would not explain a rise from one week, or the support wording.",
+     "mis": "A general story that fits any dip"
+    }
+   ]
+  },
+  "probe": {
+   "q": "Which probe tests your reading best?",
+   "opts": [
+    {
+     "t": "Complete checkout on a phone with large text and with voice control, entering one wrong field on purpose.",
+     "ok": true,
+     "fb": "It can disprove the reading. Here it confirms it: the message appears at the top, out of view, and names no field."
+    },
+    {
+     "t": "A/B test two colours for the error message.",
+     "fb": "Tests the wrong thing. The problem is what the message says and where, not how it looks."
+    }
+   ]
+  },
+  "decide": {
+   "q": "What is the move?",
+   "opts": [
+    {
+     "t": "Tie each error to its field, move focus to the first one, and say what to fix. Treat it as an accessibility defect.",
+     "ok": true,
+     "fb": "Proportionate and specific. It also meets WCAG 3.3.1 (error identification)."
+    },
+    {
+     "t": "Add a chat button to the checkout.",
+     "fb": "Shifts the work to the shopper and to support. The form should say what is wrong.",
+     "mis": "Adding a channel instead of fixing the step"
+    }
+   ]
+  },
+  "loop": "Watch mobile exits at the details step return towards 18%. Keep “repeated presses on Continue” as a standing signal in the recordings.",
+  "map": {
+   "need": "The error message says something is wrong but not which field.",
+   "where": "During purchase. No step answers it. Missing step: Identify the error field. Critical: an access need."
+  }
+ },
+ {
+  "id": "dip",
+  "title": "Cookware conversion fell 15% overnight",
+  "sources": [
+   "Analytics"
+  ],
+  "trace": [
+   {
+    "k": "Analytics",
+    "t": "Cookware conversion down 15% from Tuesday, all devices, all regions, at once."
+   }
+  ],
+  "triage": {
+   "ask": "Check before you decide what this is worth.",
+   "checks": [
+    [
+     "Timing",
+     "A step change overnight, not a slope."
+    ],
+    [
+     "Segment",
+     "Every device, every region, every traffic source, equally."
+    ],
+    [
+     "Instrumentation",
+     "The tag manager was updated on Monday evening. The purchase event now fires on the confirmation page only after a delay."
+    ],
+    [
+     "Releases",
+     "No site release."
+    ]
+   ],
+   "q": "What do you do with it?",
+   "opts": [
+    {
+     "t": "Treat it as a measurement problem: fix the tracking, then look again.",
+     "ok": true,
+     "fb": "An overnight drop across every segment, the night after a tracking change, is the profile of an instrumentation fault, not of shoppers changing their minds."
+    },
+    {
+     "t": "Act now: a 15% drop in a core category is an emergency.",
+     "fb": "It would be, if it were real. Orders in the order system are flat; only the analytics count fell.",
+     "mis": "Trusting a number before checking how it is made"
+    }
+   ]
+  },
+  "interpret": {
+   "q": "Which reading do you take forward?",
+   "opts": [
+    {
+     "t": "No change in behaviour. The analytics stopped counting some purchases.",
+     "ok": true,
+     "fb": "Confirmed by comparing with the order system, which is the source of truth for sales."
+    },
+    {
+     "t": "A competitor launched a sale.",
+     "fb": "That would show as a slope and vary by traffic source. It would not fall equally everywhere overnight."
+    }
+   ]
+  },
+  "probe": {
+   "q": "Which probe tests your reading best?",
+   "opts": [
+    {
+     "t": "Compare analytics purchases with orders in the order system for the same days.",
+     "ok": true,
+     "fb": "If orders also fell, the reading is wrong. They did not."
+    },
+    {
+     "t": "Watch session recordings of cookware visitors.",
+     "fb": "They would show normal behaviour and leave you guessing why the number fell."
+    }
+   ]
+  },
+  "decide": {
+   "q": "What is the move?",
+   "opts": [
+    {
+     "t": "Fix the tag, annotate the dashboard, and make no change to the shop.",
+     "ok": true,
+     "fb": "Deliberate non-action on the shop is the right move. Annotating stops someone reading the dip as real next quarter."
+    },
+    {
+     "t": "Run a cookware promotion to recover the loss.",
+     "fb": "Spending money to fix a number that was never real.",
+     "mis": "Acting on an artefact"
+    }
+   ]
+  },
+  "loop": "Add an alert when analytics purchases and order-system orders differ by more than 5% in a day.",
+  "map": null,
+  "note": "Noise. Nothing in the Intent map explains this, because nothing happened to shoppers."
+ },
+ {
+  "id": "copper",
+  "title": "One furious review of the copper range",
+  "sources": [
+   "Verbatim feedback"
+  ],
+  "trace": [
+   {
+    "k": "Verbatim feedback",
+    "t": "“Three times the price of steel and it tarnished in a week. Pure vanity. Never again.” One star."
+   }
+  ],
+  "triage": {
+   "ask": "Check before you decide what this is worth.",
+   "checks": [
+    [
+     "Timing",
+     "A single review, Thursday."
+    ],
+    [
+     "Segment",
+     "One customer."
+    ],
+    [
+     "Instrumentation",
+     "Not relevant."
+    ],
+    [
+     "Releases",
+     "None."
+    ],
+    [
+     "Other sources",
+     "No similar reviews, returns or contacts about copper this quarter."
+    ]
+   ],
+   "q": "What do you do with it?",
+   "opts": [
+    {
+     "t": "Note it and watch for a second source: no action yet.",
+     "ok": true,
+     "fb": "One vivid voice is not a pattern. Keep it in view; if tarnish complaints recur, it becomes a signal."
+    },
+    {
+     "t": "Act now: rewrite the copper pages to manage expectations.",
+     "fb": "One review, however vivid, is a single anomaly. Acting on it rewrites the shop around one customer.",
+     "mis": "Treating a single anomaly as insight"
+    }
+   ]
+  },
+  "interpret": {
+   "q": "If a second source appears, which reading would you test?",
+   "opts": [
+    {
+     "t": "Owners are not told that copper tarnishes and how to care for it.",
+     "ok": true,
+     "fb": "A care-information gap, testable against returns and care-page visits."
+    },
+    {
+     "t": "The copper range is overpriced.",
+     "fb": "Price is the review's emotion, not its evidence. Tarnish is the testable part."
+    }
+   ]
+  },
+  "probe": {
+   "q": "Which probe would test it?",
+   "opts": [
+    {
+     "t": "Check whether copper buyers reach the care guide before or after their first wash.",
+     "ok": true,
+     "fb": "It can disprove the reading: if most do read it in time, the gap is elsewhere."
+    },
+    {
+     "t": "Reply to the reviewer and ask what went wrong.",
+     "fb": "Good service, weak evidence: you will hear more about one case."
+    }
+   ]
+  },
+  "decide": {
+   "q": "What is the move, today?",
+   "opts": [
+    {
+     "t": "Deliberate non-action, with a named trigger: act if a second source appears.",
+     "ok": true,
+     "fb": "Non-action is a decision when it is written down with what would change it."
+    },
+    {
+     "t": "Discount the copper range.",
+     "fb": "A commercial decision made on one review.",
+     "mis": "Overreaction"
+    }
+   ]
+  },
+  "loop": "Watch copper returns and care-page visits monthly. Close this ticket only if nothing recurs in a quarter.",
+  "map": {
+   "need": "Do I need a special cleaner for copper, or will lemon and salt do?",
+   "where": "Related but not the same: the map has a care question about copper, closest to “Clean and care”. The review alone does not prove the gap."
+  }
+ },
+ {
+  "id": "silence",
+  "title": "No one has asked about an accessible manual",
+  "sources": [
+   "Zero signal"
+  ],
+  "trace": [
+   {
+    "k": "Support contacts",
+    "t": "Zero contacts about manuals in accessible formats this year."
+   },
+   {
+    "k": "Internal search",
+    "t": "Zero searches for “accessible manual”, “large print” or “screen reader manual”."
+   }
+  ],
+  "triage": {
+   "ask": "Check before you decide what this silence means.",
+   "checks": [
+    [
+     "Timing",
+     "Silent all year."
+    ],
+    [
+     "Segment",
+     "Who would ask? People who cannot read the PDF manual, which ships only as a scanned image."
+    ],
+    [
+     "Instrumentation",
+     "Search and support logging work."
+    ],
+    [
+     "Channels",
+     "Support is reached through a contact form that is itself hard to use with a screen reader."
+    ]
+   ],
+   "q": "What do you do with it?",
+   "opts": [
+    {
+     "t": "Treat the silence as unexplained, not as an answer, and plan a scheduled study.",
+     "ok": true,
+     "fb": "The people with this need are the ones least able to reach the channels you are listening to. Signal from the wrong users cannot tell you why the right ones are silent."
+    },
+    {
+     "t": "Close it: no demand means no need.",
+     "fb": "Silence from people who cannot get through is not evidence of no need.",
+     "mis": "Signal from the wrong users"
+    }
+   ]
+  },
+  "interpret": {
+   "q": "Which reading do you take forward?",
+   "opts": [
+    {
+     "t": "The need may exist but cannot surface, because the manual and the contact route are both inaccessible.",
+     "ok": true,
+     "fb": "A reading about the listening, not the listeners. It can only be tested by asking the right people directly."
+    },
+    {
+     "t": "Disabled shoppers do not buy kitchen appliances from Larkhob.",
+     "fb": "An assumption that the silence cannot support, and one that excludes the people concerned.",
+     "mis": "Filling silence with a convenient story"
+    }
+   ]
+  },
+  "probe": {
+   "q": "Which probe tests it?",
+   "opts": [
+    {
+     "t": "Recruit screen reader and low-vision users for a short task study: find and use the manual.",
+     "ok": true,
+     "fb": "This is the framework's own advice when the signal comes from the wrong users: run a scheduled study rather than wait for more signal."
+    },
+    {
+     "t": "Add a survey question to the support form.",
+     "fb": "It reaches only the people who can already use the form.",
+     "mis": "Listening harder in the same place"
+    }
+   ]
+  },
+  "decide": {
+   "q": "What is the move?",
+   "opts": [
+    {
+     "t": "Run the study, and meanwhile publish manuals as tagged, accessible documents.",
+     "ok": true,
+     "fb": "The second half needs no study: an image-only PDF fails accessibility requirements whatever the demand."
+    },
+    {
+     "t": "Wait until someone asks.",
+     "fb": "They have been unable to ask.",
+     "mis": "Waiting for a signal that cannot come"
+    }
+   ]
+  },
+  "loop": "Track manual downloads by format once accessible versions exist, and add the contact form to the accessibility backlog.",
+  "map": {
+   "need": "The manual PDF doesn't work with my screen reader.",
+   "where": "Post-purchase. No step answers it. Missing step: Get an accessible manual. Critical: an access need."
+  }
+ },
+ {
+  "id": "repairs",
+  "title": "Repair claims stop at the receipt request",
+  "sources": [
+   "Analytics",
+   "Support contacts",
+   "Verbatim feedback"
+  ],
+  "trace": [
+   {
+    "k": "Analytics",
+    "t": "Of 58 repair claims started from the Help page this quarter, 41 stopped at the step asking for the original receipt."
+   },
+   {
+    "k": "Support contacts",
+    "t": "Seven emails asking where to buy replacement burrs for the grinder."
+   },
+   {
+    "k": "Verbatim feedback",
+    "t": "“Why do you need a receipt? You sent me the order email.”"
+   }
+  ],
+  "triage": {
+   "ask": "Check before you decide what this is worth.",
+   "checks": [
+    [
+     "Timing",
+     "Steady since the repair partner took over claims in March."
+    ],
+    [
+     "Segment",
+     "Mostly electrical items, grinders and espresso machines, six to eighteen months after purchase."
+    ],
+    [
+     "Instrumentation",
+     "The partner's form reports each step, and its counts match the partner's own records."
+    ],
+    [
+     "Releases",
+     "The claim form moved to the partner's website in March."
+    ]
+   ],
+   "q": "What do you do with it?",
+   "opts": [
+    {
+     "t": "Act now: most claims stop at one step, and the drop dates from a known change.",
+     "ok": true,
+     "fb": "Three sources point at the same place, and the change in March explains when it started. Worth interpreting now."
+    },
+    {
+     "t": "Leave it: repair claims are the partner's business, not Larkhob's.",
+     "fb": "The customer bought from Larkhob and started from Larkhob's Help page. When the claim stops, it is Larkhob's customer who is stuck.",
+     "mis": "Treating a handover as someone else's problem"
+    }
+   ]
+  },
+  "interpret": {
+   "q": "Which reading do you take forward?",
+   "opts": [
+    {
+     "t": "The partner cannot see Larkhob's orders, so customers must prove a purchase Larkhob already holds, and spare parts sit outside the service altogether.",
+     "ok": true,
+     "fb": "It explains the drop at the receipt step, the feedback and the spares emails with one picture of the service."
+    },
+    {
+     "t": "Customers are trying to claim for damage the guarantee does not cover.",
+     "fb": "Then they would stop later, at the assessment, not at the receipt request.",
+     "mis": "Assuming bad faith"
+    }
+   ]
+  },
+  "probe": {
+   "q": "Which probe tests your reading best?",
+   "opts": [
+    {
+     "t": "Put a test claim for a real Larkhob order through the partner's form and see what it can look up.",
+     "ok": true,
+     "fb": "It can disprove the reading: if the partner finds the order by its number, the problem is elsewhere. It cannot."
+    },
+    {
+     "t": "Ask the partner whether its form is easy to use.",
+     "fb": "They will say yes, and the form does work. The question is what it can see.",
+     "mis": "Asking the owner of a step to judge it"
+    }
+   ]
+  },
+  "decide": {
+   "q": "What is the move?",
+   "opts": [
+    {
+     "t": "Send the order record with each claim, offer a prepaid label or a swap, and start selling burrs.",
+     "ok": true,
+     "fb": "Each move answers one part of the reading: the handover, the cost of sending it, and the step the service does not offer."
+    },
+    {
+     "t": "Rewrite the warranty page so the receipt rule is clearer.",
+     "fb": "Clearer words about a requirement that should not exist.",
+     "mis": "Fixing the explanation instead of the condition"
+    }
+   ]
+  },
+  "loop": "Watch the share of claims stopping at the receipt step. If the drop moves to the postage step next, the second barrier has surfaced. Keep searches for spare parts as a standing signal.",
+  "map": {
+   "need": "I lost the receipt. Is the guarantee still valid?",
+   "where": "Post-purchase. No step answers it. Missing step: Check guarantee without receipt."
+  },
+  "grammar": {
+   "reading": "Exchange + Threshold, then Edge",
+   "why": "The order record does not pass to the repair partner, so the customer meets a Threshold, proof first and then cost. With no spare parts on sale, the service stops before the need does.",
+   "url": "https://alessandrozulberti.com/framework-user-experience/blueprint-grammar/"
+  }
+ }
+]

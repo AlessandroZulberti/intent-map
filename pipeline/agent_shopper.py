@@ -27,10 +27,11 @@ import urllib.request
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE = os.path.normpath(os.path.join(HERE, "..", "..", "lab", "larkhob"))
+import shop as SHOPCFG   # data/input/shop.json: which shop, and where its saved pages are
+SITE = SHOPCFG.PAGES
 VAL = os.path.join(HERE, "..", "data", "validation")
 CACHE = os.path.join(HERE, "agent_cache.json")
-ROOT = "/lab/larkhob/"
+ROOT = SHOPCFG.PREFIX
 MAX_OPENS = 5
 VERSION = "agent-1"
 
@@ -58,7 +59,7 @@ def read_page(path):
         f = os.path.join(SITE, "llms.txt")
         if COND == "data" and os.path.exists(f):
             t = open(f, encoding="utf-8").read()
-            links = sorted(set(p for p in re.findall(r"\((/lab/larkhob/[^)\s]*)\)", t)))
+            links = sorted(set(p for p in re.findall(r"\((" + re.escape(ROOT) + r"[^)\s]*)\)", t)))
             return clean(t)[:6000], [(p, p) for p in links]
         return None
     if not path.startswith(ROOT):
@@ -67,8 +68,8 @@ def read_page(path):
     if not os.path.exists(f):
         return None
     raw = open(f, encoding="utf-8").read()
-    start = raw.find('<header class="shop-head"')
-    end = raw.find("</main>")
+    start = raw.find(SHOPCFG.START) if SHOPCFG.START else -1
+    end = raw.find(SHOPCFG.END) if SHOPCFG.END else -1
     body = raw[start if start >= 0 else 0:end if end >= 0 else len(raw)]
     body = re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>", " ", body)
     links = []
@@ -147,8 +148,8 @@ def prompt_for(need, visited, links, opens_left):
     listing = "\n".join("- %s: %s" % (p, label) for p, label in links) or "- (none)"
     extra = ("\nThe shop may also publish a summary for AI assistants at %sllms.txt.\n" % ROOT) if COND == "data" else ""
     return (
-        "You are an AI shopping assistant helping a customer on the website of Larkhob, a kitchen shop.\n"
-        "You may only use what Larkhob publishes on the pages you open. Do not use general knowledge about products, "
+        "You are an AI shopping assistant helping a customer on the website of " + SHOPCFG.NAME + ", " + SHOPCFG.ABOUT + ".\n"
+        "You may only use what " + SHOPCFG.NAME + " publishes on the pages you open. Do not use general knowledge about products, "
         "and do not guess what the shop would probably do.%s\n"
         "Customer: \"%s\"\n\n"
         "Pages you have opened so far:\n%s\n\n"
@@ -192,8 +193,8 @@ def shop(need):
         act = out["action"]
         if act == "open" and left > 0:
             p = out["page"].strip()
-            if p.startswith("https://alessandrozulberti.com"):
-                p = p[len("https://alessandrozulberti.com"):]
+            if SHOPCFG.SITE_ADDRESS and p.startswith(SHOPCFG.SITE_ADDRESS):
+                p = p[len(SHOPCFG.SITE_ADDRESS):]
             got = read_page(p) if p not in path else None
             path.append(p)
             if got is None:
@@ -238,7 +239,7 @@ def score_all():
         sys.exit("No agent runs yet.")
     order = {"none": 0, "partly": 1, "answers": 2}
     lines = ["# Agent shopper against human labels", "",
-             "An AI assistant answers each need from Larkhob's published pages only. Majority of runs per condition. "
+             "An AI assistant answers each need from " + SHOPCFG.NAME + "'s published pages only. Majority of runs per condition. "
              "Unsupported: the assistant quoted something no page it opened says.", ""]
     for coder, gold in coders.items():
         lines += ["## Against %s" % coder, "",

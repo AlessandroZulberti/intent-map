@@ -31,6 +31,7 @@ import numpy as np
 from sklearn.cluster import AgglomerativeClustering
 from sklearn.manifold import TSNE
 
+import shop as SHOPCFG
 from larkhob_data import CALIB, STEPS, NEEDS, NEED_LENS, STEP_TYPE, CATS, ACC, STEP_QUESTIONS, OVERRIDES, FROM_SIGNAL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -187,7 +188,7 @@ def judge(need, options):
     listing = "\n".join("%d. %s: %s Questions it answers: %s" % (k + 1, s[1], s[2], STEP_QUESTIONS[s[1]])
                         for k, s in enumerate(options))
     prompt = (
-        "You are a strict reviewer of a shop's customer journey. The shop is Larkhob, a kitchen brand.\n\n"
+        "You are a strict reviewer of a shop's customer journey. The shop is " + SHOPCFG.NAME + ", " + SHOPCFG.ABOUT + ".\n\n"
         "Rule: a step ANSWERS a need only if the specific information or action the customer needs is a normal, "
         "explicit part of that step. Sharing a topic or a word is not enough. If a typical version of the step would "
         "leave the customer still asking their question, it does not answer it. When unsure, choose \"none\".\n"
@@ -312,7 +313,7 @@ def main():
         only = {g["need"] for g in gold["holdout"]}
         missing = only - set(need_texts)
         if missing:
-            sys.exit("%d held-out needs are not in larkhob_data.py; was a need reworded?" % len(missing))
+            sys.exit("%d held-out needs are not in data/input/needs.csv; was a need reworded?" % len(missing))
     verdicts = []
     fails = 0
     print("Judging %d needs with %s..." % (n_needs, JUDGE_MODEL))

@@ -1,0 +1,44 @@
+stage,step,description,step_type,question
+pre,Work out what I actually need,Work out what kind of product does the job I have in mind before I start looking.,R,What kind of product do I need for this job? Where do I start?
+pre,Search for it,"Search the shop for something that does what I need, in my own words.",P,Do you sell something that does this? Can I find it by describing it?
+pre,Browse a category,Browse a category to see what exists and what the range looks like.,B,What is in this range? What are my options?
+pre,See what is new and popular,"See new arrivals, best sellers and what other people are buying.",B,What is new? What are other people buying?
+pre,Compare options,Compare two or three options side by side on features and price.,R,What is the difference between these models? Which one is better for me?
+pre,Check size and weight,"Check the size, weight and dimensions.",R,How big and how heavy is it? Will it fit the space I have?
+pre,Check materials and safety,"Check what it is made of and whether it is safe: coatings, plastics, oven and heat limits.",R,What is it made of? Is the coating or plastic safe? How hot can it go?
+pre,Check what it can do,"Check what it can handle and what it is for: capacity, settings, the foods and jobs it copes with, and what it is not designed to do.",R,"Will it do the job I have in mind? What can it handle, and what can't it?"
+pre,Read reviews,Read reviews and ratings from other customers who bought it.,R,What do other owners think of it after using it?
+pre,Check price and offers,"Check the price, any sale, discount or bundle offer.",H,"How much is it? Is it on sale, and is the offer real?"
+pre,Check it fits what I own,"Check it is compatible with the devices, accessories or kit I already own.",R,"Will it work with my cooker, machine or other kit?"
+pre,Find a gift,Find a gift for someone else within a budget.,O,What would make a good present within my budget?
+pre,Ask before buying,Ask the shop a question before buying and get an answer.,O,Can I ask someone at the shop a question before I buy?
+pre,Check delivery before committing,Check delivery cost and how quickly it will arrive before deciding.,O,How much is delivery and when will it arrive?
+during,Choose a variant,"Choose the colour, size or model variant I want.",P,"Which colour, size or model should I pick, and is it in stock?"
+during,Get told when it's back,"Find out whether an out-of-stock colour or size is coming back, sign up to be told, or learn that it has been discontinued.",P,Will it come back in stock? Can you tell me when it does? Has it been discontinued?
+during,Add engraving,Add personalisation or engraving with a name or message.,O,"Can I add a name or message, and see it before I pay?"
+during,Review the basket,"Review the basket, quantities and total before checkout.",R,Is my order right before I pay?
+during,Enter the address,Enter the delivery address and contact details.,O,"Where should it be delivered, and to whom?"
+during,Choose delivery speed,Choose standard or express delivery and a delivery date.,P,Which delivery option is fastest or cheapest?
+during,Use a discount code,Apply a discount or voucher code to the order.,H,Why does my code not work? How do I apply it?
+during,Check out as a guest,Check out without creating an account.,O,Can I buy without creating an account?
+during,Pay,Pay securely by card or wallet.,P,"How can I pay, and is my card safe?"
+during,Get confirmation,Get an order confirmation email with what I bought.,O,Has my order gone through? What did I order?
+during,Change or cancel an order,"Change or cancel an order after placing it, and know my right to cancel within 14 days.",O,Can I change or cancel my order? How long do I have to cancel?
+post,Track the delivery,Track the parcel and know when it will arrive.,,Where is my parcel? Why has it not arrived?
+post,Unbox and set up,Unbox the product and set it up for the first time.,,How do I set it up the first time?
+post,Learn to use it,Learn how to use it properly from instructions or a video.,W,How do I use it properly? Is there a guide or a video?
+post,Learn from guides and articles,"Learn skills and techniques from the brand's guides, articles and recipes, from first steps to more advanced use.",W,Is there a guide to help me get better at this? Where do I start?
+post,Clean and care,Clean it and look after it so it lasts.,W,How do I clean it and look after it so it lasts?
+post,Service and maintain,"Descale, re-proof, condition or service it so it keeps working well.",W,"How do I descale, season or service it?"
+post,Get help,Contact customer service when something is wrong with the order or product.,,Something is wrong. Who can help me?
+post,Return for a refund,Return it within the return window and get my money back.,,How do I send it back and get my money?
+post,Exchange it,Exchange it for a different size or colour.,,Can I swap it for a different size or colour?
+post,Repair under warranty,Get it repaired or replaced under the warranty.,W,Is this covered by the guarantee? Will you repair or replace it?
+post,Find out what went wrong,"Find out why it is wearing out, marked or not working, and whether that is normal, from the brand's help pages, other owners' reviews or outside experts.",W,"Why is it doing this? Is it normal, or is it faulty?"
+post,Get safety advice,"Find out whether it is still safe to use after damage, a fault or a strange smell, and what to do now.",W,Is it still safe to use? What should I do now?
+post,Fix damage myself,"Find out how to fix the damage myself, compare the products that do it, and buy what I need.",R,"Can I fix this myself, and what do I need to buy?"
+post,Send it to the brand for repair,"Send it to the brand's repair service, get a quote and a timescale, and get it back fixed.",W,"Can you repair it for me, and how much and how long?"
+post,Restore or value something old,"Get something old or handed down restored, valued or checked, and find out what that would cost.",W,Can this old one be restored or valued?
+post,Buy spares,"Buy spare parts, replacement cushions, filters or accessories for it.",W,Can I buy a replacement part for it?
+post,Reorder,Buy the same thing again quickly.,P,Can I buy the same one again quickly?
+post,Recycle it,Dispose of or recycle it at the end of its life.,,How do I get rid of it safely or recycle it?

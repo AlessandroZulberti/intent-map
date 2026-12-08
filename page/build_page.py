@@ -75,7 +75,7 @@ if os.path.exists(ap):
         if t_ in texts and "text" in g:
             texts[t_]["agent"] = g["text"]["o"]
 # Synthetic shoppers on each need (pipeline/synthetic_shopper.py --score, linked by data/need_states.json)
-sp, nsp = os.path.join(root, "data", "states_on_shop.json"), os.path.join(root, "data", "need_states.json")
+sp, nsp = os.path.join(root, "data", "states_on_shop.json"), os.path.join(root, "data", "input", "need_states.json")
 if os.path.exists(sp) and os.path.exists(nsp):
     tn = read_json(nsp).get("task_needs", {}).get("map", {})
     for pe in read_json(sp)["personas"]:
@@ -91,6 +91,17 @@ if os.path.exists(rp):
         if r["t"] in texts:
             texts[r["t"]]["prio"] = [r["rank"], r["value"][1], len(roi["needs"])]
     d["prio_top"] = [{"t": r["t"], "v": r["value"][1], "do": r["missing"]} for r in roi["needs"][:3]]
+# Categories and where each need came from: data/input/categories.csv and needs.csv
+import csv as _csv
+_in = os.path.join(root, "data", "input")
+with open(os.path.join(_in, "categories.csv"), encoding="utf-8-sig") as _f:
+    d["cats"] = {r["code"].strip(): {"n": r["category"].strip(), "d": (r.get("covers") or "").strip()} for r in _csv.DictReader(_f)}
+with open(os.path.join(_in, "needs.csv"), encoding="utf-8-sig") as _f:
+    _src = {r["need"].strip(): (r.get("source") or "invented").strip() for r in _csv.DictReader(_f)}
+d["sources"] = {}
+for n in d["needs"]:
+    k = "invented" if _src.get(n["t"], "invented") == "invented" else "real"
+    d["sources"][k] = d["sources"].get(k, 0) + 1
 d["frameworks"] = []
 for path in fws:
     f = read_json(path)

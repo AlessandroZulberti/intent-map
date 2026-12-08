@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import agent_shopper as A   # reuses the shop reader, the model call and the quote check
 
-STATES = os.path.join(HERE, "..", "data", "need_states.json")
+STATES = A.SHOPCFG.input_file("need_states.json")
 VAL = os.path.join(HERE, "..", "data", "validation")
 CACHE = os.path.join(HERE, "synthetic_cache.json")
 VERSION = "personas-1"
@@ -49,13 +49,13 @@ def prompt_for(pe, st, comp, task, visited, links, left):
     pages = "\n\n".join("PAGE %s\n%s" % (p, t) for p, t in visited)
     listing = "\n".join("- %s: %s" % (p, label) for p, label in links) or "- (none)"
     return (
-        "You are an AI shopping assistant acting for one shopper on Larkhob, a kitchen shop. Shop the way this person "
+        "You are an AI shopping assistant acting for one shopper on " + A.SHOPCFG.NAME + ", " + A.SHOPCFG.ABOUT + ". Shop the way this person "
         "would, with their priorities.\n\n"
         "The shopper: %s. %s\nWhat they want in general: %s\n"
         "Right now they are in this frame of mind: %s. %s\nWhat they look for now: %s\nWhat puts them off: %s\n"
         "They also know %s: %s\n\n"
         "Their task: \"%s\"\n\n"
-        "Use only what Larkhob publishes on the pages you open. Do not use general knowledge about products and do not "
+        "Use only what " + A.SHOPCFG.NAME + " publishes on the pages you open. Do not use general knowledge about products and do not "
         "guess what the shop would probably do.\n\n"
         "Pages you have opened so far:\n%s\n\nLinks you can open next:\n%s\n\n"
         "You can open %d more page(s). Choose one action:\n"
@@ -77,7 +77,7 @@ def shop(pe, st, comp, task):
         left = A.MAX_OPENS - step
         out = json.loads(A.chat(prompt_for(pe, st, comp, task, visited, links, left), SCHEMA))
         if out["action"] == "open" and left > 0:
-            p = out["page"].strip().replace("https://alessandrozulberti.com", "")
+            p = out["page"].strip().replace(A.SHOPCFG.SITE_ADDRESS, "") if A.SHOPCFG.SITE_ADDRESS else out["page"].strip()
             got = A.read_page(p) if p not in path else None
             path.append(p)
             visited.append((p, got[0] if got else "(This page does not exist or was already opened.)"))
@@ -101,7 +101,7 @@ def score():
     order = ["leave", "hesitate", "buy"]
     out = {k: S[k] for k in ("note", "competitors", "states", "segments", "shares_note")}
     out["runs"], out["personas"] = len(runs), []
-    lines = ["# Synthetic shoppers on Larkhob", "", "Invented proto personas in invented need states, %d run(s). Majority decision per task." % len(runs), "",
+    lines = ["# Synthetic shoppers on " + A.SHOPCFG.NAME, "", "Invented proto personas in invented need states, %d run(s). Majority decision per task." % len(runs), "",
              "| Persona | State | Task | Decision | Runs | Would switch | Made-up quotes |", "|---|---|---|---|---|---|---|"]
     for pe in S["personas"]:
         cells = []

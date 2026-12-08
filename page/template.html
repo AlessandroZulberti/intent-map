@@ -315,6 +315,21 @@ html.embed .stage{grid-template-columns:minmax(0,1fr) clamp(280px,24vw,380px);mi
 .mlist button:focus-visible{outline:3px solid var(--pre)}
 .esub .acc2{display:flex;gap:6px}.esub .acc2 button{flex:1;min-height:32px;padding:4px 8px;font-size:13px}
 html.embed details>summary{cursor:pointer}
+/* Inside the lab: the panel's filters and view switch sit in one toolbar across the top, like the lab's own tabs */
+html.embed .dpanel.hasside:not([hidden]){display:flex;flex-direction:column;align-items:stretch}
+html.embed .dpanel.hasside>.esub{order:-1;flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:10px 22px;position:sticky;top:0;z-index:20;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--rule);background:var(--deep);padding:10px 24px}
+html.embed .esub>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+html.embed .esub .tools,html.embed .esub .bpbar,html.embed .esub .fwlist,html.embed .esub .key,html.embed .esub .fwshow{flex-direction:row;flex-wrap:wrap;align-items:center}
+html.embed .esub .tools select,html.embed .esub .tools input,html.embed .esub .tools button,html.embed .esub .bpbar input,html.embed .esub .bpbar button{width:auto}
+html.embed .esub .bpbar input[type=search]{width:200px}
+html.embed .esub .seg{width:auto}html.embed .esub .seg button{flex:none}
+html.embed .esub .tools label,html.embed .esub .bpbar .lab{margin-top:0}
+html.embed .esub .acc2 button{flex:none}
+html.embed .esub .fwlist .fwcard{width:auto}
+.mwrap{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:24px;align-items:start}.mwrap>ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.mwrap li button{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:none;color:var(--ink);font-size:13.5px;line-height:1.35;padding:7px 8px;min-height:32px;cursor:pointer;border-bottom:1px solid var(--rule)}
+.mwrap li button:hover,.mwrap li button[aria-current=true]{border-left-color:var(--pre);background:var(--deep)}.mwrap li button[aria-current=true]{font-weight:600}.mwrap .mc{color:var(--soft);font-weight:400;font-size:12px}
+@media(max-width:800px){.mwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){html.embed .dpanel.hasside:not([hidden]){grid-template-columns:minmax(0,1fr)}html.embed .dpanel.hasside>.esub{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule)}}   /* premium is a working tool: no public headline or figures */
 /* Sections of the open tab, listed under the tabs in the rail */
 .dsubs{border-top:1px solid var(--rule);padding:12px 0 0}
@@ -389,7 +404,7 @@ ol.thread{list-style:none;margin:12px 0 0;padding:0}ol.thread li{position:relati
 .bpnewbox .x{min-height:26px;min-width:26px;padding:0 6px;float:right}#expnew{min-height:32px;padding:4px 10px;font-size:13px}
 .bphint{font-size:13px;color:var(--soft);margin:10px 0 0}
 .dash.nohead{grid-template-rows:minmax(0,1fr)}
-.resultband{padding:16px max(2vw,16px) 24px}.resultband .dhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;margin:0 0 8px}
+.resultband{padding:16px max(2vw,16px) 24px}.resultband .dhead{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 40px;align-items:end;margin:0 0 8px}
 .resultband h1{font-size:clamp(26px,2.3vw,36px);margin:0 0 6px;max-width:none}.resultband .dtitle .lede{font-size:15px;margin:0 0 4px;max-width:80ch}.resultband .brand{font-size:13px;margin:0;padding:0;border:0;color:var(--soft)}
 .resultband .figs{grid-template-columns:repeat(3,minmax(140px,190px));gap:20px}
 @media(max-width:900px){.resultband .dhead{grid-template-columns:minmax(0,1fr)}}
@@ -703,7 +718,7 @@ const TIER={M:{n:'Mass',d:'everyday, replaceable'},P:{n:'Premium',d:'considered,
 const DG={A:{n:'Agent can act',d:'replaceable, low personal stakes'},S:{n:'Agent helps research',d:'considered, shopper decides'},K:{n:'Shopper keeps it',d:'personal, says something about them'}};
 const ACC={D:{n:'Digital',d:'website, checkout, documents online'},P:{n:'Product',d:'the item, its controls and instructions'},S:{n:'Service and place',d:'shop, delivery, customer service, other formats'},N:{n:'Not about access',d:'for comparison'}};
 Object.keys(ACC).forEach((k,i)=>ACC[k].c=PAL[i]);ACC.N.c='#5d7a99';
-const CAT={C:{n:'Cookware',d:'pans, pots, oven dishes'},T:{n:'Coffee and tea',d:'espresso machine, grinder, kettle'},A:{n:'Small appliances',d:'toaster, blender, food processor'},K:{n:'Care and accessories',d:'descalers, cleaners, spare parts'},G:{n:'Across the range',d:'gifts, ordering, delivery, returns'}};
+const CAT=D.cats||{C:{n:'Cookware',d:'pans, pots, oven dishes'},T:{n:'Coffee and tea',d:'espresso machine, grinder, kettle'},A:{n:'Small appliances',d:'toaster, blender, food processor'},K:{n:'Care and accessories',d:'descalers, cleaners, spare parts'},G:{n:'Across the range',d:'gifts, ordering, delivery, returns'}};
 Object.keys(CAT).forEach((k,i)=>CAT[k].c=PAL[i]);
 const SRC={B:{n:'With the brand',d:'help pages, specs, policies'},M:{n:'Both',d:'brand facts plus outside judgement'},X:{n:'Outside the brand',d:'reviews, experts, regulators'}};
 Object.keys(SRC).forEach((k,i)=>SRC[k].c=PAL[i]);
@@ -756,10 +771,11 @@ const gaps=D.needs.map((n,i)=>[n,i]).filter(([n])=>n.open).sort((a,b)=>a[0].sim-
 const drift=D.needs.map((n,i)=>[n,i]).filter(([n])=>n.stage==='pre'&&D.steps[n.step].stage==='post');
 const idle=D.steps.filter(s=>s.n===0);
 const preN=D.needs.filter(n=>n.stage==='pre').length;
+document.getElementById('figs').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();try{parent.postMessage({roomsGo:g.dataset.go,need:''},PMO)}catch(x){}});
 document.getElementById('figs').innerHTML=[
  [drift.length+' of '+preN,'pre-purchase needs land nearest a post-purchase step'],
  [gaps.length+' of '+D.needs.length,'needs no step fully answers'],
- [ACT.filter(a=>a.lv==='Critical').length+'','critical gaps, each with an owner and an action <a href="#act">below</a>']
+ [ACT.filter(a=>a.lv==='Critical').length+'',(EMBED?'critical gaps, each with an owner and an action in <a href="#" data-go="first/all">Priorities</a>':'critical gaps, each with an owner and an action <a href="#act">below</a>')]
 ].map(([b,s])=>'<div class="fig1"><b>'+esc(b)+'</b><span>'+s+'</span></div>').join('');
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 cv.setAttribute('aria-label','3D map of '+D.needs.length+' shopper needs, '+D.steps.length+' journey steps. As a blueprint, journey stage runs across, who answers runs down, and depth shows how poorly each need is answered. The table below lists every need.');
@@ -1090,7 +1106,8 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  const vis=x=>{if(!st.stages[x.s.stage])return false;const ns=x.needs.filter(ok);if(st.gaps&&!ns.some(n=>vOf(n)==='none'))return false;if(st.q&&!ns.length)return false;return true};
  const main=document.getElementById('bpmain'),side=document.getElementById('bpside'),box=document.getElementById('bp2d'),stage=document.querySelector('.stage');
  const byM=D.needs.filter(n=>n.by==='model').length,byR=D.needs.filter(n=>n.by==='researcher').length;
- document.getElementById('evrow').innerHTML='<span class="ev" title="Made up for the invented shop Larkhob: shows the method, proves nothing about a real service.">Needs: invented'+(byM?', '+byM+' drafted by a model, '+byR+' by the researcher':'')+'</span><span class="ev" title="Rule: a need is answered only when the answer is published where the shopper looks (product page, help page or FAQ); a general step such as Ask before buying does not count. Test: {{HOLDOUT_RESULT}}. Labels by one person, corrected where the answer was not actually published; the corrections followed the judges’ reading, so this is an upper bound. A second labeller is the clean test.">Verdicts: tested against one person, {{HOLDOUT_SHORT}}</span>';
+ const SRCN=D.sources||{invented:D.needs.length};
+ document.getElementById('evrow').innerHTML=(SRCN.real?'<span class="ev" title="Needs taken from real public questions, reworded so no person or brand is named.">Needs: '+SRCN.real+' from real questions'+(SRCN.invented?', '+SRCN.invented+' invented':'')+'</span>':'<span class="ev" title="Made up for the invented shop: shows the method, proves nothing about a real service.">Needs: invented'+(byM?', '+byM+' drafted by a model, '+byR+' by the researcher':'')+'</span>')+'<span class="ev" title="Rule: a need is answered only when the answer is published where the shopper looks (product page, help page or FAQ); a general step such as Ask before buying does not count. Test: {{HOLDOUT_RESULT}}. Labels by one person, corrected where the answer was not actually published; the corrections followed the judges’ reading, so this is an upper bound. A second labeller is the clean test.">Verdicts: tested against one person, {{HOLDOUT_SHORT}}</span>';
  const order=['none','partly','answers'];
  const card=x=>{const ns=x.needs.filter(ok),c=cnt(ns);
   return '<button type="button" class="bpstep'+(c.none?' gap':'')+(vis(x)?'':' dim')+'" data-s="'+x.i+'" aria-pressed="'+(st.sel===x.i)+'"><span class="no">Step '+(x.i+1)+'</span><b>'+esc(x.s.t)+'</b>'+
@@ -1194,7 +1211,7 @@ if(EMBED){
   const grp=(title,els,id)=>{if(!els.length)return null;const g=document.createElement('div'),h=document.createElement('h2');if(id)g.id=id;h.textContent=title;g.append(h);els.forEach(el=>g.append(el));side.append(g);return g};
   const notIn3d=el=>!el.closest('.stage')&&!el.closest('#g3d');
   grp('View',[...p.querySelectorAll('.mapbar .seg')]);
-  if(MPICK&&p.contains(document.getElementById('missing')))grp('Missing steps ('+MPICK.children.length+')',[MPICK]);
+  if(MPICK&&p.contains(document.getElementById('missing'))){const ms=document.getElementById('missing'),w=document.createElement('div');w.className='mwrap';ms.parentNode.insertBefore(w,ms);MPICK.setAttribute('aria-label','Missing steps ('+MPICK.children.length+')');w.append(MPICK,ms)}   /* a list and its detail, side by side in the content */
   grp('Framework',[...p.querySelectorAll('#fwList')]);
   if(p.contains(document.getElementById('fwBody'))){const w=document.createElement('div');w.className='ctrls fwshow';
    w.innerHTML='<button type="button" data-fw="all" aria-pressed="true">Everything</button><button type="button" data-fw="seo" aria-pressed="false">On the pages (SEO)</button><button type="button" data-fw="ai" aria-pressed="false">Through AI conversations (AI agents)</button>';
@@ -1208,7 +1225,7 @@ if(EMBED){
   grp(p.id==='dp-how'?'Tools':'Filter',[...p.querySelectorAll('.bpbar, .tools, #fwBar:not([hidden]), #qcount')].filter(notIn3d),p.contains(document.getElementById('cv'))?'g2d':null);
   const vis=h=>{const x=h.closest('[hidden]');return !x||x===p};
   const heads=[...p.querySelectorAll('h2, details > summary > h3, #fwBody h3')].filter(h=>notIn3d(h)&&h.textContent.trim()&&vis(h));
-  if(heads.length){const ul=document.createElement('ul');heads.forEach(hd=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.textContent=hd.textContent.trim();
+  if(false&&heads.length){const ul=document.createElement('ul');heads.forEach(hd=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.textContent=hd.textContent.trim();
    bt.addEventListener('click',()=>{const d=hd.closest('details');if(d)d.open=true;hd.scrollIntoView({block:'start'});const tg=d?d.querySelector('summary'):hd;tg.setAttribute('tabindex','-1');tg.focus({preventScroll:true})});li.append(bt);ul.append(li)});grp('On this page',[ul])}
   const ds=[...p.querySelectorAll('details')].filter(notIn3d);
   if(ds.length>1){const w=document.createElement('div');w.className='acc2';w.innerHTML='<button type="button">Open all</button><button type="button">Close all</button>';

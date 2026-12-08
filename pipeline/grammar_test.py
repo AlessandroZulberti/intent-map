@@ -19,6 +19,7 @@ so an interrupted run carries on where it stopped. Requests run 4 at a time.
 
 What counts as a result was set on 2 December 2026, before any run (see grammar_compare.py).
 """
+import shop as SHOPCFG
 import json
 import os
 import queue
@@ -130,7 +131,7 @@ def prompt(n, steps):
             AGN.get(a["o"], a["o"]), (": \"%s\"" % a["answer"]) if a.get("answer") else "."))
     return (
         "You read gaps in a shop's service with Blueprint Grammar, a diagnostic language that names what kind of "
-        "problem a service has. The shop is Larkhob, a fictional kitchen brand selling online.\n\n"
+        "problem a service has. The shop is " + SHOPCFG.NAME + ", " + SHOPCFG.ABOUT + ".\n\n"
         "Conditions:\n%s\n\n"
         "Rules: %s If two conditions clearly work together and match a listed pair, name that pair and also list "
         "both conditions. %s If the obstacle looks deliberate, applies is "

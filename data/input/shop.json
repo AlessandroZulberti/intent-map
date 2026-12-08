@@ -1,0 +1,10 @@
+{
+ "name": "Larkhob",
+ "description": "a kitchen brand selling online",
+ "pages_folder": "../lab/larkhob",
+ "url_prefix": "/lab/larkhob/",
+ "site_address": "https://alessandrozulberti.com",
+ "content_starts_at": "<header class=\"shop-head\"",
+ "content_ends_at": "</main>",
+ "source": "invented"
+}

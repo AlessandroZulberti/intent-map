@@ -20,7 +20,7 @@ N_SIM = 4000
 
 
 def load(name):
-    p = os.path.join(DATA, name)
+    p = os.path.join(DATA, "input", name) if os.path.exists(os.path.join(DATA, "input", name)) else os.path.join(DATA, name)
     if not os.path.exists(p):
         return None
     with open(p, encoding="utf-8") as f:
