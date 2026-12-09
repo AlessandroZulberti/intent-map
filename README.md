@@ -4,8 +4,9 @@ A service blueprint shows what a company does. It does not show whether any of i
 
 Intent map adds that measure as a third direction. Customer needs are set against the steps of a pre-, during- and post-purchase blueprint. Open-source models place each need beside its nearest steps and judge whether any step actually answers it, with a reason. The result is a map of where the journey leaves customers without an answer, who owns each gap, and the steps that are missing.
 
+**Try the lab:** https://alessandrozulberti.com/lab/rooms/ (the map with an AI shopping agent, synthetic shoppers, a signal desk and Blueprint Grammar, ranked into one list of what to fix first)
 **Live page:** https://alessandrozulberti.github.io/intent-map/
-**Written up at:** https://alessandrozulberti.com
+**Written up at:** https://alessandrozulberti.com/intent-map/
 
 The example is **Larkhob, a fictional kitchen brand** made up to show the method, with a made-to-order and limited-edition line, Larkhob Atelier. Its products, customers, journey and every customer need in this repository are invented, not collected from real people or taken from any company. Any resemblance to an existing brand is unintended; if you think the name matches one, please [get in touch](https://alessandrozulberti.com/contact/) and it will be changed.
 
@@ -13,7 +14,8 @@ The example is **Larkhob, a fictional kitchen brand** made up to show the method
 
 | Folder | What it holds |
 |---|---|
-| `pipeline/` | `build_map.py` runs the models; `larkhob_data.py` holds the steps, customer needs, coding and researcher overrides; `eval_judge.py`, `gold_labels.json` and `ablation.py` test the judge; `regroup.py` regroups the proposed missing steps without judging again |
+| `data/input/` | Every input the lab reads: steps, needs, categories, shop, money figures, signals. Replace these to run it on your own shop; `README.md` there is the guide |
+| `pipeline/` | `build_map.py` runs the models; `larkhob_data.py` loads and checks the files in `data/input/`; `agent_shopper.py`, `synthetic_shopper.py`, `grammar_test.py` and `roi.py` run the other rooms; `eval_judge.py`, `gold_labels.json` and `ablation.py` test the judge; `regroup.py` regroups the proposed missing steps without judging again |
 | `frameworks/` | How to add your own framework as a lens, and a worked example |
 | `page/` | `template.html` (the interactive page) and `build_page.py`, which bakes the data into `index.html` |
 | `data/` | `map.json` (model results), `twin.json` (digital twin results) and `validation/` (the judge test runs) |
@@ -48,14 +50,9 @@ The free plan allows about 50 requests a day and a full run needs about 140, so 
 
 ## Use your own data
 
-Everything about the example lives in `pipeline/larkhob_data.py`:
+Every input lives in [`data/input/`](data/input/), as plain CSV and JSON files: your journey steps, your customers' needs in their own words, product categories, your shop's pages and the money figures. Replace them and run the commands in [`data/input/README.md`](data/input/README.md); nothing else needs editing. `python3 pipeline/check_inputs.py` checks every row and lists what is still the invented example.
 
-- `STEPS`: your blueprint, as (stage, step, description)
-- `STEP_QUESTIONS`: the questions each step is there to answer, in customers' words
-- `LARKHOB`: your customer needs with their coding (shopper type, AI conversation type, price tier, agent delegation, where the answer lives), plus `CATS` and `ACC` for category and accessibility layer
-- `OVERRIDES`: your own calls where you disagree with the model
-
-Real needs make the map far more useful than written ones: site search, contact reasons, chat transcripts, survey answers. Remove personal data first, and weight the action list by how often each need is asked.
+Real needs make the map far more useful than written ones: site search, contact reasons, chat transcripts, survey answers. Remove personal data first. [`data/examples/needs_from_forums.csv`](data/examples/) shows the format with questions reworded from public forums.
 
 ## Add your own framework
 
@@ -113,6 +110,6 @@ To score a run yourself: `python3 pipeline/build_map.py --only-holdout ...` then
 
 ## Licence
 
-Code (`pipeline/`, `page/`, `twins/*.py`) is under the MIT licence. Text, coding and data (this README, `larkhob_data.py` content, `data/`, the survey) are under CC BY 4.0. See `LICENSE`.
+Code (`pipeline/`, `page/`, `twins/*.py`) is under the MIT licence. Text, coding and data (this README, `data/`, the survey) are under CC BY 4.0. See `LICENSE`.
 
 Alessandro Zulberti
