@@ -33,7 +33,17 @@ VAL = os.path.join(HERE, "..", "data", "validation")
 CACHE = os.path.join(HERE, "agent_cache.json")
 ROOT = SHOPCFG.PREFIX
 MAX_OPENS = 5
-VERSION = "agent-1"
+import hashlib
+def _site_hash():
+    """Answers are cached per version of the shop's pages: change a page and every need is read again."""
+    h = hashlib.sha1()
+    for f in sorted(glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True) + glob.glob(os.path.join(SITE, "llms.txt"))):
+        if os.sep + "tools" + os.sep in f:
+            continue
+        h.update(os.path.relpath(f, SITE).encode()); h.update(open(f, "rb").read())
+    return h.hexdigest()[:8]
+SITE_HASH = _site_hash()
+VERSION = "agent-1-" + SITE_HASH
 
 
 def arg(name, default=None):

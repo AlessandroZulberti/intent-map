@@ -25,7 +25,7 @@ import agent_shopper as A   # reuses the shop reader, the model call and the quo
 STATES = A.SHOPCFG.input_file("need_states.json")
 VAL = os.path.join(HERE, "..", "data", "validation")
 CACHE = os.path.join(HERE, "synthetic_cache.json")
-VERSION = "personas-1"
+VERSION = "personas-1-" + A.SITE_HASH
 RUN = A.arg("--run", "1")
 ONLY = A.arg("--persona")
 
@@ -48,7 +48,7 @@ SCHEMA = {
 def prompt_for(pe, st, comp, task, visited, links, left):
     pages = "\n\n".join("PAGE %s\n%s" % (p, t) for p, t in visited)
     listing = "\n".join("- %s: %s" % (p, label) for p, label in links) or "- (none)"
-    return (
+    return ((
         "You are an AI shopping assistant acting for one shopper on " + A.SHOPCFG.NAME + ", " + A.SHOPCFG.ABOUT + ". Shop the way this person "
         "would, with their priorities.\n\n"
         "The shopper: %s. %s\nWhat they want in general: %s\n"
@@ -64,7 +64,7 @@ def prompt_for(pe, st, comp, task, visited, links, left):
         "(some of it, they would wait or ask), leave (they would not buy here). found: what the pages gave them, one "
         "sentence. missing: what they needed and did not find, one sentence, or \"\". quote: the exact words from one "
         "page you opened that mattered most, or \"\". competitor: true if they would now go to %s instead. reason: one "
-        "plain sentence in the shopper's terms.\n"
+        "plain sentence in the shopper's terms.\n")
         % (pe["name"], pe["context"], pe["goals"], st["name"].lower(), st["essence"], st["wants"], st["dealbreakers"],
            st["competitor"], comp,
            task, pages or "(none yet)", listing, left, st["competitor"]))

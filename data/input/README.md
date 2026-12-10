@@ -14,9 +14,9 @@ Larkhob, the shop in these files, is invented. Check what is still invented at a
 | `steps.csv` | The journey: one row per step, in order (stage, step, description, step_type, question) | Your journey steps. Keep the columns. |
 | `needs.csv` | Customer questions: one row per question, with plain-word codes | Real questions (see step 3) |
 | `categories.csv` | Product categories (code, category, covers) | Your categories |
-| `need_states.json` | Segments, personas, need states, competitors, and the tasks each persona shops for | Your segments and research-based personas |
+| `need_states.json` | Segments, personas, situations (why they are shopping now), competitors, and the tasks each persona shops for | Your segments and research-based personas |
 | `economics.json` | Visits, conversion, order values, share of visits with the listed needs, cost of a fix and upkeep, support contact cost, all as ranges. How far to trust each gap is measured, not set here. | Your analytics, order data, contact costs and the team's estimates. After `roi.py` runs, check the printed share of revenue at stake: if it is more than a small share of revenue, a range is too generous. |
-| `signals.json` | Worked cases for the Signal desk | Your own signals from search, contacts and analytics |
+| `signals.json` | Worked cases for the search and support logs room | Your own signals from search, contacts and analytics |
 
 Codes allowed in `needs.csv`:
 
@@ -28,7 +28,7 @@ Codes allowed in `needs.csv`:
 - **answer_lives:** With the brand, Both, Outside the brand
 - **access:** Digital, Product, Service and place, Not about access
 - **source:** where the question came from, for example `search log`, `support email`, `forum: name`. Write `invented` only for made-up rows.
-- **fixed_verdict, fixed_step, fixed_note, fixed_missing_step:** optional. Your own verdict where you overrule the judge.
+- **fixed_verdict, fixed_step, fixed_note, fixed_missing_step:** optional. Your own answer where you overrule the judge.
 - **judge_check:** optional. Number 1 to 10 to put the need in the "Check the judge" exercise.
 
 ## 2. Save the shop's pages
@@ -56,7 +56,7 @@ From the `intent-map` folder, with Ollama running and `OPENROUTER_API_KEY` set. 
     python3 pipeline/agent_shopper.py --all --limit 10     # costed sample first
     python3 pipeline/agent_shopper.py --all                # then every need
     python3 pipeline/agent_shopper.py --score
-    python3 pipeline/synthetic_shopper.py                  # synthetic shoppers, run 1
+    python3 pipeline/synthetic_shopper.py                  # simulated shoppers, run 1
     python3 pipeline/synthetic_shopper.py --run 2
     python3 pipeline/synthetic_shopper.py --score
     python3 pipeline/grammar_test.py --gv 3 --model openai/gpt-oss-120b --run 1      # repeat for each judge, runs 1 and 2
@@ -69,7 +69,7 @@ Results from an older set of questions are ignored: a room with no result for th
 
 ## 5. Test the judge against people
 
-The judge's verdicts count as tested only after a person labels a sample. For new data, draw a new sample, label it in the browser, run the judge on it and score:
+The judge's results count as tested only after a person labels a sample. For new data, draw a new sample, label it in the browser, run the judge on it and score:
 
     python3 pipeline/make_holdout_sheet.py --sample 40     # writes pipeline/holdout_sheet.html; old labels are moved, not deleted
     python3 pipeline/build_map.py --only-holdout --run 1 --out ../data/validation/holdout_myjudge_run1.json

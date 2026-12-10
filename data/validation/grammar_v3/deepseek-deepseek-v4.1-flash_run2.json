@@ -4,42 +4,572 @@
  "version": "grammar-3",
  "needs": [
   {
-   "t": "I'm moving into my first flat with an induction hob. Which pans do I actually need to start with, and which can wait?",
+   "t": "I keep replacing non-stick frying pans every year or two. Is there one that stays non-stick for longer, and what wears the coating out?",
    "stage": "pre",
    "verdict": "partly",
-   "reason": "The shop lacks a starter-pan priority guide, so the shopper is stuck on missing information rather than a service condition.",
+   "reason": "The shop simply does not publish non-stick durability information, so no Blueprint condition explains the stuck shopper.",
    "applies": "no",
    "conditions": [],
    "pair": "",
    "too_many": false
   },
   {
-   "t": "Will the casserole fit in a standard oven with the lid on? I need the height including the knob.",
+   "t": "Is an enamelled cast-iron casserole worth several times the supermarket price, or does a cheap one cook just as well?",
    "stage": "pre",
    "verdict": "partly",
-   "reason": "The shop simply never publishes the lid-on height with the knob, so the shopper is stuck on missing information, not a service condition.",
+   "reason": "The shop lacks the performance comparison, so the shopper must leave it for outside reviews or experts.",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "My wrists are getting weaker. How heavy is the casserole when it is full, and is there a lighter one that does the same job?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The shop does not publish the filled weight or a lighter alternative, so the gap is missing information, not a service condition.",
    "applies": "no",
    "conditions": [],
    "pair": "",
    "too_many": false
   },
   {
-   "t": "Does the copper set work on induction, or do I need a separate disc?",
+   "t": "I'm getting an induction hob. How do I check whether my current pans will work before I buy new ones?",
    "stage": "pre",
    "verdict": "partly",
-   "reason": "The shop simply hasn't published whether a separate induction disc is needed, so the shopper is stuck on missing information, not a service condition.",
+   "reason": "The shop simply hasn't published how to test existing pans for induction; this is missing information, not a service condition.",
    "applies": "no",
    "conditions": [],
    "pair": "",
    "too_many": false
   },
   {
-   "t": "Is a tri-ply stainless pan really better than aluminium for someone who cooks every night?",
+   "t": "Some pans sold as induction-ready heat very slowly on my hob. How thick is the base on these, and do they work on every ring size?",
    "stage": "pre",
-   "verdict": "partly",
-   "reason": "The shop simply lacks a tri-ply versus aluminium comparison for nightly cooking; no service condition explains the gap.",
+   "verdict": "none",
+   "reason": "The shop simply does not publish base thickness or ring-size guidance; this is missing product information, not a service condition.",
    "applies": "no",
    "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Is the base flat enough that it won't scratch a glass induction hob?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shop simply does not publish base flatness or scratch-risk information, so no service condition explains the gap.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Food sticks to every stainless steel pan I've owned. Will these be any different, and how do I cook eggs in them without sticking?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "Access looks open, but the shopper needs a hidden colleague handoff for reassurance before crossing into purchase.",
+   "applies": "yes",
+   "conditions": [
+    "Indirect access",
+    "Threshold"
+   ],
+   "pair": "Indirect access + Threshold",
+   "too_many": false
+  },
+  {
+   "t": "Which of these pans can go in the dishwasher without ruining them?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shop simply hasn't published dishwasher-safety information for all pans; no service condition explains the shopper's stuck point.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I keep pet birds. Do these pans give off fumes if they overheat, and which ones are safe to use?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shop simply omits bird-safe fume risk information; no service condition explains the gap.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Do I need a whole set, or which two or three pans do most of the everyday cooking?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shop simply does not publish guidance on essential everyday pans, so this is missing information rather than a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can the casserole go on the hob to brown the meat and then straight into the oven?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The shop has the hob-to-oven answer on its pages; the journey step just doesn't surface it, so no service condition explains the gap.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "What does the lifetime guarantee actually cover? Is wear on the non-stick coating included, or only manufacturing faults?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shop does not publish whether the lifetime guarantee covers non-stick wear, so the shopper lacks a clear answer.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Will the enamel chip if I knock the casserole, and is chipped enamel covered by the guarantee?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The gap is only missing product information: the shop does not state whether a knock will chip the enamel.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Is a heavy cast-iron frying pan practical for someone who needs to lift and drain it one-handed?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shopper must go outside Larkhob to another shop or expert to get the product and one-handed usability answer.",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I want my first espresso machine for lattes and flat whites, around £200, using ground coffee, and it has to be slim. What fits?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shop has no product matching the brief, so the shopper must go outside Larkhob to finish.",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "We're giving up coffee pods. Which machine is simplest for someone who doesn't want to learn barista skills?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The service has an Edge: the shopper must go outside Larkhob to find a simple non-barista machine.",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Bean-to-cup or a separate machine and grinder: which gives better coffee with less fuss every morning?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The shop lacks the comparison, so the shopper must leave it to decide between bean-to-cup and separate gear.",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I live in a hard water area. Will this machine scale up, and should I use filtered or bottled water in it?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The gap is missing hard water advice; no service condition explains why the shopper is stuck.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Does the machine take a water filter, how often does it need changing, and what does a replacement cost?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shop does not publish filter compatibility, change interval, or replacement price, so the shopper cannot confirm the answer.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "If the machine breaks after the warranty, can it be repaired in the UK, and will parts still be sold for it?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shop simply does not publish whether out-of-warranty UK repairs are possible, so this is missing information, not a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can I see the machine in person before I buy? I want to check its size and finish against my kitchen.",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shopper must leave the online shop to see the machine in person, as no showroom or visit is offered.",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Will the steam wand froth oat and other plant milks as well as cow's milk?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The shop does not state whether the steam wand froths oat and other plant milks as well as cow's milk.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Is it worth buying a used espresso machine, and what should I check before I hand over the money?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shopper must go outside Larkhob to get used-machine valuation and pre-purchase checks, so the service ends at its edge.",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I want to give a coffee subscription to someone who only makes espresso. Which one suits them?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shopper must go outside Larkhob to get a coffee subscription, because the shop only sells espresso equipment.",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "My machine is ten years old and hard to keep maintained. What should replace it if I want less upkeep?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shop lacks a published low-upkeep replacement recommendation, so the gap is missing information rather than a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Which milk frother gives evenly mixed foam, rather than hot milk at the bottom and froth on top?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shop doesn't sell milk frothers, so the shopper must go outside Larkhob to find one that keeps foam mixed.",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Does the kettle have a limescale filter, and can I take it out to clean it?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shop simply does not publish whether the kettle has a removable limescale filter.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Which kettle lasts longest in a very hard water area?",
+   "stage": "pre",
+   "verdict": "none",
+   "reason": "The shop gives no hard-water durability information, so the shopper must go outside to reviews, experts, or regulators.",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can I set the kettle to a lower temperature for coffee and green tea?",
+   "stage": "pre",
+   "verdict": "partly",
+   "reason": "The shop simply hasn't published whether the kettle has adjustable temperature settings, so this is a missing information gap.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Is there a sale coming soon? I'd rather wait than pay full price this week.",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "The shop simply does not publish upcoming sale dates, so the shopper lacks information rather than facing a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "If you send the wrong part, who pays to send it back, and could I be charged customs on the return?",
+   "stage": "during",
+   "verdict": "none",
+   "reason": "The shop has not published who pays return postage or customs for an incorrect part, so this is a missing information gap, not a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The coating wore off after two years and my claim was refused for overheating. How do I show it wasn't misuse?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The claim depends on a hidden repair partner and a failed handover of proof, so the shopper cannot dispute the refusal.",
+   "applies": "yes",
+   "conditions": [
+    "Dependency",
+    "Exchange"
+   ],
+   "pair": "Dependency + Exchange",
+   "too_many": false
+  },
+  {
+   "t": "Can I return an expensive pan six months after buying it because food always sticks to it?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shop's policy leaves the shopper unable to tell whether a sticking pan after six months qualifies for a fault-based return or guarantee repair.",
+   "applies": "yes",
+   "conditions": [
+    "Ambiguity"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I burnt food onto the bottom of a stainless steel pan. How do I clean it without ruining it?",
+   "stage": "post",
+   "verdict": "partly",
+   "reason": "The shop gives only general washing guidance and does not publish a specific burnt-on food removal method.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The enamel inside my casserole has stained and food now sticks. Is that normal, and how do I clean it?",
+   "stage": "post",
+   "verdict": "partly",
+   "reason": "The shop gives cleaning steps but leaves the shopper unable to tell whether staining and sticking are normal.",
+   "applies": "yes",
+   "conditions": [
+    "Ambiguity"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Acidic dishes like tomato sauce seem to strip my pan's surface. Which pan should I use for them?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shop simply lacks information on which pan resists acidic foods.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "How do I stop limescale building up in a new kettle, and how often should I descale it?",
+   "stage": "post",
+   "verdict": "partly",
+   "reason": "The shop omits limescale prevention and descaling frequency, so the shopper lacks the care information needed.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Will descaling with vinegar or citric acid damage the kettle?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shop simply does not publish whether vinegar or citric acid is safe for descaling, so this is a missing information gap.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The machine says to fill the tank, but the tank is full. What should I check before sending it for repair?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shop has not published the troubleshooting check, so this is only missing information, not a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The machine is stuck in descaling mode. How do I get it out?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The descaling process can break and the shop offers no recovery step to exit stuck mode.",
+   "applies": "yes",
+   "conditions": [
+    "Interruption"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The steam wand blocks after almost every use. How do I take it off and clean it?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shop does not explain how to remove the steam wand, so the shopper lacks the needed care instruction.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "My three-year-old machine went back for repair and was called uneconomic to fix. What are my options now?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shop already publishes the repair-uneconomic options; the journey just lacks a step pointing to them.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Where can I buy a replacement float, seal or tube for my machine in the UK, and what size do I need?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shop does not sell spare parts, so the shopper must go outside to find and buy the right replacement.",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Should I grease the group head seal after cleaning it, and which grease is safe for food?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shop does not publish the needed maintenance guidance, so the shopper is stuck on missing information rather than a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The grinder stopped after struggling with hard beans. Can I fix it myself, or has the motor gone?",
+   "stage": "post",
+   "verdict": "partly",
+   "reason": "The shopper must send the grinder to an outside repair partner for diagnosis, so the service cannot resolve it in-house.",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "My coffee tastes bitter whatever I change. Is it the machine, the grinder or the beans?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shopper must go outside the shop to diagnose bitterness, so the condition is Edge.",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I can't fit the dose I want in the basket that came with the machine. Which basket size do I need?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shop simply does not publish basket-size information, so the shopper is stuck on a missing detail rather than a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "How do I get the machine to switch itself on before I get up each morning?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shop does not publish how to set a daily timer, so the gap is missing information, not a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The machine vibrates through the worktop. Is there a mat or stand that dampens it?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shop simply lacks information about an anti-vibration mat or stand; no service condition explains the gap.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "Can I plumb the machine into a filtered water supply instead of filling the tank?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shop does not publish whether the machine can be plumbed to filtered water, so the shopper must ask the brand directly.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I didn't use the machine for a few months and now no water comes through. What should I try first?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shop has not published the troubleshooting step; this is a missing information gap, not a service condition.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "The flap on the grinder chute feels loose. Is that normal, or should I ask for a replacement?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shop simply hasn't published whether a loose chute flap is normal, so the shopper is stuck without an answer.",
+   "applies": "no",
+   "conditions": [],
+   "pair": "",
+   "too_many": false
+  },
+  {
+   "t": "I was given an old stovetop coffee pot as a present. How do I use it safely?",
+   "stage": "post",
+   "verdict": "none",
+   "reason": "The shopper must go outside Larkhob to get safe-use instructions for a stovetop coffee pot it does not sell.",
+   "applies": "yes",
+   "conditions": [
+    "Edge"
+   ],
    "pair": "",
    "too_many": false
   },
@@ -54,84 +584,10 @@
    "too_many": false
   },
   {
-   "t": "Do the handles get hot after twenty minutes on the hob?",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "The shopper must go outside Larkhob to learn how the handles behave after use, so the shop cannot complete the answer.",
-   "applies": "yes",
-   "conditions": [
-    "Edge"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Which pans can go from the hob straight into a 250 degree oven?",
-   "stage": "pre",
-   "verdict": "partly",
-   "reason": "The shop's own pages hold part of the answer but never state which pans are rated for 250°C hob-to-oven use.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Is the hand-hammered copper range worth three times the price of the stainless one, or is it just for show?",
-   "stage": "pre",
-   "verdict": "partly",
-   "reason": "The shop gives features and price but no value verdict, so the shopper must go outside Larkhob to judge whether the copper range is worth it.",
-   "applies": "yes",
-   "conditions": [
-    "Edge"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "I want my first espresso machine. I drink two flat whites a day and I've never steamed milk.",
-   "stage": "pre",
-   "verdict": "partly",
-   "reason": "The page simply omits beginner milk-steaming guidance and daily-volume fit; this is missing information, not a service condition.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Which grinder works with this machine for both espresso and filter?",
-   "stage": "pre",
-   "verdict": "partly",
-   "reason": "The shop does not publish which grinder works with the machine for both espresso and filter, so the shopper lacks a needed answer.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "We live in a hard water area. Will the machine scale up quickly, and does it have a filter?",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "The shop does not publish the hard-water scaling speed or filter details, so the shopper lacks information rather than hitting a service condition.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
    "t": "How loud is the grinder at six in the morning in a small flat?",
    "stage": "pre",
    "verdict": "none",
    "reason": "The shop simply never published the grinder's noise level, a spec it could state itself, so no service condition explains the shopper's stuck point.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "How much electricity does the machine use if I leave it on standby?",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "The shop does not publish standby power use, so the shopper must look outside for a missing product fact.",
    "applies": "no",
    "conditions": [],
    "pair": "",
@@ -152,38 +608,6 @@
    "stage": "pre",
    "verdict": "none",
    "reason": "The shop cannot answer whether the kettle suits arthritic grip, so the shopper must go outside to reviews or experts.",
-   "applies": "yes",
-   "conditions": [
-    "Edge"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Do I need a water filter jug as well, or does the machine's own filter do the job?",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "The shop simply does not state whether the machine’s built-in filter replaces a water filter jug.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Is the toaster wide enough for sourdough slices?",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "The shop lacks the internal slot-width spec, so the shopper cannot confirm fit; this is missing information, not a service condition.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Which food processor is easy to clean for someone who hates washing up?",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "The shop doesn't sell food processors, so the shopper must leave Larkhob and use outside reviews or another shop to compare ease of cleaning.",
    "applies": "yes",
    "conditions": [
     "Edge"
@@ -216,104 +640,10 @@
    "too_many": false
   },
   {
-   "t": "Which descaler is safe for this espresso machine? I don't want to void the warranty.",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "The shop simply never publishes which descaler is safe or its warranty terms, so the shopper is stuck on missing information, not a service condition.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
    "t": "Do I need a special cleaner for copper, or will lemon and salt do?",
    "stage": "pre",
    "verdict": "none",
    "reason": "The shop does not publish whether lemon and salt is safe for copper or whether a special cleaner is needed.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Are the replacement filters still sold for last year's kettle?",
-   "stage": "pre",
-   "verdict": "partly",
-   "reason": "The answer already exists on the shop's own help pages, but the Buy spares step never states it, so the shopper is stuck on missing information alone.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Is there a subscription for descaler and filters so I never run out?",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "The shop simply does not publish whether a descaler/filter subscription exists; this is missing information, not a service condition.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "I need a wedding present from their list, under a hundred pounds, that will still be in their kitchen in ten years.",
-   "stage": "pre",
-   "verdict": "partly",
-   "reason": "The shop can’t confirm the wedding list or ten-year lifespan, so the shopper must go outside to finish checking.",
-   "applies": "yes",
-   "conditions": [
-    "Edge"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "I love the green enamel colour. What else comes in it?",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "The shop has no cross-product colour filter, so finding other Forest green items requires manually checking each product page.",
-   "applies": "yes",
-   "conditions": [
-    "Directed effort"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Is there a bundle that works out cheaper than the machine and grinder separately?",
-   "stage": "pre",
-   "verdict": "partly",
-   "reason": "The shop has not published a bundle price or the saving versus buying separately, so this is missing information, not a service condition.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Anything in the sale under thirty pounds that makes a decent present?",
-   "stage": "pre",
-   "verdict": "partly",
-   "reason": "The gap is missing sale-under-£30 gift information, and no listed service condition explains why the shopper is stuck.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Is there a cheaper pan that does the same job? I don't need the copper finish.",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "The shopper lacks a comparison step; the shop has the alternative information but does not surface it, so no listed service condition explains the gap.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Can I return a gift if they already have one, without them seeing the price?",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "The shop explains ordinary refunds but not private gift returns, so the shopper lacks the policy information needed.",
    "applies": "no",
    "conditions": [],
    "pair": "",
@@ -333,16 +663,6 @@
    "too_many": false
   },
   {
-   "t": "How long will it last? I want to buy one good set rather than replace cheap pans every two years.",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "No service condition: the shop already states lifetime durability and a lifetime guarantee, so the gap is only a missing journey step, not a blocked service.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
    "t": "Where is the cookware made and under what conditions?",
    "stage": "pre",
    "verdict": "none",
@@ -353,36 +673,12 @@
    "too_many": false
   },
   {
-   "t": "Are the reviews from people who used it for months, or just from unboxing it?",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "The shopper must leave Larkhob and consult outside reviews or experts to learn how long reviewers used the product.",
-   "applies": "yes",
-   "conditions": [
-    "Edge"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
    "t": "Can I see the pan in a shop before I buy? The weight matters to me.",
    "stage": "pre",
    "verdict": "none",
    "reason": "The shopper is stuck only because Larkhob's pages do not say whether or where the pan can be viewed in person.",
    "applies": "no",
    "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Can I see what the engraving on the chopping board will look like before I pay?",
-   "stage": "during",
-   "verdict": "none",
-   "reason": "The shop lets shoppers enter engraving text but gives no preview, so they cannot tell what the final board will look like before paying.",
-   "applies": "yes",
-   "conditions": [
-    "Ambiguity"
-   ],
    "pair": "",
    "too_many": false
   },
@@ -407,66 +703,6 @@
    "conditions": [
     "Interruption"
    ],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Why is the delivery charge only shown at the last step?",
-   "stage": "during",
-   "verdict": "none",
-   "reason": "The shop does not explain why delivery charges appear only at the last step; this is missing information, not a service condition.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "My discount code says it's invalid but the email says it runs until Sunday.",
-   "stage": "during",
-   "verdict": "none",
-   "reason": "This is a missing-information gap: Larkhob has not published discount-code terms, so the shopper cannot resolve the invalid-code message.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Can I pay for the espresso machine in instalments without a credit check?",
-   "stage": "during",
-   "verdict": "none",
-   "reason": "The shopper is stuck only because Larkhob never publishes its instalment and credit-check terms; no service condition explains the block.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "I'm ordering for our café. Can I get a VAT invoice with the business name?",
-   "stage": "during",
-   "verdict": "none",
-   "reason": "The shop simply never publishes whether a VAT invoice with a business name can be requested, so the shopper is stuck on missing information, not a service condition.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "The address form won't accept my flat number.",
-   "stage": "during",
-   "verdict": "none",
-   "reason": "The shopper only lacks the instruction to put the flat number in the single Address field, so no service condition explains the stuck point.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Can I change the pan size after I've placed the order?",
-   "stage": "during",
-   "verdict": "partly",
-   "reason": "Larkhob never publishes whether pan size can be changed after ordering, so the shopper is stuck on missing information, not a service condition.",
-   "applies": "no",
-   "conditions": [],
    "pair": "",
    "too_many": false
   },
@@ -503,126 +739,12 @@
    "too_many": false
   },
   {
-   "t": "I want the casserole sent to my sister and the rest to me.",
-   "stage": "during",
-   "verdict": "none",
-   "reason": "No Blueprint condition applies; the checkout only allows one delivery address, so split delivery is not supported.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Is my card saved securely or do I enter it every time?",
-   "stage": "during",
-   "verdict": "none",
-   "reason": "The shop simply never publishes whether card details are saved or re-entered, so the shopper's question is unanswered information, not a structural service condition.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "The parcel says delivered but nothing arrived.",
-   "stage": "post",
-   "verdict": "none",
-   "reason": "The missing-parcel answer is unpublished; access to a report depends on a hidden handover to a person at the crossing.",
-   "applies": "yes",
-   "conditions": [
-    "Indirect access",
-    "Threshold"
-   ],
-   "pair": "Indirect access + Threshold",
-   "too_many": false
-  },
-  {
-   "t": "The non-stick coating is wearing off after three months. Am I using the wrong utensils?",
-   "stage": "post",
-   "verdict": "none",
-   "reason": "The shopper must go outside Larkhob—to reviews, experts, or regulators—to learn which utensils are safe with the coating.",
-   "applies": "yes",
-   "conditions": [
-    "Edge"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "My espresso tastes sour. Is it the beans, the grind or the machine?",
-   "stage": "post",
-   "verdict": "none",
-   "reason": "The shopper must leave Larkhob to identify the sour espresso cause, because the shop offers no guidance and the answer sits with outside experts or reviews.",
-   "applies": "yes",
-   "conditions": [
-    "Edge"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "The machine shows an error light I can't find in the manual.",
-   "stage": "post",
-   "verdict": "partly",
-   "reason": "The journey lacks a step for error-light codes, and the break has no recovery.",
-   "applies": "yes",
-   "conditions": [
-    "Route",
-    "Interruption"
-   ],
-   "pair": "Route + Interruption",
-   "too_many": false
-  },
-  {
-   "t": "It's not what I expected from the photos. How do I send it back and how long does the refund take?",
-   "stage": "post",
-   "verdict": "partly",
-   "reason": "The shop does not publish how to send a return back or how long the refund takes, so this is a missing-information gap.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
    "t": "I lost the receipt. Is the guarantee still valid?",
    "stage": "post",
    "verdict": "none",
    "reason": "The shop does not state whether a lost receipt invalidates the guarantee, so this is a missing policy answer rather than a service condition.",
    "applies": "no",
    "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "The kettle lid hinge has snapped. Is that covered?",
-   "stage": "post",
-   "verdict": "none",
-   "reason": "The shopper must leave Larkhob and start a claim with its repair partner to find out if the hinge is covered.",
-   "applies": "yes",
-   "conditions": [
-    "Edge"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "I want the same machine for my brother. I can't remember which model it was.",
-   "stage": "post",
-   "verdict": "none",
-   "reason": "The shopper cannot identify their previous model because the shop has no way to look it up, so this is a missing information step rather than a service condition.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "How do I dispose of an old toaster safely? Can it go in the bin?",
-   "stage": "post",
-   "verdict": "partly",
-   "reason": "The shop leaves safe bin disposal unresolved, so the shopper must go outside Larkhob to regulators or experts to finish.",
-   "applies": "yes",
-   "conditions": [
-    "Edge"
-   ],
    "pair": "",
    "too_many": false
   },
@@ -657,70 +779,6 @@
    "applies": "yes",
    "conditions": [
     "Indirect access"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Is the 14-day return period from when I ordered or when it arrived?",
-   "stage": "post",
-   "verdict": "partly",
-   "reason": "The service mentions a 14-day return window but leaves its start point ambiguous, so shoppers cannot tell when it begins.",
-   "applies": "yes",
-   "conditions": [
-    "Ambiguity"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "I want to register the mixer so I hear about recalls, without signing up to marketing.",
-   "stage": "post",
-   "verdict": "none",
-   "reason": "No Blueprint condition applies; the shop lacks the registration step entirely.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "How often should I season the cast-iron pan, and with what oil?",
-   "stage": "post",
-   "verdict": "none",
-   "reason": "The shop lacks the seasoning frequency and oil information; this is a missing content gap, not a service condition.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Can I use metal utensils on the stainless pans, or will they scratch?",
-   "stage": "post",
-   "verdict": "none",
-   "reason": "The shop simply hasn't published the metal-utensil safety information; no service condition explains the gap.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Which cleaner gets burnt-on grease off the bottom of a stainless pan?",
-   "stage": "post",
-   "verdict": "none",
-   "reason": "The shop does not publish which cleaner removes burnt-on grease, so this is only missing information.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Can I use oat milk in the frother, or will it damage it?",
-   "stage": "post",
-   "verdict": "none",
-   "reason": "The shop leaves oat-milk compatibility and damage risk unclear, so the shopper cannot tell whether using it is safe.",
-   "applies": "yes",
-   "conditions": [
-    "Ambiguity"
    ],
    "pair": "",
    "too_many": false
@@ -778,40 +836,6 @@
    "too_many": false
   },
   {
-   "t": "The copper set is a numbered limited edition, but it ships in batches. Is a second batch more than the number you announced?",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "The shop does not publish edition size or batch numbering, so the shopper cannot tell if a second batch exceeds 200.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Can I order a pan made to a size that fits my old range cooker?",
-   "stage": "pre",
-   "verdict": "partly",
-   "reason": "The shop offers no custom-size ordering, so the shopper must leave Larkhob to get a made-to-measure pan.",
-   "applies": "yes",
-   "conditions": [
-    "Edge"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "How long is the wait for a made-to-order espresso machine, and can I see and touch the finish in a shop first?",
-   "stage": "pre",
-   "verdict": "partly",
-   "reason": "The online service cannot provide in-person inspection, so the shopper must go outside it to see and touch the finish.",
-   "applies": "yes",
-   "conditions": [
-    "Edge"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
    "t": "Can I book a private appointment to see the Atelier pieces before ordering?",
    "stage": "pre",
    "verdict": "none",
@@ -825,16 +849,6 @@
    "too_many": false
   },
   {
-   "t": "The brass espresso machine is hand-finished. Will every one look slightly different?",
-   "stage": "pre",
-   "verdict": "none",
-   "reason": "The shop does not publish whether hand-finished brass machines vary, so the shopper cannot confirm the finish.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
    "t": "I want to commission a set as a wedding gift. Can it arrive gift-wrapped with a handwritten card?",
    "stage": "pre",
    "verdict": "partly",
@@ -845,75 +859,6 @@
     "Threshold"
    ],
    "pair": "Indirect access + Threshold",
-   "too_many": false
-  },
-  {
-   "t": "I'm paying a deposit for a commission. What happens if I change my mind?",
-   "stage": "during",
-   "verdict": "none",
-   "reason": "The shop does not publish deposit or commission cancellation terms, so the shopper lacks needed information.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Can I approve the engraving and the finish before the piece is made?",
-   "stage": "during",
-   "verdict": "partly",
-   "reason": "The shopper cannot approve the finish before production because that approval is hidden behind asking Larkhob directly.",
-   "applies": "yes",
-   "conditions": [
-    "Indirect access",
-    "Threshold"
-   ],
-   "pair": "Indirect access + Threshold",
-   "too_many": false
-  },
-  {
-   "t": "Does a limited-edition piece come with a certificate, and how do I register it in my name?",
-   "stage": "post",
-   "verdict": "partly",
-   "reason": "No Blueprint condition applies; the shop does not publish certificate or registration information.",
-   "applies": "no",
-   "conditions": [],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "My numbered pan arrived with a scratch. Will you make me another from the same edition?",
-   "stage": "post",
-   "verdict": "partly",
-   "reason": "The warranty path replaces defective pans but lacks a step for replacing from the same numbered edition, so the shopper cannot complete that request.",
-   "applies": "yes",
-   "conditions": [
-    "Route"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Is it worth insuring the Atelier set, and do you give a valuation?",
-   "stage": "post",
-   "verdict": "partly",
-   "reason": "The service cannot provide the needed insurance valuation, so the shopper must go outside Larkhob.",
-   "applies": "yes",
-   "conditions": [
-    "Edge"
-   ],
-   "pair": "",
-   "too_many": false
-  },
-  {
-   "t": "Who services a hand-built espresso machine, and will parts still exist in twenty years?",
-   "stage": "post",
-   "verdict": "partly",
-   "reason": "The service journey lacks a step for checking how long parts are kept, so the shopper cannot see the full maintenance path.",
-   "applies": "yes",
-   "conditions": [
-    "Route"
-   ],
-   "pair": "",
    "too_many": false
   }
  ]

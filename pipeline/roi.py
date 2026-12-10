@@ -8,7 +8,7 @@ For every open need on the map:
   payback (months) = cost of the fix / (adjusted value - monthly upkeep)
 Share with this need = share of visits with any listed need / number of needs, until each is measured.
 Needs that share a missing step share its cost. Every input is a range (data/input/economics.json). Confidence is measured, not set: a 95% adjusted-Wald range
-(Sauro and Lewis) from the agent shopper's reruns and from how often a person agrees with the judge's gaps.
+(Sauro and Lewis) from the AI assistant test's reruns and from how often a person agrees with the judge's gaps.
 A Monte Carlo of plain arithmetic ranks the needs by net value over 12 months, says how often each beats the next,
 and checks the total at stake against the shop's own revenue.
 
@@ -49,7 +49,7 @@ def measured_confidence(M, A):
     rep = [r for r in rows if top > 1 and len(r.get("runs", [])) == top]
     if rep:
         same = sum(1 for r in rep if len({x in ("answered", "unsupported") and "a" or x == "partly" and "p" or "n" for x in r["runs"]}) == 1)
-        out["agent"] = {"range": adj_wald(same, len(rep)), "basis": "same verdict on rerun in %d of %d needs" % (same, len(rep))}
+        out["agent"] = {"range": adj_wald(same, len(rep)), "basis": "same result on rerun in %d of %d needs" % (same, len(rep))}
     hum = sorted(glob.glob(os.path.join(DATA, "validation", "holdout_human", "human_*.json")), key=os.path.getmtime)
     if hum:
         lab = {l["need"]: l["verdict"] for l in json.load(open(hum[-1], encoding="utf-8"))["labels"] if l.get("verdict")}

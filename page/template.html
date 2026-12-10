@@ -563,7 +563,7 @@ table.cx .cx-step th button>:not(.cx-arr){grid-column:2}.cx-step b{font-weight:6
 </details>
 <details class="psec acc fold"><summary><h2 id="cal">Check the judge</h2></summary>
  <div class="wrap">
-  <p class="lede">The model&rsquo;s calls are a first pass. Code these ten yourself: read the need and the step, give your verdict, then see the model&rsquo;s. Where you disagree, your call becomes an override.</p>
+  <p class="lede">The model&rsquo;s calls are a first pass. Code these ten yourself: read the need and the step, give your answer, then see the model&rsquo;s. Where you disagree, your call becomes an override.</p>
   <div class="calgrid">
    <div id="calList"></div>
    <div class="care" role="group" aria-labelledby="careh">
@@ -576,7 +576,7 @@ table.cx .cx-step th button>:not(.cx-arr){grid-column:2}.cx-step b{font-weight:6
      <dt>Examples</dt><dd>Three worked cases from other shops, a rug, a bike and a sofa, showing answers, partly and none.</dd>
     </dl>
     <div class="calsum" id="calSum" role="status" aria-live="polite"></div>
-    <div class="tools keep"><button type="button" id="calCopy">Copy my verdicts</button><button type="button" id="calReset">Clear my answers</button><span class="hint" id="calMsg" role="status"></span></div>
+    <div class="tools keep"><button type="button" id="calCopy">Copy my answers</button><button type="button" id="calReset">Clear my answers</button><span class="hint" id="calMsg" role="status"></span></div>
    </div>
   </div>
  </div>
@@ -730,7 +730,7 @@ document.getElementById('figs').addEventListener('click',e=>{const g=e.target.cl
 document.getElementById('figs').innerHTML=[
  [drift.length+' of '+preN,'pre-purchase needs land nearest a post-purchase step'],
  [gaps.length+' of '+D.needs.length,'needs no step fully answers'],
- [ACT.filter(a=>a.lv==='Critical').length+'',(EMBED?'critical gaps, each with an owner and an action in <a href="#" data-go="first/all">Priorities</a>':'critical gaps, each with an owner and an action <a href="#act">below</a>')]
+ [ACT.filter(a=>a.lv==='Critical').length+'',(EMBED?'critical gaps, each with an owner and an action in <a href="#" data-go="first/all">What to fix first</a>':'critical gaps, each with an owner and an action <a href="#act">below</a>')]
 ].map(([b,s])=>'<div class="fig1"><b>'+esc(b)+'</b><span>'+s+'</span></div>').join('');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function stageDot(s){return '<span class="dot" style="background:'+C[s]+'"></span>'}
@@ -909,7 +909,7 @@ el.innerHTML=note+'<div class="tsum"><div><b>'+ag('src','src_r')+' of '+T.rows.l
  const save=()=>{try{localStorage.setItem('im-calib',JSON.stringify(A))}catch(e){}};
  const paint=()=>{box.innerHTML=C2.map((i,k)=>{const n=D.needs[i],s=D.steps[n.step],a=A[i]||{},show=!!a.v,dis=show&&a.v!==n.verdict;
   return '<div class="cal"><div><b>'+(k+1)+'.</b> '+esc(n.t)+'</div><div class="step">Step the model looked at: '+esc(s.t)+' ('+esc(s.d)+')</div>'+
-  '<fieldset><legend>Your verdict</legend>'+['answers','partly','none'].map(v=>'<label class="opt"><input type="radio" name="c'+i+'" value="'+v+'"'+(a.v===v?' checked':'')+'> '+VL[v]+'</label>').join('')+'</fieldset>'+
+  '<fieldset><legend>Your answer</legend>'+['answers','partly','none'].map(v=>'<label class="opt"><input type="radio" name="c'+i+'" value="'+v+'"'+(a.v===v?' checked':'')+'> '+VL[v]+'</label>').join('')+'</fieldset>'+
   (show?'<div class="model'+(dis?' dis':'')+'">Model: <b>'+VL[n.verdict]+'</b>. '+esc(n.reason)+(dis?' <b>You disagree: this becomes an override.</b>':' You agree.')+'</div><label class="hint" for="cn'+i+'">Your note (optional)</label><input type="text" id="cn'+i+'" data-i="'+i+'" value="'+esc(a.note||'')+'">':'')+'</div>'}).join('');
   box.querySelectorAll('input[type=radio]').forEach(el=>el.addEventListener('change',()=>{const i=+el.name.slice(1);A[i]=Object.assign(A[i]||{},{v:el.value});save();paint();summ();const f=document.querySelector('input[name=c'+i+'][value='+el.value+']');f&&f.focus()}));
   box.querySelectorAll('input[type=text]').forEach(el=>el.addEventListener('input',()=>{const i=+el.dataset.i;A[i]=Object.assign(A[i]||{},{note:el.value});save()}))};
@@ -920,7 +920,7 @@ el.innerHTML=note+'<div class="tsum"><div><b>'+ag('src','src_r')+' of '+T.rows.l
  document.getElementById('calCopy').addEventListener('click',()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
   const lines=C2.filter(i=>A[i]&&A[i].v&&A[i].v!==D.needs[i].verdict).map(i=>{const n=D.needs[i];return [q(n.t),A[i].v,q(A[i].v==='none'?'':D.steps[n.step].t),q(A[i].note||'Researcher call')].join(',')});
   const txt='need,fixed_verdict,fixed_step,fixed_note\n'+lines.join('\n');
-  const ok=()=>{msg.textContent=lines.length?'Copied '+lines.length+' verdict'+(lines.length===1?'':'s')+'. In data/input/needs.csv, copy each into the fixed_verdict, fixed_step and fixed_note columns of that need, then rerun the map.':'No disagreements to copy.'};
+  const ok=()=>{msg.textContent=lines.length?'Copied '+lines.length+' answer'+(lines.length===1?'':'s')+'. In data/input/needs.csv, copy each into the fixed_verdict, fixed_step and fixed_note columns of that need, then rerun the map.':'No disagreements to copy.'};
   try{navigator.clipboard.writeText(txt).then(ok,()=>{msg.textContent='Copy is blocked here.'})}catch(e){msg.textContent='Copy is blocked here.'}});
  document.getElementById('calReset').addEventListener('click',()=>{A={};save();paint();summ();msg.textContent='Cleared.'});}
 const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){return true}})();if(fr){try{parent.postMessage({intentMapScroll:Math.round(el.getBoundingClientRect().top+window.scrollY)},PMO)}catch(e){}}else el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
@@ -943,15 +943,15 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  const st={stages:{pre:1,during:1,post:1},gaps:false,q:'',sel:null,hl:null};let CONFS=new Set(),NEWS=[];
  const SNM={pre:'Pre-purchase',during:'During purchase',post:'Post-purchase'};
  const drawNew=()=>{const el=document.getElementById('bpnew');if(!el)return;if(!NEWS.length){el.innerHTML='';return}
-  el.innerHTML='<section class="bpnewbox"><h3>New needs from signals</h3><p class="gr">Raised on the Signal desk and not on the map yet. They join the map at the next build: export the file, save it as <code>data/new_needs.json</code>, add a category and lens codes to each, then run <code>build_map.py</code>.</p><ul>'+
+  el.innerHTML='<section class="bpnewbox"><h3>New needs from signals</h3><p class="gr">Raised in the search and support logs and not on the map yet. They join the map at the next build: export the file, save it as <code>data/new_needs.json</code>, add a category and lens codes to each, then run <code>build_map.py</code>.</p><ul>'+
    NEWS.map((n,i)=>'<li><span class="sig">Not yet judged</span> <b>'+esc(n.t)+'</b><span class="gr">'+esc(SNM[n.stage]||'')+' · from the signal “'+esc(n.from||'')+'”</span> <button type="button" class="x" data-rmnew="'+i+'" aria-label="Remove this new need">&times;</button></li>').join('')+
    '</ul><button type="button" id="expnew">Export for the pipeline</button></section>'};
  const AGN={answered:'found the answer on the pages',partly:'found part of the answer',not_published:'did not find it: not published',not_sold:'did not find the product',unsupported:'made an answer up'};
- const agentTxt=n=>n.agent?'<p class="gr">Agent shopper: '+AGN[n.agent]+'</p>':'';
+ const agentTxt=n=>n.agent?'<p class="gr">AI assistant test: '+AGN[n.agent]+'</p>':'';
  const SDN={buy:'would buy',hesitate:'would hesitate',leave:'would leave'};
- const shopTxt=n=>n.synth?'<p class="gr">Synthetic shoppers (invented): '+n.synth.map(x=>esc(x.p)+' as the '+esc(x.s)+' '+SDN[x.d]).join('; ')+'</p>':'';
+ const shopTxt=n=>n.synth?'<p class="gr">Simulated shoppers (AI, invented): '+n.synth.map(x=>esc(x.p)+' as the '+esc(x.s)+' '+SDN[x.d]).join('; ')+'</p>':'';
  const GDEF=D.gdef||{};
- const silTxt=n=>n.gram&&n.gram.m&&n.gram.m.includes('Silence')?'<p class="gr">Kind of failure: <b>Silence</b> (measured: the agent shopper did not find it published): '+esc(GDEF.Silence||'')+'</p>':'';
+ const silTxt=n=>n.gram&&n.gram.m&&n.gram.m.includes('Silence')?'<p class="gr">Kind of failure: <b>Silence</b> (measured: the AI assistant test did not find it published): '+esc(GDEF.Silence||'')+'</p>':'';
  const gramTxt=n=>silTxt(n)+(!n.gram?'':n.gram.c.length?'<p class="gr">Kind of failure: <b>'+esc(n.gram.c.join(' + '))+'</b>'+(n.gram.c.some(c=>GDEF[c])?': '+esc(n.gram.c.map(c=>GDEF[c]||'').filter(Boolean).join('; ')):'')+'</p>':n.gram.a==='no'?'<p class="gr">Kind of failure: the grammar does not apply</p>':'<p class="gr">Kind of failure: the judges disagree</p>');
  const S2=D.steps.map((s,i)=>({s,i,needs:[]}));D.needs.forEach(n=>{if(S2[n.step])S2[n.step].needs.push(n)});
  const cnt=a=>{const c={answers:0,partly:0,none:0};a.forEach(n=>c[vOf(n)]++);return c};
@@ -960,7 +960,7 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
  const main=document.getElementById('bpmain'),side=document.getElementById('bpside'),box=document.getElementById('bp2d'),stage=document.querySelector('.stage');
  const byM=D.needs.filter(n=>n.by==='model').length,byR=D.needs.filter(n=>n.by==='researcher').length;
  const SRCN=D.sources||{invented:D.needs.length};
- document.getElementById('evrow').innerHTML=(SRCN.real?'<span class="ev" title="Needs taken from real public questions, reworded so no person or brand is named.">Needs: '+SRCN.real+' from real questions'+(SRCN.invented?', '+SRCN.invented+' invented':'')+'</span>':'<span class="ev" title="Made up for the invented shop: shows the method, proves nothing about a real service.">Needs: invented'+(byM?', '+byM+' drafted by a model, '+byR+' by the researcher':'')+'</span>')+'<span class="ev" title="Rule: a need is answered only when the answer is published where the shopper looks (product page, help page or FAQ); a general step such as Ask before buying does not count. Test: {{HOLDOUT_RESULT}}. Labels by one person, corrected where the answer was not actually published; the corrections followed the judges’ reading, so this is an upper bound. A second labeller is the clean test.">Verdicts: tested against one person, {{HOLDOUT_SHORT}}</span>';
+ document.getElementById('evrow').innerHTML=(SRCN.real?'<span class="ev" title="Needs taken from real public questions, reworded so no person or brand is named.">Needs: '+SRCN.real+' from real questions'+(SRCN.invented?', '+SRCN.invented+' invented':'')+'</span>':'<span class="ev" title="Made up for the invented shop: shows the method, proves nothing about a real service.">Needs: invented'+(byM?', '+byM+' drafted by a model, '+byR+' by the researcher':'')+'</span>')+'<span class="ev" title="Rule: a need is answered only when the answer is published where the shopper looks (product page, help page or FAQ); a general step such as Ask before buying does not count. Test: {{HOLDOUT_RESULT}}. Labels by one person, corrected where the answer was not actually published; the corrections followed the judges’ reading, so this is an upper bound. A second labeller is the clean test.">Map results: tested against one person, {{HOLDOUT_SHORT}}</span>';
  const order=['none','partly','answers'];
  const card=x=>{const ns=x.needs.filter(ok),c=cnt(ns);
   return '<button type="button" class="bpstep'+(c.none?' gap':'')+(vis(x)?'':' dim')+'" data-s="'+x.i+'" aria-pressed="'+(st.sel===x.i)+'"><span class="no">Step '+(x.i+1)+'</span><b>'+esc(x.s.t)+'</b>'+
@@ -977,12 +977,12 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
   side.innerHTML='<div class="top"><span>Step '+(x.i+1)+'</span><button type="button" class="x" aria-label="Close step">&times;</button></div><h3>'+esc(x.s.t)+'</h3>'+(x.s.q?'<p>'+esc(x.s.q)+'</p>':'')+
   '<p>'+c.answers+' answered · '+c.partly+' partly · '+c.none+' unanswered</p><ul>'+(ns.length?ns.map(n=>'<li'+(st.hl===n.t?' class="hl"':'')+'><i class="mk '+vOf(n)+'" role="img" aria-label="'+VN[vOf(n)]+'"></i><div><b>'+esc(n.t)+'</b>'+(CONFS.has(n.t)?'<span class="sig">Confirmed by a signal</span>':'')+'<p>'+VN[vOf(n)]+'</p>'+gramTxt(n)+agentTxt(n)+shopTxt(n)+(n.reason?'<details><summary>Judge\'s reason</summary><p>'+esc(n.reason)+'</p></details>':'')+'</div></li>').join(''):'<li><span></span><p>'+(x.needs.length?'No needs match the search.':'No needs land on this step.')+'</p></li>')+'</ul>'+
   (()=>{const al=D.needs.filter(n=>(n.also||[]).includes(x.i)&&ok(n));return al.length?'<h4 class="also">Also touches '+al.length+' need'+(al.length>1?'s':'')+' whose main step is elsewhere</h4><ul>'+al.map(n=>'<li><i class="mk '+vOf(n)+'" role="img" aria-label="'+VN[vOf(n)]+'"></i><div><b>'+esc(n.t)+'</b><p>Main step: '+esc((D.steps[n.step]||{}).t||'none')+'</p></div></li>').join('')+'</ul>':''})()+
-  '<p style="margin-top:10px"><span class="ev" title="{{HOLDOUT_RESULT}}.">Verdicts: tested, {{HOLDOUT_SHORT}}</span> <span class="ev none" title="Majority of three runs per judge; shown when two or more of three model judges agree. No condition has passed the coding test.">Kind of failure: model reading, not yet tested</span></p>'};
+  '<p style="margin-top:10px"><span class="ev" title="{{HOLDOUT_RESULT}}.">Map results: tested, {{HOLDOUT_SHORT}}</span> <span class="ev none" title="Majority of three runs per judge; shown when two or more of three model judges agree. No condition has passed the coding test.">Kind of failure: model reading, not yet tested</span></p>'};
  /* ---------- Compare sources: one aligned matrix. A row per step, read across the sources; open a step for its needs ---------- */
  const AGV={answered:'answers',partly:'partly',not_published:'none',not_sold:'ns',unsupported:'mu'};
  const SRC=[
   {k:'judge',name:'The judge',q:'Does a journey step answer it?',val:n=>vOf(n),key:{answers:'Answered',partly:'Partly',none:'Gap'}},
-  {k:'agent',name:'Agent shopper',q:'Is the answer on the live pages?',val:n=>n.agent?AGV[n.agent]:'na',key:{answers:'Found',partly:'Partly found',none:'Not published',ns:'Not sold',mu:'Made up',na:'Not tested'}},
+  {k:'agent',name:'AI assistant test',q:'Is the answer on the live pages?',val:n=>n.agent?AGV[n.agent]:'na',key:{answers:'Found',partly:'Partly found',none:'Not published',ns:'Not sold',mu:'Made up',na:'Not tested'}},
   {k:'gram',name:'Blueprint Grammar',q:'What kind of failure?',val:n=>!n.gram?'na':n.gram.c.length?(n.gram.c.includes('Edge')?'edge':'cond'):(n.gram.m&&n.gram.m.length)?'sil':n.gram.a==='split'?'split':'nil',key:{cond:'Structural',edge:'Edge',sil:'Silence (measured)',split:'Judges disagree',nil:'No condition',na:'Not read'}}
  ];
  const disagree=n=>{const a=n.agent;if(!a)return false;const j=vOf(n);return (j==='answers'&&(a==='not_published'||a==='not_sold'))||(j==='none'&&a==='answered')};
@@ -995,7 +995,7 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
   if(csort==='dis')xs.sort((a,b)=>b.dis-a.dis||a.x.i-b.x.i);else if(csort==='prio')xs.sort((a,b)=>a.pr-b.pr||a.x.i-b.x.i);
   return xs};
  const cmpHtml=()=>{const rows=cmpRows(),nd=rows.reduce((a,r)=>a+r.dis,0),ns=rows.filter(r=>r.dis).length;
-  return '<p class="bphint">One row per journey step, read across: what the judge says, what the agent shopper found on the live pages, the kind of failure, and where the step ranks. The judge and the agent disagree on <b>'+nd+' needs</b> in '+ns+' steps. Open a step to see its needs; choose a need to follow it through every room.</p>'+
+  return '<p class="bphint">One row per journey step, read across: what the judge says, what the AI assistant test found on the live pages, the kind of failure, and where the step ranks. The judge and the agent disagree on <b>'+nd+' needs</b> in '+ns+' steps. Open a step to see its needs; choose a need to follow it through every room.</p>'+
   '<div class="cx-sort" role="group" aria-label="Order the rows"><span class="lab">Order</span>'+[['dis','Disagreements first'],['prio','Priority'],['step','Journey order']].map(([k,l])=>'<button type="button" data-csort="'+k+'" aria-pressed="'+(csort===k)+'">'+l+'</button>').join('')+'</div>'+
   '<div class="scroll"><table class="cx"><colgroup><col class="c1"><col><col><col><col class="c5"><col class="c6"></colgroup><thead><tr><th scope="col">Step</th>'+SRC.map(x=>'<th scope="col">'+esc(x.name)+'<span class="gr">'+esc(x.q)+'</span></th>').join('')+'<th scope="col" class="num">Priority<span class="gr">best rank</span></th><th scope="col">Sources agree?</th></tr></thead>'+
   rows.map(r=>{const o=cexp.has(r.x.i);
@@ -1006,17 +1006,17 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
     '<td class="num">'+(n.prio?'#'+n.prio[0]:'<span class="gr">not ranked</span>')+'</td><td>'+(disagree(n)?'<span class="cx-no">No</span>':n.agent?'Yes':'<span class="gr">Agent not run</span>')+'</td></tr>'}).join(''):'')+'</tbody>'}).join('')+'</table></div>'};
  const tlink=(room,label)=>'<button type="button" class="tgo" data-go="'+room+'">'+label+' ›</button>';
  const threadHtml=n=>{const S0=D.steps[n.step]||{t:''},row=(ok2,room,body,go)=>'<li class="'+(ok2?'':'miss')+'"><span class="tdot"></span><p class="gr">'+room+'</p>'+body+(go||'')+'</li>';
-  const sig=CONFS.has(n.t)?'<p>Confirmed by a signal on the Signal desk.</p>':n.signal?'<p>Raised by the signal “'+esc(n.signal)+'”.</p>':'<p class="gr">No signal yet. Nothing in the signals points to this need.</p>';
+  const sig=CONFS.has(n.t)?'<p>Confirmed by a signal in the search and support logs.</p>':n.signal?'<p>Raised by the signal “'+esc(n.signal)+'”.</p>':'<p class="gr">No signal yet. Nothing in the signals points to this need.</p>';
   const gram=n.gram?gramTxt(n).replace('<p class="gr">','<p>'):'<p class="gr">Not read with the grammar (only open needs are read).</p>';
   const ag=n.agent?'<p>'+esc(AGN[n.agent].charAt(0).toUpperCase()+AGN[n.agent].slice(1))+'.</p>':'<p class="gr">Not tested by the agent yet.</p>';
-  const sy=n.synth?'<p>'+n.synth.map(x=>esc(x.p)+' as the '+esc(x.s)+' '+SDN[x.d]).join('; ')+'.</p>':'<p class="gr">No synthetic shopper task touches this need.</p>';
+  const sy=n.synth?'<p>'+n.synth.map(x=>esc(x.p)+' as the '+esc(x.s)+' '+SDN[x.d]).join('; ')+'.</p>':'<p class="gr">No simulated shopper task touches this need.</p>';
   const nx=vOf(n)==='answers'&&(!n.agent||n.agent==='answered')?'<p>Nothing to do: answered on the map'+(n.agent?' and found on the pages':'')+'.</p>':'<p>'+(n.missing?'Missing step: '+esc(n.missing)+'. ':'')+(n.agent&&n.agent!=='answered'?'Publish the answer where the shopper looks, then rerun the agent.':'Close the gap, then retest.')+'</p>';
   return '<div class="top"><span>Need, '+esc(SL[n.stage].toLowerCase())+'</span><button type="button" class="x" aria-label="Close need">&times;</button></div><h3>'+esc(n.t)+'</h3><ol class="thread">'+
-   row(CONFS.has(n.t)||n.signal,'Signal desk',sig,tlink('signals/desk','Open the Signal desk'))+
+   row(CONFS.has(n.t)||n.signal,'Search and support logs',sig,tlink('signals/desk','Open the logs'))+
    row(true,'Intent map','<p>'+esc(VN[vOf(n)])+(S0.t&&vOf(n)!=='none'?': step “'+esc(S0.t)+'”':'')+'.</p>'+(n.reason?'<p class="gr">'+esc(n.reason)+'</p>':''))+
-   row(!!n.agent,'Agent shopper',ag,n.agent?tlink('agent/needs','See the pages it read'):'')+
+   row(!!n.agent,'AI assistant test',ag,n.agent?tlink('agent/needs','See the pages it read'):'')+
    row(!!n.gram,'Blueprint Grammar',gram,tlink('grammar/results','Read the grammar'))+
-   row(!!n.synth,'Synthetic shoppers (invented)',sy,n.synth?tlink('shoppers/tasks','See their tasks'):'')+
+   row(!!n.synth,'Simulated shoppers (AI, invented)',sy,n.synth?tlink('shoppers/tasks','See their tasks'):'')+
    row(true,'Next step',(n.prio?'<p><b>Priority '+n.prio[0]+' of '+n.prio[2]+'</b>, worth about £'+Math.round(n.prio[1]).toLocaleString('en-GB')+' a month.</p>':'')+nx,n.prio?tlink('first/top','See the priorities'):'')+'</ol>'};
  const drawCmp=()=>{const el=document.getElementById('bpcmp');if(!el||el.hidden)return;el.innerHTML=cmpHtml();
   if(csel!=null&&D.needs[csel]){side.innerHTML=threadHtml(D.needs[csel]);side.hidden=false;box.classList.add('open')}};
@@ -1026,8 +1026,8 @@ const goTo=el=>{const fr=(()=>{try{return window.self!==window.top}catch(e){retu
   const q=e.target.closest('[data-cn]');if(q){csel=+q.dataset.cn;drawCmp();fx('[data-cn="'+csel+'"]');return}
   const g=e.target.closest('[data-go]');if(g){try{parent.postMessage({roomsGo:g.dataset.go,need:''},PMO)}catch(x){}return}
   if(e.target.closest('#bpside .x')&&csel!=null&&!document.getElementById('bpcmp').hidden){csel=null;side.hidden=true;box.classList.remove('open');drawCmp()}});
- const prioBar=()=>D.prio_top&&D.prio_top.length?'<div class="prioline"><b>Do first:</b> '+D.prio_top.map((r,i)=>'<span>'+(i+1)+'. '+esc(r.do||r.t)+' <i>'+(r.n!=null?'£'+Math.round(r.n).toLocaleString('en-GB')+' over a year':'£'+Math.round(r.v).toLocaleString('en-GB')+'/month')+'</i></span>').join('')+'<button type="button" class="tgo" data-go="first/top">All priorities ›</button></div>':'';
- main.innerHTML=prioBar()+bar()+'<div id="bpnew"></div><div class="bpcols" id="bpcols"></div><p class="bphint">Choose a step to read its needs and the judge\'s reasons. Compare sources reads the judge, the agent shopper and the grammar across one table.</p>';draw2();
+ const prioBar=()=>D.prio_top&&D.prio_top.length?'<div class="prioline"><b>Do first:</b> '+D.prio_top.map((r,i)=>'<span>'+(i+1)+'. '+esc(r.do||r.t)+' <i>'+(r.n!=null?'£'+Math.round(r.n).toLocaleString('en-GB')+' over a year':'£'+Math.round(r.v).toLocaleString('en-GB')+'/month')+'</i></span>').join('')+'<button type="button" class="tgo" data-go="first/top">Everything to fix ›</button></div>':'';
+ main.innerHTML=prioBar()+bar()+'<div id="bpnew"></div><div class="bpcols" id="bpcols"></div><p class="bphint">Choose a step to read its needs and the judge\'s reasons. Compare sources reads the judge, the AI assistant test and the grammar across one table.</p>';draw2();
  main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.st){st.stages[b.dataset.st]=st.stages[b.dataset.st]?0:1;if(!Object.values(st.stages).some(Boolean))st.stages[b.dataset.st]=1;b.setAttribute('aria-pressed',!!st.stages[b.dataset.st]);draw2();return}
   if(b.hasAttribute('data-gaps')){st.gaps=!st.gaps;b.setAttribute('aria-pressed',st.gaps);draw2();return}

@@ -50,7 +50,7 @@ def facts():
         js = list(c["judges"].values())
         m = h["marks"]
         passed = sum(j["pass"] for j in js)
-        F["HOLDOUT_RESULT"] = ("%s of %d judge set-ups pass on %d held-out needs: kappa %s (pass %.2f), false gaps %s (pass %.0f%%), gap recall %s (pass %.0f%%)"
+        F["HOLDOUT_RESULT"] = ("%s of %d judge set-ups pass on %d test needs: kappa %s (pass %.2f), false gaps %s (pass %.0f%%), gap recall %s (pass %.0f%%)"
                                % ("None" if not passed else passed, len(js), c["needs"], _rng([j["kappa"] for j in js], False), m["kappa"],
                                   _rng([j["false_gaps"] for j in js]), m["false gaps"] * 100, _rng([j["gap_recall"] for j in js]), m["gap recall"] * 100))
         F["HOLDOUT_SHORT"] = "judges pass" if passed == len(js) else "judges fail" if not passed else "some judges pass"
@@ -73,7 +73,7 @@ def facts():
             o = Counter(r["o"] for r in rows)
             rep = [r for r in rows if len(r["runs"]) == t["runs"]]
             same = sum(1 for r in rep if len({x in ("answered", "unsupported") and "a" or x == "partly" and "p" or "n" for x in r["runs"]}) == 1)
-            F["AGENT_RESULT"] = ("%d needs: %d answered in full, %d in part, %d made up. %d of them run %d times, with the same verdict in %d of %d"
+            F["AGENT_RESULT"] = ("%d needs: %d answered in full, %d in part, %d made up. %d of them run %d times, with the same result in %d of %d"
                                  % (len(rows), o["answered"], o["partly"], o["unsupported"], len(rep), t["runs"], same, len(rep)))
     return F
 

@@ -4,7 +4,7 @@ Judges: deepseek/deepseek-v4.1-flash, nvidia/nemotron-3.5-super-vl:free, openai/
 
 ## How often the grammar applied (majority of runs)
 
-| Judge | applies | does not apply | deliberate obstacle | same conditions in all 3 runs |
+| Judge | applies | does not apply | deliberate obstacle | same conditions in every run |
 |---|---|---|---|---|
 | deepseek/deepseek-v4.1-flash | 60 | 21 | 1 | 43% |
 | nvidia/nemotron-3.5-super-vl:free | 32 | 50 | 0 | 57% |
@@ -23,9 +23,10 @@ Judges: deepseek/deepseek-v4.1-flash, nvidia/nemotron-3.5-super-vl:free, openai/
 | Repeated effort | 0 / 0 / 0 | n/a / n/a / n/a | n/a |  | too rare to judge |
 | Return | 0 / 0 / 0 | 0% / n/a / n/a | n/a |  | too rare to judge |
 | Directed effort (provisional) | 0 / 0 / 0 | n/a / n/a / n/a | n/a |  | too rare to judge |
-| Ambiguity (provisional) | 9 / 7 / 9 | 16% / 22% / 100% | 5% | Exchange (4 of 19 needs) | unstable, not shared |
+| Ambiguity (provisional) | 9 / 7 / 9 | 16% / 22% / 100% | 5% | Dependency (4 of 19 needs) | unstable, not shared |
 | Shelter (provisional) | 0 / 0 / 0 | n/a / n/a / n/a | n/a |  | too rare to judge |
+| Edge (provisional) | 0 / 0 / 0 | n/a / n/a / n/a | n/a |  | too rare to judge |
 
-Stable: when a judge names the condition in any run, the share of needs where it names it in all three.
+Stable: when a judge names the condition in any run, the share of needs where it names it in every run.
 Shared: of the needs where any judge names it, the share where every judge does.
 Criteria were set before the runs; see the top of grammar_compare.py.
